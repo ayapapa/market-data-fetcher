@@ -1,3 +1,4 @@
 import { createContracts } from "@ayapapa-npm/contracts-js";
-import { logger } from './Logger.ts';
-export const { ENSURE, ENSURE_DEBUG, REQUIRE, REQUIRE_DEBUG } = createContracts({ logger });
+import { DefaultLogger } from './Logger.ts';
+export const Contracts = createContracts({ logger: DefaultLogger });
+export const { ENSURE, ENSURE_DEBUG, REQUIRE, REQUIRE_DEBUG } = Contracts;
