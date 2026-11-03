@@ -9,13 +9,14 @@ export interface MaketDataOptions {
 };
 
 /**
+ * @internal
  * 銘柄相場情報の基本クラス
  */
 export class MarketData {
-  readonly version: string = '0.1';
-  readonly code: string;
-  readonly name: string;
-  readonly currency: CurrencyType | undefined;
+  public readonly version: string = '0.1';
+  public readonly code: string;
+  public readonly name: string;
+  public readonly currency: CurrencyType | undefined;
 
   /**
    * コンストラクタ―
@@ -23,7 +24,7 @@ export class MarketData {
    * @param name      銘柄名
    * @param currency  通貨。"JPY", "USD"など。不明時はnull。
    */
-  constructor(options: MaketDataOptions) {
+  protected constructor(options: MaketDataOptions) {
     const { code, name, currency } = options;
     REQUIRE(typeof code === "string" && typeof name === "string", null, InvalidParameter, { name: '`code` or `name`'});
     REQUIRE(!currency || typeof currency === "string", null, InvalidParameter, { name: 'currency'});
@@ -39,13 +40,14 @@ export class MarketData {
    * @param obj 
    */
   static fromObject(_obj: Record<string, unknown>) {
-    return null as unknown as MarketData; // 実装はサブクラスで行う
+    return null as any as MarketData; // 実装はサブクラスで行う
   }
 
 }
 
 /**
- *
+ * @interface
+ * 銘柄相場情報のオプション
  * @param code          銘柄コード
  * @param name          銘柄名
  * @param price         現在（または最新）価格
@@ -57,11 +59,17 @@ export class MarketData {
  * @param rate          前日比率[%]
  */
 export interface MaketPriceOptions extends MaketDataOptions{
+  /** 現在（または最新）値 */
   price:    number;
+  /** 前日終値 */
   preClose?: number;
+  /** 価格成立時間(UTC Time[milliSec]) */
   time:     number;
+  /** 前日終値成立時間(UTC Time[milliSec]) */
   preCloseTime?: number;
+  /** 前日比 */
   diff?: number;
+  /** 前日比率[%] */
   rate?: number;
 }
 
