@@ -39,7 +39,7 @@ export class MarketData {
    * @param obj 
    */
   static fromObject(_obj: Record<string, unknown>) {
-    return null as any as MarketData; // 実装はサブクラスで行う
+    return null as unknown as MarketData; // 実装はサブクラスで行う
   }
 
 }

@@ -141,9 +141,9 @@ export class MarketDataFetcher {
           for (let i = 0; i < responses.length; i++) {
             const [data, isCached] = await this._parseResponse(responses[i], options);
             this.#config.logger.trace(data);
-            Array.isArray(data) ? dataArray.push(...data) : dataArray.push(data);
+            dataArray.push(data);
             if (!isCached)
-              await this._setCache(requests[i].key, data, {cacheExpiration});
+              await this._setCache(responses[i].key, data, {cacheExpiration});
           }
         }
         catch (err) {
@@ -212,13 +212,9 @@ export class MarketDataFetcher {
    * @abstract
    * レスポンスを解析し価格データを生成する。
    * ※1レスポンスで1データを生成する
-   * @param {FetchResponse}       response 
-   * @param {Object.<string, *>}  config 
-   * @return  {MarketPrice|Candlestick|MarketDataError}
    */
-  protected async _buildPrice(_response: FetchResponse, _options: Options) {
-    REQUIRE(false, "本メソッドは継承クラスで実装しなければならない");
-    return [new MarketDataError("本メソッドは継承クラスで実装しなければならない", "UNKNOWN"), false] as const;
+  protected async _buildPrice(_response: FetchResponse, _options: Options): Promise<readonly [MarketPrice | MarketDataError, boolean]> {
+    return Promise.resolve([new MarketDataError("本メソッドは継承クラスで実装しなければならない", "UNKNOWN"), false] as const);
   }
 
   /**
