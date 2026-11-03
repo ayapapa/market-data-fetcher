@@ -1,12 +1,5 @@
-/** Market type. */
-export type MarketType = 'CRYPTO' | 'JPFUND' | 'JPSTOCK' | 'USSTOCK' | 'CURRENCY' | 'METAL' | 'UNKNOWN';
-
 /** Currency type. */
 export type CurrencyType = 'JPY' | 'USD';
-
-/** Logger */
-export type LogProvider = Pick<Console, 'trace' | 'debug' | 'log' | 'info' | 'warn' | 'error'> & {fatal?: (...args: unknown[]) => void};
-
 
 /**
  * フェッチ対象のURLと生成データのキャッシュKeyなど
@@ -33,3 +26,10 @@ export interface FetchResponse {
   error?: boolean;
   errorMsg?: string;
 }
+
+/** Logger */
+export type LogProvider = Pick<Console, 'trace' | 'debug' | 'log' | 'info' | 'warn' | 'error'> & {fatal?: (...args: unknown[]) => void};
+
+/** Market type. */
+export type MarketType = 'CRYPTO' | 'JPFUND' | 'JPSTOCK' | 'USSTOCK' | 'CURRENCY' | 'METAL' | 'UNKNOWN';
+
