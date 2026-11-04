@@ -69,7 +69,7 @@
   },
   "dependencies": {
     "@ayapapa-npm/contracts-js": "^0.7.2",
-    "@ayapapa-npm/file-cache-js": "^0.1.0-alpha.3",
+    "@ayapapa-npm/file-cache-js": "^0.1.0-alpha.4",
     "@ayapapa-npm/file-lock-js": "^0.1.0-beta.2",
     "@ayapapa-npm/pretty-console-js": "^0.2.5"
   },

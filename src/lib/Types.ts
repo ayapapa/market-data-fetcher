@@ -75,7 +75,7 @@ export type FetchMode = "parallel" | "sequential";
 export interface FetchRequest {
   url: string;
   key: string;
-  code: string | string[];
+  code: string;
   headers?: Record<string, string>;
 }
 
@@ -87,7 +87,7 @@ export interface FetchResponse {
   status: number;
   statusText: string;
   bodyText: string;
-  code: string | string[];
+  code: string;
   key: string;
   time: number;
   error?: boolean;

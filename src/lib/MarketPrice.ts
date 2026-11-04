@@ -13,6 +13,16 @@ export interface MaketDataOptions {
  * 銘柄相場情報の基本クラス
  */
 export class MarketData {
+  /**
+   * @internal
+   * @abstract
+   * オブジェクトからインスタンスを生成するファクトリー
+   * @param obj 
+   */
+  public static fromObject(_obj: Record<string, unknown>) {
+    return null as any as MarketData; // 実装はサブクラスで行う
+  }
+
   public readonly version: string = '0.1';
   public readonly code: string;
   public readonly name: string;
@@ -33,16 +43,6 @@ export class MarketData {
     this.currency = currency;
   }
 
-  /**
-   * @internal
-   * @abstract
-   * オブジェクトからインスタンスを生成するファクトリー
-   * @param obj 
-   */
-  static fromObject(_obj: Record<string, unknown>) {
-    return null as any as MarketData; // 実装はサブクラスで行う
-  }
-
 }
 
 /**
@@ -58,7 +58,7 @@ export class MarketData {
  * @param diff          前日比
  * @param rate          前日比率[%]
  */
-export interface MaketPriceOptions extends MaketDataOptions{
+export interface MaketPriceOptions extends MaketDataOptions {
   /** 現在（または最新）値 */
   price:    number;
   /** 前日終値 */
@@ -77,18 +77,18 @@ export interface MaketPriceOptions extends MaketDataOptions{
  * 銘柄の価格情報
  */
 export class MarketPrice extends MarketData {
-  readonly price: number;
-  readonly time: number;
-  readonly preClose: number;
-  readonly preCloseTime: number;
-  readonly diff: number;
-  readonly rate: number;
-  readonly origin?: MarketPrice;
+  public readonly price: number;
+  public readonly time: number;
+  public readonly preClose: number;
+  public readonly preCloseTime: number;
+  public readonly diff: number;
+  public readonly rate: number;
+  public readonly origin?: MarketPrice | undefined;
 
   /**
    * コンストラクタ―
    */
-  constructor(options: MaketPriceOptions) {
+  public constructor(options: MaketPriceOptions) {
     super(options);
     const { price, preClose, time, preCloseTime, diff, rate } = options;
     this.price        = price;
@@ -97,6 +97,7 @@ export class MarketPrice extends MarketData {
     this.preCloseTime = preCloseTime ?? time;
     this.diff         = diff ?? price - this.preClose;
     this.rate         = rate ?? (this.preClose !== 0 ? this.diff / this.preClose * 100 : 0);
+    this.origin       = 'origin' in options ? options.origin as MarketPrice : undefined;
   }
 
   /**
@@ -113,7 +114,7 @@ export class MarketPrice extends MarketData {
     target.diff      = target.price - target.preClose;
     target.rate      = target.preClose > 0 ? target.diff / target.preClose * 100 : 0;
     target.currency  = targetCurrency;
-    return MarketPrice.fromObject(target as unknown as Record<string, unknown>);
+    return MarketPrice.fromObject({ origin: this, ...target });
   }
 
   /**

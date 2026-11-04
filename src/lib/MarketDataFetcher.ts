@@ -1,4 +1,4 @@
-import { ENSURE, REQUIRE_DEBUG } from './Contract.ts';
+import { ENSURE, REQUIRE } from './Contract.ts';
 import { type Config, type Options } from './Types.ts';
 import { DefaultLogger } from './Logger.ts';
 import { FileCache } from '@ayapapa-npm/file-cache-js';
@@ -11,7 +11,7 @@ import { type FetchRequest, type FetchResponse } from './Types.ts';
  * 市場情報取得基本クラス。
  * 情報のキャッシュと排他制御を行う。
  */
-export abstract class MarketDataFetcher {
+export abstract class MarketDataFetcher <O extends Options = Options> {
   /**
    * @internal
    * デフォルト設定
@@ -56,7 +56,7 @@ export abstract class MarketDataFetcher {
    * レスポンスを解析し価格データを生成する。
    * ※1レスポンスで1データを生成する
    */
-  protected abstract _buildPrice(_response: FetchResponse, _options: Options): Promise<readonly [MarketPrice | MarketDataError, boolean]>;
+  protected abstract _buildPrice(_response: FetchResponse, _options: O): Promise<[MarketPrice | MarketDataError, boolean]>;
 
   /**
    * レスポンスを解析しローソク足データを生成する。
@@ -66,29 +66,29 @@ export abstract class MarketDataFetcher {
    * @return  {MarketPrice|Candlestick|MarketDataError}
    */
   /*
-  protected abstract _buildCandle(_response: FetchResponse, _options: Options): Promise<readonly [MarketPrice | MarketDataError, boolean]>;
+  protected abstract _buildCandle(_response: FetchResponse, _options: O): Promise<[MarketPrice | MarketDataError, boolean]>;
   */
 
   /**
    * 一つのコードに対するリクエストを生成する
-   * @param {scting|number}       code    銘柄コード
-   * @param {Object.<string, *>}  options  設定（コンストラクタおよび_getData()に渡された設定をすべて含む）
+   * @param code    銘柄コード
+   * @param options 設定（コンストラクタおよび_getData()に渡された設定をすべて含む）
    */
-  protected abstract _buildRequest(code: string, _options: Options): FetchRequest | null;
+  protected abstract _buildRequest(code: string, _options: O): FetchRequest | null;
 
   /**
    * @internal
    * @abstract
    * 銘柄コードが正しいか否かをチェックする。不正の場合は、エラーを投げる
    */
-  protected abstract _isValidCode(_code: string | number): boolean;
+  protected abstract _isValidCode(_code: string): boolean;
 
   /**
    * @internal
    * レスポンスを解析しデータを生成する。
    * ※1レスポンスで1データを生成する
    */
-  protected async _buildData(response: FetchResponse, options: Options) {
+  protected async _buildData(response: FetchResponse, options: O) {
     /* キャンドルデータも扱うようになったら復活
     const build = {
       candle: () => this._buildCandle(response, options),
@@ -103,23 +103,23 @@ export abstract class MarketDataFetcher {
    * レスポンス解析。
    * 1レスポンス1銘柄に対応した関数。1レスポンスで複数銘柄に対応するには、本クラスをオーバーライドして実装する。
    */
-  protected async _parseResponse(response: FetchResponse, options: Options): Promise<readonly [MarketPrice | MarketDataError, boolean]> {
+  protected async _parseResponse(response: FetchResponse, options: O): Promise<[MarketPrice | MarketDataError, boolean]> {
     try {
       return response.error ?
-          [new MarketDataError(response.errorMsg + response.bodyText, response.code, response.time), false] as const :
+          [new MarketDataError(response.errorMsg + response.bodyText, response.code, response.time), false] :
           await this._buildData(response, options); 
     }
     catch (err) {
       this.#config.logger.trace(err);
       const message = err instanceof Error ? err.message : String(err);
-      return [new MarketDataError(message, response.code, response.time), false] as const;
+      return [new MarketDataError(message, response.code, response.time), false];
     }
   }
 
   /**
    * 銘柄コードまたは銘柄コード配列の情報をフェッチし、対応するデータの配列を生成する。
    */
-  protected async _getData(code: string|number|(string|number)[], options: Options = {})
+  protected async _getData(code: string | string[], options: O = {} as O)
     : Promise<MarketPrice | MarketDataError |(MarketPrice | MarketDataError)[]> {
     const codes = Array.isArray(code) ? code : [code];
     const data  = this.#config.fetchMode === 'sequential' 
@@ -132,31 +132,29 @@ export abstract class MarketDataFetcher {
    * @internal
    * キャッシュ情報を設定（更新）する
    */
-  protected async _setCache(key: string, data: unknown, option: Options): Promise<void> {
+  protected async _setCache(key: string, data: unknown, options: O): Promise<void> {
     if (!this.#config.cache) return;
-    const ttlMs = option.cacheExpiration ?? this.#config.cacheExpiration;
+    const ttlMs = options.cacheExpiration ?? this.#config.cacheExpiration;
     if (ttlMs <= 0) return;
     await this.#cache.set(key, data, { ttlMs });
   }
 
   /**
+   * @internal
    * リクエスト配列およびキャッシュ済みデータ配列を生成・取得する
-   * @param {(string | number)[]} codes         銘柄コード配列
-   * @param {Object.<string, *>}  config        コンストラクタ―、getXXX関数から引き継いだ設定。
-   * @returns {[FetchRequest[], any[]]} 
-   *    フェッチリクエスト配列、キャッシュ済みデータ配列の順に格納されている長さ2の配列
+   * @param codes         銘柄コード配列
+   * @param config        コンストラクタ―、getXXX関数から引き継いだ設定。
    */
-  async #buildRequestsAndGetCache(codes: (string | number)[], options: Options): Promise<[FetchRequest[], (MarketPrice|MarketDataError)[]]> {
-    REQUIRE_DEBUG(Array.isArray(codes), "銘柄コード不正。不具合の可能性");
-    //REQUIRE_DEBUG(options.#cache instanceof CacheManager, "キャッシュサービス不正。不具合の可能性");
+  async #buildRequestsAndGetCache(codes: string[], options: O): Promise<[FetchRequest[], (MarketPrice|MarketDataError)[]]> {
     const cachedDataArray = [];
     // キャッシュ無効データに対するリクエストを生成する
     const requests = [];
     const dataClass = MarketPrice;
     const errorClass = MarketDataError;
     // データ取得
-    for (const code of codes) {
-      const request = this.#validateCodeAndBuildRequest(String(code), options, cachedDataArray);
+    for (let code of codes) {
+      code = code.trim().toUpperCase();
+      const request = this.#validateCodeAndBuildRequest(code, options, cachedDataArray);
       if (request) {
         const cached = (await this.#cache.get(request.key)) as Record<string, unknown> | undefined;
         // キャッシュが無効ならリクエストに追加
@@ -251,10 +249,10 @@ export abstract class MarketDataFetcher {
    * この処理は、キャッシュの整合性を保つ、かつ、サーバーアクセス混雑回避の目的のため、
    * 意図的に排他制御をおこなわない場合(lockTimeoutInSec < 0)を除き、排他制御プロバイダ(XXXXLockProvider)のwithLockでロックして実行する。
    */
-  async #getDataParallel(codes: (string | number)[], options: Options): Promise<(MarketPrice | MarketDataError)[]> {
+  async #getDataParallel(codes: string[], options: O): Promise<(MarketPrice | MarketDataError)[]> {
     // 事前条件チェック
-    REQUIRE_DEBUG(codes && Array.isArray(codes) && codes.length > 0, "引数不正。バグの可能性");
-    const cacheExpiration = options.cacheExpiration ?? this.#config.cacheExpiration;
+    REQUIRE(codes && Array.isArray(codes) && codes.length > 0 && codes.every(c => typeof c === "string"), 
+      "Invalid parameter.", TypeError, null, { code: 'ERR_INVALID_ARG_TYPE', name: '`code` or `codes`'});
     const lockTimeout = options.lockTimeout ?? this.#config.lockTimeout;
     const lockTtl = options.lockTtl ?? this.#config.lockTtl;
     const getData = async () => {
@@ -272,7 +270,7 @@ export abstract class MarketDataFetcher {
             this.#config.logger.trace(data);
             dataArray.push(data);
             if (!isCached)
-              await this._setCache(responses[i].key, data, {cacheExpiration});
+              await this._setCache(responses[i].key, data, options);
           }
         }
         catch (err) {
@@ -308,7 +306,7 @@ export abstract class MarketDataFetcher {
    * この処理は、キャッシュの整合性を保つ、かつ、サーバーアクセス混雑回避の目的のため、
    * 意図的に排他制御をおこなわない場合(lockTimeoutInSec < 0)を除き、排他制御プロバイダ(XXXXLockProvider)のwithLockでロックして実行する。
    */
-  async #getDataSequential(codes: (string | number)[], options: Options): Promise<(MarketPrice | MarketDataError)[]> {
+  async #getDataSequential(codes: string[], options: O): Promise<(MarketPrice | MarketDataError)[]> {
     const prices = [];
     for (const code of codes) {
       prices.push((await this.#getDataParallel([code], options))[0]);
@@ -319,7 +317,7 @@ export abstract class MarketDataFetcher {
   /**
    * 一つのコードが正しければリクエストを生成。さもなくばデータ配列にえらー情報を追加
    */
-  #validateCodeAndBuildRequest(code: string, options: Options, dataArray: unknown[]) {
+  #validateCodeAndBuildRequest(code: string, options: O, dataArray: unknown[]) {
     if (this._isValidCode(code)) {
       return this._buildRequest(code, options);
     }

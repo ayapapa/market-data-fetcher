@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expectTypeOf, it, vi } from 'vitest';
-import { type CurrencyType, type FetchRequest, type FetchResponse, type LogProvider, type MarketType } from "../src/lib/Types.ts";
+import { type Config, type CurrencyType, type FetchMode, type FetchRequest, type FetchResponse, type LogProvider, type MarketType, type Options,  } from "../src/lib/Types.ts";
 
 beforeEach(() => {
   vi.restoreAllMocks();
@@ -11,6 +11,20 @@ afterEach(() => {
 
 describe('FileLockOptions test.', () => {
 
+  it('Config', () => {
+    expectTypeOf<Config>().toEqualTypeOf<{
+        cache?: boolean;
+        cacheExpiration?: number;
+        fetchMode?: FetchMode;
+        fetchInterval?: number;
+        lock?: boolean;
+        lockTimeout?: number;
+        lockTtl?: number;
+        logger?: LogProvider;
+        _debug?: boolean;
+    }>();
+  });
+
   it('CurrencyType', () => {
     expectTypeOf<CurrencyType>().toEqualTypeOf<'JPY' | 'USD'>();
   });
@@ -19,7 +33,7 @@ describe('FileLockOptions test.', () => {
     expectTypeOf<FetchRequest>().toEqualTypeOf<{
       url: string;
       key: string;
-      code: string | string[];
+      code: string;
       headers?: Record<string, string>;
     }>();
   });
@@ -29,7 +43,7 @@ describe('FileLockOptions test.', () => {
       status: number;
       statusText: string;
       bodyText: string;
-      code: string | string[];
+      code: string;
       key: string;
       time: number;
       error?: boolean;
@@ -43,6 +57,15 @@ describe('FileLockOptions test.', () => {
 
   it('MarketType', () => {
     expectTypeOf<MarketType>().toEqualTypeOf<'CRYPTO' | 'JPFUND' | 'JPSTOCK' | 'USSTOCK' | 'CURRENCY' | 'METAL' | 'UNKNOWN'>();
+  });
+
+  it('Options', () => {
+    expectTypeOf<Options>().toEqualTypeOf<{
+      refreshCache?: boolean;
+      cacheExpiration?: number;
+      lockTimeout?: number;
+      lockTtl?: number;
+    }>();
   });
 
 });
