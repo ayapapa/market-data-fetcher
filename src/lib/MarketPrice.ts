@@ -20,7 +20,7 @@ export class MarketData {
    * @param obj 
    */
   public static fromObject(_obj: Record<string, unknown>) {
-    return null as any as MarketData; // 実装はサブクラスで行う
+    return null as unknown as MarketData; // 実装はサブクラスで行う
   }
 
   public readonly version: string = '0.1';

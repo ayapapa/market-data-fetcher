@@ -51,9 +51,9 @@ export class MarketDataError extends Error {
 }
 
 /**
- * 金融資産取得時のサーバーフェッチ時、あるいは、フェッチしたデータが想定通りでないなどのエラー（例外）クラス。
- * 本クラスインスタンスがthrowされた場合は、FinancialInfoクラスにおいてキャッシュ対象となり、
- * 一定時間同リクエストは遮断される。
+ * Maket data 取得時のフェッチエラー、あるいは、レスポンスデータが想定通りでない場合に投げるエラー。
+ * 本クラスインスタンスがthrowされた場合は、エラー内容がキャッシュ対象となり、
+ * キャッシュ有効期間の間は、フェッチリクエストは発行されない。
  */
 export class MarketDataFetchError extends MarketDataError {
   /**

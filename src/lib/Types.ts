@@ -56,6 +56,7 @@ export interface Config {
   logger?: LogProvider;
 
   /**
+   * @internal
    * デバッグモードか否か。Internal use.
    * デフォルトは、`false`.
    */
@@ -69,30 +70,51 @@ export type CurrencyType = 'JPY' | 'USD';
 export type FetchMode = "parallel" | "sequential";
 
 /**
- * フェッチ対象のURLと生成データのキャッシュKeyなど
+ * Fetch request.
  * @interface FetchRequest
  */
 export interface FetchRequest {
+  /** URL */
   url: string;
+  /** Cache key. */
   key: string;
+  /** Ticker symbol. */
   code: string;
+  /** Headers. */
   headers?: Record<string, string>;
 }
 
 /**
- * フェッチ結果
+ * Fetch response.
  * @interface FetchResponse
  */
 export interface FetchResponse {
+  /** Status */
   status: number;
+  /** Status text. */
   statusText: string;
+  /** Body test. */
   bodyText: string;
+  /** Ticker symbol. */
   code: string;
+  /** Cache key. */
   key: string;
+  /** Response time. */
   time: number;
+  /** Error flag. */
   error?: boolean;
+  /** Error message. */
   errorMsg?: string;
 }
+
+/** Options */
+export type InternalOptions<O extends Options = Options> = O & InternalState;
+
+
+/** Internal state. (For future use)*/
+export interface InternalState {
+  dataType: 'price' | 'candle';
+};
 
 /** Logger */
 export type LogProvider = Pick<Console, 'trace' | 'debug' | 'log' | 'info' | 'warn' | 'error'> & {fatal?: (...args: unknown[]) => void};
@@ -100,18 +122,9 @@ export type LogProvider = Pick<Console, 'trace' | 'debug' | 'log' | 'info' | 'wa
 /** Market type. */
 export type MarketType = 'CRYPTO' | 'JPFUND' | 'JPSTOCK' | 'USSTOCK' | 'CURRENCY' | 'METAL' | 'UNKNOWN';
 
-    /**
-     * 指定銘柄の価格情報を取得する。
-     * @param {string | string[]}   tickers      銘柄コード、または、銘柄コード配列。  
-     * @param {Object.<string, *>}  [options] 任意のキーを持ちうるオプションオブジェクト。
-     * コンストラクト時に渡されたオプションの同名キーがある場合は、本値が優先される。代表的なキー:
-     * - refresh: boolean型。キャッシュ更新フラグ。省略時はfalse。true指定時はキャッシュされた株価情報を無効化する。
-     * - cacheExpirationTimeInSec: number型。キャッシュ有効期間[秒] 。省略時は300。
-     * - lockTimeoutInSec: number型。ロック取得までの最大待ち時間[秒]。排他制御不要時は0未満を指定。デフォルトは、コンストラクタに渡された値。
-     * - muteFetchExceptions: boolean型。フェッチ時エラー(HTTPエラー、レスポンス解析エラー)時の例外抑止フラグ。
-     *    true の場合、レスポンス コードが失敗を示しても例外をスローしない。デフォルトはtrue
-*/
-
+/**
+ * 指定銘柄の価格情報を取得する。
+ */
 export interface Options {
   /**
    * キャッシュ更新フラグ。

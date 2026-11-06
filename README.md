@@ -6,7 +6,8 @@ This is a library that defines an abstract class for fetching market data, along
 
 This library includes abstract class definitions for retrieving market data, definitions for market data types, and objects for identifying market categories based on ticker symbols. It also offers various options, such as the ability to specify an external logger, configure mutual exclusion (locking) mechanisms, and set up caching.
 
-For example, if you use this library to implement a feature for retrieving market data from an API service you subscribe to, you can take advantage of the following benefits. You simply need to extend the library’s abstract classes and implement its interfaces, and then define the necessary methods—such as those for fetching prices or constructing price information from API responses.
+For example, if you use this library to implement a feature for retrieving market data from an API service you subscribe to, you can take advantage of the following benefits. 
+You simply need to inherit from the library's abstract class and define the necessary methods, such as those for generating API requests and constructing price information from API responses.
 
 Key features include:
 - Exclusive control via file locking.
