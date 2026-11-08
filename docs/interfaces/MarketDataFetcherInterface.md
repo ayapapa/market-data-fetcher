@@ -6,7 +6,7 @@
 
 # Interface: MarketDataFetcherInterface
 
-Defined in: src/lib/MarketDataFetcherInterface.ts:8
+Defined in: [src/lib/MarketDataFetcherInterface.ts:8](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketDataFetcherInterface.ts#L8)
 
 マーケット情報取得インターフェイス
 
@@ -16,7 +16,7 @@ Defined in: src/lib/MarketDataFetcherInterface.ts:8
 
 > **getPrice**(`code`, `options?`): `Promise`\<[`MarketDataError`](../classes/MarketDataError.md) \| [`MarketPrice`](../classes/MarketPrice.md) \| ([`MarketDataError`](../classes/MarketDataError.md) \| [`MarketPrice`](../classes/MarketPrice.md))[]\>
 
-Defined in: src/lib/MarketDataFetcherInterface.ts:15
+Defined in: [src/lib/MarketDataFetcherInterface.ts:15](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketDataFetcherInterface.ts#L15)
 
 指定銘柄の価格情報を取得する。
 

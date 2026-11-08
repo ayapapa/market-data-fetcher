@@ -6,7 +6,7 @@
 
 # Interface: FetchResponse
 
-Defined in: [src/lib/Types.ts:91](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/Types.ts#L91)
+Defined in: [src/lib/Types.ts:91](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Types.ts#L91)
 
 Fetch response.
  FetchResponse
@@ -17,7 +17,7 @@ Fetch response.
 
 > **bodyText**: `string`
 
-Defined in: [src/lib/Types.ts:97](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/Types.ts#L97)
+Defined in: [src/lib/Types.ts:97](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Types.ts#L97)
 
 Body test.
 
@@ -27,7 +27,7 @@ Body test.
 
 > **code**: `string`
 
-Defined in: [src/lib/Types.ts:99](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/Types.ts#L99)
+Defined in: [src/lib/Types.ts:99](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Types.ts#L99)
 
 Ticker symbol.
 
@@ -37,7 +37,7 @@ Ticker symbol.
 
 > `optional` **error?**: `boolean`
 
-Defined in: [src/lib/Types.ts:105](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/Types.ts#L105)
+Defined in: [src/lib/Types.ts:105](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Types.ts#L105)
 
 Error flag.
 
@@ -47,7 +47,7 @@ Error flag.
 
 > `optional` **errorMsg?**: `string`
 
-Defined in: [src/lib/Types.ts:107](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/Types.ts#L107)
+Defined in: [src/lib/Types.ts:107](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Types.ts#L107)
 
 Error message.
 
@@ -57,7 +57,7 @@ Error message.
 
 > **key**: `string`
 
-Defined in: [src/lib/Types.ts:101](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/Types.ts#L101)
+Defined in: [src/lib/Types.ts:101](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Types.ts#L101)
 
 Cache key.
 
@@ -67,7 +67,7 @@ Cache key.
 
 > **status**: `number`
 
-Defined in: [src/lib/Types.ts:93](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/Types.ts#L93)
+Defined in: [src/lib/Types.ts:93](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Types.ts#L93)
 
 Status
 
@@ -77,7 +77,7 @@ Status
 
 > **statusText**: `string`
 
-Defined in: [src/lib/Types.ts:95](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/Types.ts#L95)
+Defined in: [src/lib/Types.ts:95](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Types.ts#L95)
 
 Status text.
 
@@ -87,6 +87,6 @@ Status text.
 
 > **time**: `number`
 
-Defined in: [src/lib/Types.ts:103](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/Types.ts#L103)
+Defined in: [src/lib/Types.ts:103](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Types.ts#L103)
 
 Response time.

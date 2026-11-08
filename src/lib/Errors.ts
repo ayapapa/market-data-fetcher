@@ -1,10 +1,9 @@
 import { REQUIRE } from './Contract.ts';
   
 export class InvalidParameter extends Error {
-  constructor(msg: string | null, param: { name: string }) {
-    msg = msg || "Invalid pamameter."
+  constructor(msg: string, param: { name: string }) {
     super(msg);
-    Object.assign(this, param, { code: 'EINVAL' });
+    Object.assign(this, param, { ecode: 'ERR_INVALID_ARG_TYPE' });
   }
 }
 
@@ -27,7 +26,7 @@ export class MarketDataError extends Error {
     super(msg);
     this.time     = time;
     this.code     = code;
-    this.error    = true;
+    this.error    = true; 
     this.errorMsg = msg;
   }
 
@@ -36,10 +35,10 @@ export class MarketDataError extends Error {
    * @param {object} obj {errorMsg, code, time}をプロパティに持つオブジェクト
    * @return {MarketDataError}
    */
-  static fromObject(obj: Record<string, unknown>) {
+  public static fromObject(obj: Record<string, unknown>) {
     REQUIRE(obj && typeof obj === "object", "引数不正");
     REQUIRE('errorMsg' in obj && typeof obj.errorMsg === "string", "引数不正");
-    REQUIRE('code' in obj && (typeof obj.code === "string" || Array.isArray(obj.code)), "引数不正");
+    REQUIRE('code' in obj && (typeof obj.code === "string"/* || Array.isArray(obj.code)*/), "引数不正");
     REQUIRE('time' in obj && typeof obj.time === "number", "引数不正");
     return new MarketDataError(
       obj.errorMsg as string,

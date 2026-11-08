@@ -8,7 +8,7 @@
 
 > **InternalOptions**\<`O`\> = `O` & [`InternalState`](../interfaces/InternalState.md)
 
-Defined in: [src/lib/Types.ts:111](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/Types.ts#L111)
+Defined in: [src/lib/Types.ts:111](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Types.ts#L111)
 
 Options
 

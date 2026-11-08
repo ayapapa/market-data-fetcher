@@ -6,7 +6,7 @@
 
 # Interface: MaketPriceOptions
 
-Defined in: [src/lib/MarketPrice.ts:61](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/MarketPrice.ts#L61)
+Defined in: [src/lib/MarketPrice.ts:61](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketPrice.ts#L61)
 
 銘柄相場情報のオプション
 
@@ -74,7 +74,7 @@ Defined in: [src/lib/MarketPrice.ts:61](https://github.com/ayapapa/market-data-f
 
 > **code**: `string`
 
-Defined in: [src/lib/MarketPrice.ts:6](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/MarketPrice.ts#L6)
+Defined in: [src/lib/MarketPrice.ts:6](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketPrice.ts#L6)
 
 #### Inherited from
 
@@ -86,7 +86,7 @@ Defined in: [src/lib/MarketPrice.ts:6](https://github.com/ayapapa/market-data-fe
 
 > `optional` **currency?**: [`CurrencyType`](../type-aliases/CurrencyType.md)
 
-Defined in: [src/lib/MarketPrice.ts:8](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/MarketPrice.ts#L8)
+Defined in: [src/lib/MarketPrice.ts:8](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketPrice.ts#L8)
 
 #### Inherited from
 
@@ -98,7 +98,7 @@ Defined in: [src/lib/MarketPrice.ts:8](https://github.com/ayapapa/market-data-fe
 
 > `optional` **diff?**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:71](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/MarketPrice.ts#L71)
+Defined in: [src/lib/MarketPrice.ts:71](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketPrice.ts#L71)
 
 前日比
 
@@ -108,7 +108,7 @@ Defined in: [src/lib/MarketPrice.ts:71](https://github.com/ayapapa/market-data-f
 
 > **name**: `string`
 
-Defined in: [src/lib/MarketPrice.ts:7](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/MarketPrice.ts#L7)
+Defined in: [src/lib/MarketPrice.ts:7](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketPrice.ts#L7)
 
 #### Inherited from
 
@@ -120,7 +120,7 @@ Defined in: [src/lib/MarketPrice.ts:7](https://github.com/ayapapa/market-data-fe
 
 > `optional` **preClose?**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:65](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/MarketPrice.ts#L65)
+Defined in: [src/lib/MarketPrice.ts:65](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketPrice.ts#L65)
 
 前日終値
 
@@ -130,7 +130,7 @@ Defined in: [src/lib/MarketPrice.ts:65](https://github.com/ayapapa/market-data-f
 
 > `optional` **preCloseTime?**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:69](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/MarketPrice.ts#L69)
+Defined in: [src/lib/MarketPrice.ts:69](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketPrice.ts#L69)
 
 前日終値成立時間(UTC Time[milliSec])
 
@@ -140,7 +140,7 @@ Defined in: [src/lib/MarketPrice.ts:69](https://github.com/ayapapa/market-data-f
 
 > **price**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:63](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/MarketPrice.ts#L63)
+Defined in: [src/lib/MarketPrice.ts:63](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketPrice.ts#L63)
 
 現在（または最新）値
 
@@ -150,7 +150,7 @@ Defined in: [src/lib/MarketPrice.ts:63](https://github.com/ayapapa/market-data-f
 
 > `optional` **rate?**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:73](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/MarketPrice.ts#L73)
+Defined in: [src/lib/MarketPrice.ts:73](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketPrice.ts#L73)
 
 前日比率[%]
 
@@ -160,6 +160,6 @@ Defined in: [src/lib/MarketPrice.ts:73](https://github.com/ayapapa/market-data-f
 
 > **time**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:67](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/MarketPrice.ts#L67)
+Defined in: [src/lib/MarketPrice.ts:67](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketPrice.ts#L67)
 
 価格成立時間(UTC Time[milliSec])

@@ -8,7 +8,7 @@
 
 > **LogProvider** = `Pick`\<`Console`, `"trace"` \| `"debug"` \| `"log"` \| `"info"` \| `"warn"` \| `"error"`\> & `object`
 
-Defined in: [src/lib/Types.ts:120](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/Types.ts#L120)
+Defined in: [src/lib/Types.ts:120](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Types.ts#L120)
 
 Logger
 

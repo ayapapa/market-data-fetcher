@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type Config, type FetchRequest, type FetchResponse, type Options,  } from "../src/lib/Types.ts";
 import { MarketDataFetcherBase } from "../src/lib/MarketDataFetcherBase.ts";
-import { MarketDataError } from '../src/lib/Errors.ts';
+import { InvalidParameter, MarketDataError } from '../src/lib/Errors.ts';
 import { MarketPrice, /*type MaketPriceOptions*/ } from '../src/lib/MarketPrice.ts';
 //import { type MarketDataFetcherInterface } from '../src/lib/MarketDataFetcherInterface.ts';
 import { MarketClassification } from '../src/lib/MarketClassification.ts';
@@ -174,14 +174,34 @@ describe('MarketDataFetcher test.', () => {
     }, () => {}, mockBody);
   });
 
+  it('getPrice-array', async () => {
+    const mockBody = mockData[9984];
+    await testWithMockFetch(async () => {
+      const code = '9984';
+      const fetcher = new TestFetcher();
+      const price = await fetcher.getPrice([code]);
+      expect(price).toMatchObject([{
+        code: code,
+        currency: 'JPY',
+        diff: -289,
+        name: "SoftBank Group Corp.",
+        price: 3980,
+        preClose: 4269,
+        tieme: 1793860200000,
+        preCloseTime: 1793773800000,
+        version: '0.1'
+      }]);
+    }, () => {}, mockBody);
+  });
+
   it('Error: getPrice(null)', async () => {
     const fetcher = new TestFetcher();
     await testWithMockFetch(async () => {
       await fetcher.getPrice(null as unknown as string)
     }, err => {
-      expect(err).instanceOf(TypeError);
+      expect(err).instanceOf(InvalidParameter);
       expect(err).toMatchObject({
-        code: 'ERR_INVALID_ARG_TYPE',
+        ecode: 'ERR_INVALID_ARG_TYPE',
         message: "[REQUIRE] Invalid parameter.",
         name: "`code` or `codes`",
       });

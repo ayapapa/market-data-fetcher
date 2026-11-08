@@ -4,7 +4,7 @@ import { DefaultLogger } from './Logger.ts';
 import { FileCache } from '@ayapapa-npm/file-cache-js';
 import { FileLock, type FileLockConfig } from '@ayapapa-npm/file-lock-js';
 import { MarketPrice } from './MarketPrice.ts';
-import { MarketDataError, MarketDataFetchError } from './Errors.ts';
+import { InvalidParameter, MarketDataError, MarketDataFetchError } from './Errors.ts';
 import { type FetchRequest, type FetchResponse } from './Types.ts';
 import { type MarketDataFetcherInterface } from './MarketDataFetcherInterface.ts';
 
@@ -268,7 +268,7 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
   async #getDataParallel(codes: string[], options: InternalOptions<O>): Promise<(MarketPrice | MarketDataError)[]> {
     // 事前条件チェック
     REQUIRE(codes && Array.isArray(codes) && codes.length > 0 && codes.every(c => typeof c === "string"), 
-      "Invalid parameter.", TypeError, null, { code: 'ERR_INVALID_ARG_TYPE', name: '`code` or `codes`'});
+      "Invalid parameter.", InvalidParameter, { name: '`code` or `codes`' }, { ecode: 'ERR_INVALID_ARG_TYPE'});
     const lockTimeout = options.lockTimeout ?? this.#config.lockTimeout;
     const lockTtl = options.lockTtl ?? this.#config.lockTtl;
     const getData = async () => {

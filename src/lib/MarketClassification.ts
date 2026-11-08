@@ -24,24 +24,24 @@ const CryptoTickerMap = {
    * 初期バージョン(2025/4時点)では、自分が管理したいティッカーのみに絞っている
    */
 const CurrencyPairMap = {
-    USDJPY: {currency: "JPY", name: "米ドル/円"},
-    EURJPY: {currency: "JPY", name: "ユーロ/円"},
-    GBPJPY: {currency: "JPY", name: "英ポンド/円"},
-    AUDJPY: {currency: "JPY", name: "豪ドル/円"},
-    NZDJPY: {currency: "JPY", name: "NZドル/円"},
-    CADJPY: {currency: "JPY", name: "カナダドル/円"},
-    CHFJPY: {currency: "JPY", name: "スイスフラン/円"},
-    MXNJPY: {currency: "JPY", name: "メキシコペソ/円"},
-    ZARJPY: {currency: "JPY", name: "南アフリカランド/円"},
-    TRYJPY: {currency: "JPY", name: "トルコリラ/円"},
-    EURUSD: {currency: "USD", name: "ユーロ/米ドル"},
-    GBPUSD: {currency: "USD", name: "英ポンド/米ドル"},
-    AUDUSD: {currency: "USD", name: "豪ドル/米ドル"},
-    NZDUSD: {currency: "USD", name: "NZドル/米ドル"},
-    USDCHF: {currency: "CHF", name: "米ドル/スイスフラン"},
-    USDCAD: {currency: "CAD", name: "米ドル/カナダドル"},
-    EURGBP: {currency: "GBP", name: "ユーロ/英ポンド"},
-    EURCHF: {currency: "CHF", name: "ユーロ/スイスフラン"},
+    USDJPY: {currency: "JPY", name: "USD/JPY"},
+    EURJPY: {currency: "JPY", name: "EUR/JPY"},
+    GBPJPY: {currency: "JPY", name: "GBP/JPY"},
+    AUDJPY: {currency: "JPY", name: "AUD/JPY"},
+    NZDJPY: {currency: "JPY", name: "NZD/JPY"},
+    CADJPY: {currency: "JPY", name: "CAD/JPY"},
+    CHFJPY: {currency: "JPY", name: "CHF/JPY"},
+    MXNJPY: {currency: "JPY", name: "MXN/JPY"},
+    ZARJPY: {currency: "JPY", name: "ZAR/JPY"},
+    TRYJPY: {currency: "JPY", name: "TRY/JPY"},
+    EURUSD: {currency: "USD", name: "EUR/USD"},
+    GBPUSD: {currency: "USD", name: "GBP/USD"},
+    AUDUSD: {currency: "USD", name: "AUD/USD"},
+    NZDUSD: {currency: "USD", name: "NZD/USD"},
+    USDCHF: {currency: "CHF", name: "USD/CHF"},
+    USDCAD: {currency: "CAD", name: "USD/CAD"},
+    EURGBP: {currency: "GBP", name: "EUR/GBP"},
+    EURCHF: {currency: "CHF", name: "EUR/CHF"},
   } as Record<string, { currency: string, name: string }>;
 
 /**
@@ -72,11 +72,11 @@ export const MarketClassification = {
    */
   classify(code: string): MarketType | undefined {
     if (this.isCrypto(code)) return 'CRYPTO';
+    if (this.isMetal(code)) return 'METAL';
     if (this.isJpFund(code)) return 'JPFUND';
     if (this.isJpStock(code)) return 'JPSTOCK';
     if (this.isUsStock(code)) return 'USSTOCK';
     if (this.isCurrency(code)) return 'CURRENCY';
-    if (this.isMetal(code)) return 'METAL';
     return undefined;
   },
 

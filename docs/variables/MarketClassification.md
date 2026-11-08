@@ -8,7 +8,7 @@
 
 > `const` **MarketClassification**: `object`
 
-Defined in: [src/lib/MarketClassification.ts:67](https://github.com/ayapapa/market-data-fetcher/blob/dda17c28f9529e28c6daf6c1fbc42d0113de9003/src/lib/MarketClassification.ts#L67)
+Defined in: [src/lib/MarketClassification.ts:67](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketClassification.ts#L67)
 
 銘柄コード等を判定するクラス
 日本株・ETF、日本投信、米株・ETFなどを判定する。
