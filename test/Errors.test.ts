@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, /*expectTypeOf,*/ it, vi } from 'vitest';
 import { MarketDataError, MarketDataFetchError  } from '../src/index.ts';
-//import { type Config, type CurrencyType, type FetchMode, type FetchRequest, type FetchResponse, type LogProvider, type MarketType, type Options,  } from "../src/lib/Types.ts";
 
 beforeEach(() => {
   vi.restoreAllMocks();
@@ -10,7 +9,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('FileLockOptions test.', () => {
+describe('Error test.', () => {
 
   it('MarketDataError.fromObject', () => {
     const time = Date.now();

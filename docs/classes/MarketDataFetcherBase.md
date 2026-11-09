@@ -6,7 +6,7 @@
 
 # Abstract Class: MarketDataFetcherBase\<O\>
 
-Defined in: [src/lib/MarketDataFetcherBase.ts:15](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketDataFetcherBase.ts#L15)
+Defined in: [src/lib/MarketDataFetcherBase.ts:15](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketDataFetcherBase.ts#L15)
 
 市場情報取得基本クラス。
 情報のキャッシュと排他制御を行う。
@@ -27,7 +27,7 @@ Defined in: [src/lib/MarketDataFetcherBase.ts:15](https://github.com/ayapapa/mar
 
 > `protected` **new MarketDataFetcherBase**\<`O`\>(`config`): `MarketDataFetcherBase`\<`O`\>
 
-Defined in: [src/lib/MarketDataFetcherBase.ts:49](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketDataFetcherBase.ts#L49)
+Defined in: [src/lib/MarketDataFetcherBase.ts:49](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketDataFetcherBase.ts#L49)
 
 コンストラクタ
 
@@ -49,7 +49,7 @@ Defined in: [src/lib/MarketDataFetcherBase.ts:49](https://github.com/ayapapa/mar
 
 > **get** **marketType**(): [`MarketType`](../type-aliases/MarketType.md)
 
-Defined in: [src/lib/MarketDataFetcherBase.ts:33](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketDataFetcherBase.ts#L33)
+Defined in: [src/lib/MarketDataFetcherBase.ts:33](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketDataFetcherBase.ts#L33)
 
 市場種別
 
@@ -63,7 +63,7 @@ Defined in: [src/lib/MarketDataFetcherBase.ts:33](https://github.com/ayapapa/mar
 
 > `abstract` `protected` **\_buildPriceRequest**(`code`, `_options`): [`FetchRequest`](../interfaces/FetchRequest.md) \| `null`
 
-Defined in: [src/lib/MarketDataFetcherBase.ts:87](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketDataFetcherBase.ts#L87)
+Defined in: [src/lib/MarketDataFetcherBase.ts:87](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketDataFetcherBase.ts#L87)
 
 一つのコードに対する価格情報取得リクエストを生成する
 
@@ -85,9 +85,9 @@ Defined in: [src/lib/MarketDataFetcherBase.ts:87](https://github.com/ayapapa/mar
 
 ### \_parseResponse()
 
-> `protected` **\_parseResponse**(`response`, `options`): \[[`MarketDataError`](MarketDataError.md) \| [`MarketPrice`](MarketPrice.md), `boolean`\]
+> `protected` **\_parseResponse**(`response`, `options`): `Promise`\<\[[`MarketDataError`](MarketDataError.md) \| [`MarketPrice`](MarketPrice.md), `boolean`\]\>
 
-Defined in: [src/lib/MarketDataFetcherBase.ts:117](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketDataFetcherBase.ts#L117)
+Defined in: [src/lib/MarketDataFetcherBase.ts:100](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketDataFetcherBase.ts#L100)
 
 レスポンス解析。
 1レスポンス1銘柄に対応した関数。1レスポンスで複数銘柄に対応するには、本クラスをオーバーライドして実装する。
@@ -104,7 +104,7 @@ Defined in: [src/lib/MarketDataFetcherBase.ts:117](https://github.com/ayapapa/ma
 
 #### Returns
 
-\[[`MarketDataError`](MarketDataError.md) \| [`MarketPrice`](MarketPrice.md), `boolean`\]
+`Promise`\<\[[`MarketDataError`](MarketDataError.md) \| [`MarketPrice`](MarketPrice.md), `boolean`\]\>
 
 ***
 
@@ -112,7 +112,7 @@ Defined in: [src/lib/MarketDataFetcherBase.ts:117](https://github.com/ayapapa/ma
 
 > **getPrice**(`code`, `options?`): `Promise`\<[`MarketDataError`](MarketDataError.md) \| [`MarketPrice`](MarketPrice.md) \| ([`MarketDataError`](MarketDataError.md) \| [`MarketPrice`](MarketPrice.md))[]\>
 
-Defined in: [src/lib/MarketDataFetcherBase.ts:66](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/MarketDataFetcherBase.ts#L66)
+Defined in: [src/lib/MarketDataFetcherBase.ts:66](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketDataFetcherBase.ts#L66)
 
 Get price information.
 

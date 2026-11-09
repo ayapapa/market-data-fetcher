@@ -43,8 +43,8 @@
     "prettyLog": "powershell -Command \"Get-Content ./logs/file-lock.log | npx pino-pretty --translateTime 'SYS:standard'  --ignore 'pid,hostname' | Set-Content ./logs/pretty.log -Encoding utf8\"",
     "coverage": "vitest run --coverage",
     "coverage:ui": "vitest run --coverage && start coverage/index.html",
-    "check": "npm run typecheck && npm run lint && npm run build && npm run build:doc && npm run coverage",
-    "check:ui": "npm run typecheck && npm run lint && npm run build && npm run build:doc && npm run coverage:ui",
+    "check": "npm run typecheck && npm run lint && npm run build && npm run coverage",
+    "check:ui": "npm run typecheck && npm run lint && npm run build && npm run coverage:ui",
     "release:check": "npm run check",
     "prepublishOnly": "npm run release:check",
     "lint": "eslint ."
@@ -68,7 +68,7 @@
     "vitest": "^5.0.5"
   },
   "dependencies": {
-    "@ayapapa-npm/contracts-js": "^0.7.2",
+    "@ayapapa-npm/contracts-js": "^0.7.3",
     "@ayapapa-npm/file-cache-js": "^0.1.0-alpha.4",
     "@ayapapa-npm/file-lock-js": "^0.1.0-beta.2",
     "@ayapapa-npm/pretty-console-js": "^0.2.5"

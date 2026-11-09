@@ -1,6 +1,6 @@
-import { Contracts, ENSURE, REQUIRE } from './Contract.ts';
+import { Contracts, ENSURE, REQUIRE, VERIFY_DEBUG } from './Contract.ts';
 import { type Config, type InternalOptions, type MarketType, type Options as UserOptions } from './Types.ts';
-import { DefaultLogger } from './Logger.ts';
+import { DefaultLogger } from './DefaultLogger.ts';
 import { FileCache } from '@ayapapa-npm/file-cache-js';
 import { FileLock, type FileLockConfig } from '@ayapapa-npm/file-lock-js';
 import { MarketPrice } from './MarketPrice.ts';
@@ -32,16 +32,16 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
   /** 市場種別 */
   public get marketType(): MarketType { return this.#marketType; };
 
-  /** ファイルキャッシュ */
-  #cache: FileCache;
   /** 現在の設定 */
   #config: Required<Config>;
   /** 連続フェッチ抑制のためのディレイ用タイマー */
-  #delayTimer: Promise<void> = Promise.resolve(undefined);
+  #delayTimer: Promise<void> | undefined;
+  /** ファイルキャッシュ */
+  readonly #cache: FileCache;
   /** ファイルロック用キー */
-  #lockKey: string;
+  readonly #lockKey: string;
   /** 市場種別 */
-  #marketType: MarketType;
+  readonly #marketType: MarketType;
 
   /**
    * コンストラクタ
@@ -73,7 +73,7 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
    * レスポンスを解析し価格データを生成する。
    * ※1レスポンスで1データを生成する
    */
-  protected abstract _buildPrice(_response: FetchResponse, _options: O): MarketPrice | MarketDataError | [MarketPrice | MarketDataError, boolean];
+  protected abstract _buildPrice(_response: FetchResponse, _options: O): Promise<MarketPrice | MarketDataError | [MarketPrice | MarketDataError, boolean]>;
 
   /**
    * レスポンスを解析しローソク足データを生成する。
@@ -95,36 +95,26 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
 
   /**
    * @internal
-   * レスポンスを解析しデータを生成する。
-   * ※1レスポンスで1データを生成する
+   * キャッシュ情報を設定（更新）する
    */
-  protected _buildData(response: FetchResponse, options: InternalOptions<O>): [MarketPrice | MarketDataError, boolean] {
-    /* キャンドルデータも扱うようになったら復活
-    const build = {
-      candle: () => this._buildCandle(response, options),
-      price:  () => this._buildPrice(response, options)
-    };
-    return build[options.target]();
-    */
-   const data = this._buildPrice(response, options);
-   return Array.isArray(data) ? data : [data, false];
-  } 
+  protected async _getCache(key: string): Promise<Record<string, unknown> | undefined> {
+    return (await this.#cache.get(key)) as Record<string, unknown> | undefined
+  }
 
   /**
    * レスポンス解析。
    * 1レスポンス1銘柄に対応した関数。1レスポンスで複数銘柄に対応するには、本クラスをオーバーライドして実装する。
    */
-  protected _parseResponse(response: FetchResponse, options: InternalOptions<O>): [MarketPrice | MarketDataError, boolean] {
+  protected async _parseResponse(response: FetchResponse, options: InternalOptions<O>): Promise<[MarketPrice | MarketDataError, boolean]> {
     try {
       return response.error ?
           [new MarketDataError(response.errorMsg + response.bodyText, response.code), false] :
-          this._buildData(response, options); 
+          await this.#buildData(response, options); 
     }
     catch (err) {
       this.#config.logger.trace(err);
       if (err instanceof MarketDataFetchError) {
-        const message = err instanceof Error ? err.message : String(err);
-        return [new MarketDataError(message, response.code), false];
+        return [new MarketDataError(err.message, response.code), false];
       }
       throw err;
     }
@@ -134,12 +124,29 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
    * @internal
    * キャッシュ情報を設定（更新）する
    */
-  protected async _setCache(key: string, data: unknown, options: InternalOptions<O>): Promise<void> {
+  protected async _setCache(key: string, data: unknown, options: O): Promise<void> {
     if (!this.#config.cache) return;
     const ttlMs = options.cacheExpiration ?? this.#config.cacheExpiration;
     if (ttlMs <= 0) return;
     await this.#cache.set(key, data, { ttlMs });
   }
+
+  /**
+   * @internal
+   * レスポンスを解析しデータを生成する。
+   * ※1レスポンスで1データを生成する
+   */
+  async #buildData(response: FetchResponse, options: InternalOptions<O>): Promise<[MarketPrice | MarketDataError, boolean]> {
+    /* キャンドルデータも扱うようになったら復活
+    const build = {
+      candle: () => this._buildCandle(response, options),
+      price:  () => this._buildPrice(response, options)
+    };
+    return build[options.target]();
+    */
+   const data = await this._buildPrice(response, options);
+   return Array.isArray(data) ? data : [data, false];
+  } 
 
   /**
    * @internal
@@ -180,16 +187,6 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
       }
     }
     return [requests, cachedDataArray];
-  }
-
-  /** 遅延タイマー作成 */
-  async #createDelayTimer(): Promise<void> {
-    return new Promise(resolve => {
-      const jitter = 0.2;
-      setTimeout(() => {
-        resolve(undefined);
-      }, Math.round(this.#config.fetchInterval * (1 - jitter +  Math.random() * (0.2 * 2))));
-    });
   }
 
   /**
@@ -272,7 +269,6 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
     const lockTimeout = options.lockTimeout ?? this.#config.lockTimeout;
     const lockTtl = options.lockTtl ?? this.#config.lockTtl;
     const getData = async () => {
-      await this.#delayTimer;
       // リクエスト生成およびキャッシュ済データ取得
       const [requests, dataArray] = await this.#buildRequestsAndGetCache(codes, options);
       this.#config.logger.trace(requests, dataArray);
@@ -282,7 +278,7 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
           const responses = await this.#fetchContents(requests);
           this.#config.logger.trace(responses);
           for (let i = 0; i < responses.length; i++) {
-            const [data, isCached] = this._parseResponse(responses[i], options);
+            const [data, isCached] = await this._parseResponse(responses[i], options);
             this.#config.logger.trace(data);
             dataArray.push(data);
             if (!isCached)
@@ -298,22 +294,27 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
       const ret = [] as (MarketPrice|MarketDataError)[];
       codes.forEach(code => {
         const found = dataArray.find(data => String(data.code).toUpperCase() === String(code).toUpperCase());
-        if (found) ret.push(found);
-        else       ret.push(new MarketDataError(`銘柄コード不正 code =${code}`, String(code)));
+        VERIFY_DEBUG(!!found, 
+          "No response found for the requested ticker symbol. This may indicate an issue.", 
+          MarketDataError, [code, Date.now()]);
+        ret.push(found!);
       });
 
-      // 連続フェッチを緩和するため、若干(0.2~0.5秒程度)スリープするためのタイマーを作成する
-      this.#delayTimer = this.#createDelayTimer();
-
       this.#config.logger.trace(ret);
-      ENSURE(ret.length > 0, `データ取得失敗。codes =${codes}, results =${ret}`, MarketDataError);
+      ENSURE(ret.length > 0, `Failed to fetch data.`, MarketDataError, [codes, Date.now()], { results: ret });
       return ret;
     };
+
+    // 遅延タイマー終了まで待つ
+    await this.#waitDeleyTimer();
 
     const ret = this.#config.lock 
       ? await FileLock.withLock(this.#lockKey, getData, { timeoutMs: lockTimeout, ttlMs: lockTtl }) 
       : await getData();
 
+    // 遅延タイマー開始
+    // 星★★★　fetchがあったかどうか（つまり、リクエストが1個以上あったかどうかで、タイマー掛けるか否かを判定せよ！！
+    this.#startDelayTimer();
     return ret;
   }
 
@@ -330,6 +331,16 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
     return prices;
   }
 
+  /** 遅延タイマー開始 */
+  #startDelayTimer(): void {
+    this.#delayTimer = new Promise(resolve => {
+      const jitter = 0.2;
+      setTimeout(() => {
+        resolve(undefined);
+      }, Math.round(this.#config.fetchInterval * (1 - jitter +  Math.random() * (0.2 * 2))));
+    });
+  }
+
   /**
    * 一つのコードが正しければリクエストを生成。さもなくばデータ配列にえらー情報を追加
    */
@@ -337,9 +348,24 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
     if (this._isValidCode(code)) {
       return this._buildPriceRequest(code, options);
     }
-    dataArray.push(new MarketDataError(`銘柄コード不正 code =${code}`, code));
+    // ★★★
+    // コード不正はキャッシュ対象外
+    // したがって、ここでエラーデータを返すことで、クライアントにエラーをh知らせる。
+    // ただし、エラースローの有効無効フラグを導入したのなら、ここでは、投げるよ！！
+    dataArray.push(new MarketDataError(`Invalid ticker symbol.`, code));
     return null;
   }
+
+  /**
+   * @internal
+   * 遅延タイマーが終わるのを待つ
+   */
+  async #waitDeleyTimer() {
+    if (this.#delayTimer)
+      await this.#delayTimer;
+    this.#delayTimer = undefined;
+  }
+  
 }
 
 

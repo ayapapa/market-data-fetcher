@@ -6,7 +6,7 @@
 
 # Class: MarketDataFetchError
 
-Defined in: [src/lib/Errors.ts:57](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Errors.ts#L57)
+Defined in: [src/lib/Errors.ts:57](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/Errors.ts#L57)
 
 Maket data 取得時のフェッチエラー、あるいは、レスポンスデータが想定通りでない場合に投げるエラー。
 本クラスインスタンスがthrowされた場合は、エラー内容がキャッシュ対象となり、
@@ -22,7 +22,7 @@ Maket data 取得時のフェッチエラー、あるいは、レスポンスデ
 
 > **new MarketDataFetchError**(`msg`, `code`, `time?`): `MarketDataFetchError`
 
-Defined in: [src/lib/Errors.ts:64](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Errors.ts#L64)
+Defined in: [src/lib/Errors.ts:64](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/Errors.ts#L64)
 
 コンストラクタ
 
@@ -72,7 +72,7 @@ Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
 
 > `readonly` **code**: `string` \| `string`[]
 
-Defined in: [src/lib/Errors.ts:15](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Errors.ts#L15)
+Defined in: [src/lib/Errors.ts:15](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/Errors.ts#L15)
 
 #### Inherited from
 
@@ -84,7 +84,7 @@ Defined in: [src/lib/Errors.ts:15](https://github.com/ayapapa/market-data-fetche
 
 > `readonly` **error**: `boolean`
 
-Defined in: [src/lib/Errors.ts:16](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Errors.ts#L16)
+Defined in: [src/lib/Errors.ts:16](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/Errors.ts#L16)
 
 #### Inherited from
 
@@ -96,7 +96,7 @@ Defined in: [src/lib/Errors.ts:16](https://github.com/ayapapa/market-data-fetche
 
 > `readonly` **errorMsg**: `string`
 
-Defined in: [src/lib/Errors.ts:17](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Errors.ts#L17)
+Defined in: [src/lib/Errors.ts:17](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/Errors.ts#L17)
 
 #### Inherited from
 
@@ -144,7 +144,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
 
 > `readonly` **time**: `number`
 
-Defined in: [src/lib/Errors.ts:14](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Errors.ts#L14)
+Defined in: [src/lib/Errors.ts:14](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/Errors.ts#L14)
 
 #### Inherited from
 
@@ -248,7 +248,7 @@ a();
 
 > `static` **fromObject**(`obj`): [`MarketDataError`](MarketDataError.md)
 
-Defined in: [src/lib/Errors.ts:38](https://github.com/ayapapa/market-data-fetcher/blob/b3446d4ccc2b0e57df14990f50b518bad5865e6d/src/lib/Errors.ts#L38)
+Defined in: [src/lib/Errors.ts:38](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/Errors.ts#L38)
 
 オブジェクトからインスタンスを生成するファクトリー
 

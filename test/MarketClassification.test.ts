@@ -19,7 +19,6 @@ describe('MarketClassification test.', () => {
     expect(MarketClassification.classify('USDJPY')).toBe('CURRENCY');
     expect(MarketClassification.classify('0231118A')).toBe('JPFUND');
     expect(MarketClassification.classify('HOGEHOGEHOGEHOGEHOGEHOGEHOGEHOGE')).toBeUndefined();
-
   });
 
 });

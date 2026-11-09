@@ -20,6 +20,7 @@ export class MarketData {
    * @param obj 
    */
   public static fromObject(_obj: Record<string, unknown>) {
+    // v8 ignore next
     return null as unknown as MarketData; // 実装はサブクラスで行う
   }
 
@@ -61,15 +62,27 @@ export class MarketData {
 export interface MaketPriceOptions extends MaketDataOptions {
   /** 現在（または最新）値 */
   price:    number;
-  /** 前日終値 */
+  /** 
+   * 前日終値
+   * デフォルトは、priceと同値。 
+   */
   preClose?: number;
   /** 価格成立時間(UTC Time[milliSec]) */
   time:     number;
-  /** 前日終値成立時間(UTC Time[milliSec]) */
+  /**
+   * 前日終値成立時間(UTC Time[milliSec])
+   * デフォルトは、timeと同値 
+   */
   preCloseTime?: number;
-  /** 前日比 */
+  /** 
+   * 前日比
+   * デフォルトは、前日終値と現在地から計算した値。
+   */
   diff?: number;
-  /** 前日比率[%] */
+  /**
+   * 前日比率[%] 
+   * デフォルトは、前日終値と現在地から計算した値。
+   */
   rate?: number;
 }
 
@@ -97,7 +110,9 @@ export class MarketPrice extends MarketData {
     this.preCloseTime = preCloseTime ?? time;
     this.diff         = diff ?? price - this.preClose;
     this.rate         = rate ?? (this.preClose !== 0 ? this.diff / this.preClose * 100 : 0);
-    this.origin       = 'origin' in options ? options.origin as MarketPrice : undefined;
+    if ('origin' in options) {
+      this.origin = options.origin as MarketPrice; 
+    }
   }
 
   /**
@@ -106,7 +121,7 @@ export class MarketPrice extends MarketData {
    * @param currentRate     現在の通貨レート。エラーチェックは行わない
    * @param preCloseRate    前日終値時点の通貨レート。省略時は、currentRateを利用
    */
-  convertTo(targetCurrency: CurrencyType, currentRate: number, preCloseRate: number) {
+  convertTo(targetCurrency: CurrencyType, currentRate: number, preCloseRate?: number) {
     preCloseRate = preCloseRate ?? currentRate;
     const target = structuredClone(this) as MaketPriceOptions;
     target.price     = this.price * currentRate;
@@ -114,7 +129,7 @@ export class MarketPrice extends MarketData {
     target.diff      = target.price - target.preClose;
     target.rate      = target.preClose > 0 ? target.diff / target.preClose * 100 : 0;
     target.currency  = targetCurrency;
-    return MarketPrice.fromObject({ origin: this, ...target });
+    return MarketPrice.fromObject({ ...target, origin: this });
   }
 
   /**
@@ -126,11 +141,11 @@ export class MarketPrice extends MarketData {
     REQUIRE('name' in obj && typeof obj.name === "string", "引数不正");
     REQUIRE('price' in obj && typeof obj.price === "number", "引数不正");
     REQUIRE('time' in obj && typeof obj.time === "number", "引数不正");
-    REQUIRE('currency' in obj && (typeof obj.currency === "string" || obj.currency === null), "引数不正");
-    REQUIRE('preClose' in obj && (typeof obj.preClose === "number" || obj.preClose === undefined), "引数不正");
-    REQUIRE('preCloseTime' in obj && (typeof obj.preCloseTime === "number" || obj.preCloseTime === undefined), "引数不正");
-    REQUIRE('diff' in obj && (typeof obj.diff === "number" || obj.diff === undefined), "引数不正");
-    REQUIRE('rate' in obj && (typeof obj.rate === "number" || obj.rate === undefined), "引数不正");
+    REQUIRE('currency' in obj === false || typeof obj.currency === "string" || obj.currency === undefined, "引数不正");
+    REQUIRE('preClose' in obj === false || typeof obj.preClose === "number" || obj.preClose === undefined, "引数不正");
+    REQUIRE('preCloseTime' in obj === false || typeof obj.preCloseTime === "number" || obj.preCloseTime === undefined, "引数不正");
+    REQUIRE('diff' in obj === false || typeof obj.diff === "number" || obj.diff === undefined, "引数不正");
+    REQUIRE('rate' in obj === false || typeof obj.rate === "number" || obj.rate === undefined, "引数不正");
     return new MarketPrice(obj as unknown as MaketPriceOptions);
   }
 }

@@ -1,4 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { type ErrorClassType } from '@ayapapa-npm/contracts-js';
 import { type Config, type FetchRequest, type FetchResponse, type Options,  } from "../src/lib/Types.ts";
 import { MarketDataFetcherBase } from "../src/lib/MarketDataFetcherBase.ts";
 import { InvalidParameter, MarketDataError } from '../src/lib/Errors.ts';
@@ -18,12 +21,33 @@ afterEach(() => {
 });
 
 class TestFetcher extends MarketDataFetcherBase {
+  public numberOfBuildPriceCalled: number = 0;
+  #isValidCode: boolean = true;
+  #cached: boolean = false;
+  #ErrorClass: ErrorClassType | string | undefined = undefined;
+  #eMsg: string = "something error";
 
-  constructor(config: Config = {}) {
+  public constructor(config: Config & { isValidCode?: boolean, cached?: boolean, ErrorClass?: ErrorClassType | string, eMsg?: string } = {}) {
     super({ ...config, marketType: 'JPSTOCK' });
+    this.#isValidCode = config?.isValidCode ?? this.#isValidCode;
+    this.#cached = config?.cached ?? this.#cached;
+    this.#ErrorClass = config?.ErrorClass ?? this.#ErrorClass;
+    this.#eMsg = config?.eMsg ?? this.#eMsg;
   }
 
-  protected _buildPrice(response: FetchResponse, _options: Options): MarketPrice | MarketDataError {
+  public hasCache(code: string) {
+    const key = this.#getKey(code)
+    return this._getCache(key) !== undefined;
+  }
+
+  protected override async _buildPrice(response: FetchResponse, options: Options): Promise<MarketPrice | MarketDataError | [MarketPrice | MarketDataError, boolean]> {
+    this.numberOfBuildPriceCalled++;
+    // 例外を投げるなら、MarketDataFetchError以外のエラー（ああ、名前変えないとね。。。。）
+    if (this.#ErrorClass) {
+      if (typeof this.#ErrorClass === 'string')
+        throw this.#ErrorClass;
+      throw new this.#ErrorClass(this.#eMsg, response.code);
+    }
     try {
       const json = JSON.parse(response.bodyText);
       // 構造チェック
@@ -70,7 +94,13 @@ class TestFetcher extends MarketDataFetcherBase {
       const diff = price - preClose;
       const rate = preClose === 0 ? 0 : diff / preClose * 100;
       const p = new MarketPrice({code, name, price, time, currency, preClose, preCloseTime, diff, rate});
-      return p;
+      if (this.#cached) {
+        await this._setCache(response.key, p, options);
+        return [p, true];
+      }
+      else {
+          return p;
+      }
       //return this._onBuildPrice(price, json, config);
     }
     catch (err) {
@@ -92,10 +122,10 @@ class TestFetcher extends MarketDataFetcherBase {
     */
   }
 
-  protected _buildPriceRequest(code: string, _options: Options): FetchRequest | null {
+  protected override _buildPriceRequest(code: string, _options: Options): FetchRequest | null {
     const params = { interval: '1h', range: '5d' };
     const url = buildUrl(`https://hogehoge.com/api/v10/${code}.T`, params);
-    const key = `toreaezuKey_${code}_${JSON.stringify(params)}`
+    const key = this.#getKey(code, params);//`toreaezuKey_${code}_${JSON.stringify(params)}`
     const request: FetchRequest = {
       code: String(code).toUpperCase(),
       key,
@@ -105,11 +135,19 @@ class TestFetcher extends MarketDataFetcherBase {
   }
 
   protected _isValidCode(code: string): boolean {
-    return MarketClassification.isJpStock(code);
+    return this.#isValidCode ?? MarketClassification.isJpStock(code);
+  }
+
+  #getKey(code: string, params: Record<string, unknown> = { interval: '1h', range: '5d' }) {
+    return `toreaezuKey_${code}_${JSON.stringify(params)}`;
   }
 }
 
 describe('MarketDataFetcher test.', () => {
+
+  stashCache();
+  restoreCache();
+  console.log("stop");
 
   it('new', () => {
     const fetcher = new TestFetcher();
@@ -126,23 +164,54 @@ describe('MarketDataFetcher test.', () => {
     expect(fetcher.marketType).toBe('JPSTOCK');
   });
 
-  async function testWithMockFetch(cb: () => Promise<void>, errorCb: (err: unknown) => void, body: (string | Record<string, unknown>) = { body: "", status: 404 }) {
-    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-      typeof body === 'string' 
-      ? new Response(body, {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      })
-      : new Response(body.body as string, {
-        status: body.status as number,
-        statusText: 'NOT FOUND.',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      }),
-    );
+  function getCacheDir() {
+    return path.join(process.cwd(), '.cache');
+  }
+
+  function stashCache() {
+    const cacheDir = getCacheDir();
+    const stachDir = path.join(cacheDir, '.stash');
+    fs.mkdirSync(stachDir, { recursive: true });
+    fs.readdirSync(cacheDir, { withFileTypes: true })
+    .filter( f => f.isFile())
+    .forEach(f => fs.renameSync(path.join(cacheDir, f.name), path.join(stachDir, f.name)));
+  }
+
+  function restoreCache() {
+    const cacheDir = getCacheDir();
+    const stachDir = path.join(cacheDir, '.stash');
+    fs.readdirSync(stachDir, { withFileTypes: true })
+    .filter( f => f.isFile())
+    .forEach(f => fs.renameSync(path.join(stachDir, f.name), path.join(cacheDir, f.name)));
+  }
+
+  async function testWithMockFetch(cb: () => Promise<void>, errorCb: (err: unknown) => void, body: (string | Record<string, unknown>) = { throwError: true, error: true, body: "", status: 404 }) {
+    stashCache();
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation/*mockResolvedValue*/(async (): Promise<Response> => {
+      let ret;
+      if (typeof body === 'string') {
+        ret = new Response(body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        });
+      }
+      else if (body.error) {
+        if (body.throwError) throw new Error(body.body as string);
+        else                 throw body.body as string;
+      }
+      else {
+        ret = new Response(body.body as string, {
+          status: body.status as number,
+          statusText: 'NOT FOUND.',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        });
+      }
+      return new Promise((resolve) => resolve(ret));
+    });
     try {
       await cb();
     }
@@ -151,47 +220,96 @@ describe('MarketDataFetcher test.', () => {
     }
     finally {
       fetchMock.mockRestore();
+      restoreCache();
     }
   }
 
   it('getPrice', async () => {
-    const mockBody = mockData[9984];
+    const code = '9984';
+    const body = mockBody[code];
+    const mp = mockPrices[code];
     await testWithMockFetch(async () => {
-      const code = '9984';
       const fetcher = new TestFetcher();
       const price = await fetcher.getPrice(code);
-      expect(price).toMatchObject({
-        code: code,
-        currency: 'JPY',
-        diff: -289,
-        name: "SoftBank Group Corp.",
-        price: 3980,
-        preClose: 4269,
-        tieme: 1793860200000,
-        preCloseTime: 1793773800000,
-        version: '0.1'
-      });
-    }, () => {}, mockBody);
+      expect(price).toMatchObject(mp);
+    }, () => {}, body);
+  });
+
+  it('getPrice no lock', async () => {
+    const code = '9984';
+    const body = mockBody[code];
+    const mp = mockPrices[code];
+    await testWithMockFetch(async () => {
+      const fetcher = new TestFetcher({ lock: false });
+      const price = await fetcher.getPrice(code);
+      expect(price).toMatchObject(mp);
+    }, () => {}, body);
+  });
+
+  it('getPrice no cache', async () => {
+    const code = '9984';
+    const body = mockBody[code];
+    const mp = mockPrices[code];
+    await testWithMockFetch(async () => {
+      const fetcher = new TestFetcher({ cache: false });
+      const price = await fetcher.getPrice(code);
+      expect(price).toMatchObject(mp);
+    }, () => {}, body);
+  });
+
+  it('getPrice no cache', async () => {
+    const code = '9984';
+    const body = mockBody[code];
+    const mp = mockPrices[code];
+    await testWithMockFetch(async () => {
+      const fetcher = new TestFetcher({ cache: true, cacheExpiration: 0 });
+      const price = await fetcher.getPrice(code);
+      expect(price).toMatchObject(mp);
+    }, () => {}, body);
+  });
+
+  it('getPrice sequential', async () => {
+    const code = '9984';
+    const body = mockBody[code];
+    const mp = mockPrices[code];
+    await testWithMockFetch(async () => {
+      const fetcher = new TestFetcher({ fetchMode: 'sequential' });
+      const price = await fetcher.getPrice(code);
+      expect(price).toMatchObject(mp);
+    }, () => {}, body);
   });
 
   it('getPrice-array', async () => {
-    const mockBody = mockData[9984];
+    const code = '9984';
+    const body = mockBody[code];
+    const mp = mockPrices[code];
     await testWithMockFetch(async () => {
-      const code = '9984';
       const fetcher = new TestFetcher();
       const price = await fetcher.getPrice([code]);
-      expect(price).toMatchObject([{
-        code: code,
-        currency: 'JPY',
-        diff: -289,
-        name: "SoftBank Group Corp.",
-        price: 3980,
-        preClose: 4269,
-        tieme: 1793860200000,
-        preCloseTime: 1793773800000,
-        version: '0.1'
-      }]);
-    }, () => {}, mockBody);
+      expect(price).toMatchObject([mp]);
+    }, () => {}, body);
+  });
+
+  it('getPrice-array2 sequential', async () => {
+    const code = '9984';
+    const body = mockBody[code];
+    const mp = mockPrices[code];
+    await testWithMockFetch(async () => {
+      const fetcher = new TestFetcher({ fetchMode: 'sequential' });
+      const price = await fetcher.getPrice([code, code]);
+      expect(price).toMatchObject([mp, mp]);
+    }, () => {}, body);
+  });
+
+  it('getPrice cached in TestFetcher', async () => {
+    const code = '9984';
+    const body = mockBody[code];
+    const mp = mockPrices[code];
+    await testWithMockFetch(async () => {
+      const fetcher = new TestFetcher({ cached: true });
+      const price = await fetcher.getPrice([code]);
+      expect(price).toMatchObject([mp]);
+    }, () => {}, body);
   });
 
   it('Error: getPrice(null)', async () => {
@@ -208,17 +326,142 @@ describe('MarketDataFetcher test.', () => {
     }, { ok: false });
   });
 
-  it('Error: getPrice', async () => {
-    //const mockBody = mockData['error'];
+  it('Error: getPrice throw MarketDataError.', async () => {
+    const code = '9984';
+    const body = mockBody[code];
+    const message = "test error!";
+    await testWithMockFetch(async () => {
+      const fetcher = new TestFetcher({ ErrorClass: MarketDataError, eMsg: message });
+      const price = await fetcher.getPrice(code);
+      // priceが取得できることは無い
+      expect(price).toBeUndefined();
+    }, (err) => {
+      expect(err).toMatchObject({
+        code,
+        error: true,
+        errorMsg: message,
+        message,
+      })
+    }, body);
+  });
+
+  it('Error: getPrice throw MarketDataFetchError.', async () => {
+    const code = '9984';
+    const body = mockBody[code];
+    const message = "test error!";
+    await testWithMockFetch(async () => {
+      const fetcher = new TestFetcher({ ErrorClass: MarketDataFetchError, eMsg: message });
+      const price = await fetcher.getPrice(code);
+      // priceが取得できることは無い
+      //expect(price).toBeUndefined();
+      expect(price).toMatchObject({
+        code,
+        error: true,
+        errorMsg: message,
+        message,
+      })
+    }, () => {}, body);
+  });
+
+  it('Error: getPrice throw string.', async () => {
+    const code = '9984';
+    const body = mockBody[code];
+    const message = "test error!";
+    const ErrorClass = message;
+    await testWithMockFetch(async () => {
+      const fetcher = new TestFetcher({ ErrorClass, eMsg: message });
+      const price = await fetcher.getPrice(code);
+      // priceが取得できることは無い
+      //expect(price).toBeUndefined();
+      expect(price).toMatchObject({
+        code,
+        error: true,
+        errorMsg: message,
+        message,
+      })
+    }, (err) => {
+      expect(err).toBe(ErrorClass);
+    }, body);
+  });
+
+  it('getPrice fetch error', async () => {
+    await testWithMockFetch(async () => {
+      const code = '9984';
+      const fetcher = new TestFetcher();
+      const price = await fetcher.getPrice(code);
+      expect(price).toMatchObject({
+        code: "9984",
+        error: true,
+        errorMsg: "throw error!",
+      });
+    }, (err) => {
+      console.log(err);
+    }, { 
+      body: "throw error!",
+      error: true,
+      throwError: true
+    });
+  });
+
+  it('getPrice fetch error(throw string)', async () => {
+    await testWithMockFetch(async () => {
+      const code = '9984';
+      const fetcher = new TestFetcher();
+      const price = await fetcher.getPrice(code);
+      expect(price).toMatchObject({
+        code: "9984",
+        error: true,
+        errorMsg: "throw error!",
+      });
+    }, (err) => {
+      console.log(err);
+    }, { 
+      body: "throw error!",
+      error: true,
+      throwError: false
+    });
+  });
+
+  it('Error: getPrice 404.', async () => {
+    //const body = mockBody['error'];
     await testWithMockFetch(async () => {
       const code = '9999';
       const fetcher = new TestFetcher();
       const price = await fetcher.getPrice(code);
       //console.log(err);
       expect(price).toMatchObject({
-        code: "9999",
+        code,
         error: true,
         errorMsg: "HTTP 404 NOT FOUND.Error!",
+     });
+
+     const price2 = await fetcher.getPrice(code);
+      expect(price2).toMatchObject({
+        code,
+        error: true,
+        errorMsg: "HTTP 404 NOT FOUND.Error!",
+     });
+     expect(fetcher.hasCache(code)).toBeTruthy();
+     expect(fetcher.numberOfBuildPriceCalled).toBeLessThanOrEqual(1);
+    }, (err) => {
+      console.log(err);
+    }, { 
+      body: "Error!", 
+      status: 404 
+    });
+  });
+
+  it('Error: getPrice invalidCode.', async () => {
+    //const body = mockBody['error'];
+    await testWithMockFetch(async () => {
+      const code = '9999';
+      const fetcher = new TestFetcher({ isValidCode: false });
+      const price = await fetcher.getPrice(code);
+      //console.log(err);
+      expect(price).toMatchObject({
+        code,
+        error: true,
+        errorMsg: "Invalid ticker symbol.",
      });
     }, (err) => {
       console.log(err);
@@ -228,357 +471,369 @@ describe('MarketDataFetcher test.', () => {
     });
   });
 
-
-const mockData ={
-  '9984': `{
-    "chart": {
-    "result": [
-    {
-    "meta": {
-    "currency": "JPY",
-    "symbol": "9984.T",
-    "exchangeName": "JPX",
-    "fullExchangeName": "Tokyo",
-    "instrumentType": "EQUITY",
-    "firstTradeDate": 946944000,
-    "regularMarketTime": 1793860200,
-    "hasPrePostMarketData": false,
-    "gmtoffset": 32400,
-    "timezone": "JST",
-    "exchangeTimezoneName": "Asia/Tokyo",
-    "regularMarketPrice": 3980,
-    "regularMarketChangePercent": -6.77,
-    "fulldayPrice": 3980,
-    "fulldayChange": -289,
-    "fulldayChangePercent": -6.77,
-    "fiftyTwoWeekHigh": 9074,
-    "fiftyTwoWeekLow": 3365,
-    "regularMarketDayHigh": 4215,
-    "regularMarketDayLow": 3930,
-    "regularMarketVolume": 59524600,
-    "longName": "SoftBank Group Corp.",
-    "shortName": "SOFTBANK GROUP CORP",
-    "chartPreviousClose": 4765,
-    "previousClose": 4269,
-    "scale": 3,
-    "priceHint": 2,
-    "currentTradingPeriod": {
-    "pre": {
+  const mockPrices = {
+    '9984': {
+        code: '9984',
+        currency: 'JPY',
+        diff: -289,
+        name: "SoftBank Group Corp.",
+        price: 3980,
+        preClose: 4269,
+        tieme: 1793860200000,
+        preCloseTime: 1793773800000,
+        version: '0.1'
+    }
+  } as const;
+  const mockBody ={
+    '9984': `{
+      "chart": {
+      "result": [
+      {
+      "meta": {
+      "currency": "JPY",
+      "symbol": "9984.T",
+      "exchangeName": "JPX",
+      "fullExchangeName": "Tokyo",
+      "instrumentType": "EQUITY",
+      "firstTradeDate": 946944000,
+      "regularMarketTime": 1793860200,
+      "hasPrePostMarketData": false,
+      "gmtoffset": 32400,
       "timezone": "JST",
-      "start": 1793836800,
-      "end": 1793836800,
-      "gmtoffset": 32400
-    },
-    "regular": {
-      "timezone": "JST",
-      "start": 1793836800,
-      "end": 1793860200,
-      "gmtoffset": 32400
-    },
-    "post": {
-      "timezone": "JST",
-      "start": 1793860200,
-      "end": 1793860200,
-      "gmtoffset": 32400
-    }
-    },
-    "tradingPeriods": [
-    [
-    {
-      "timezone": "JST",
-      "start": 1793232000,
-      "end": 1793255400,
-      "gmtoffset": 32400
-    }
-    ],
-    [
-    {
-      "timezone": "JST",
-      "start": 1793318400,
-      "end": 1793341800,
-      "gmtoffset": 32400
-    }
-    ],
-    [
-    {
-      "timezone": "JST",
-      "start": 1793577600,
-      "end": 1793601000,
-      "gmtoffset": 32400
-    }
-    ],
-    [
-    {
-      "timezone": "JST",
-      "start": 1793750400,
-      "end": 1793773800,
-      "gmtoffset": 32400
-    }
-    ],
-    [
-    {
-      "timezone": "JST",
-      "start": 1793836800,
-      "end": 1793860200,
-      "gmtoffset": 32400
-    }
-    ]
-    ],
-    "dataGranularity": "1h",
-    "range": "5d",
-    "validRanges": [
-      "1d",
-      "5d",
-      "1mo",
-      "3mo",
-      "6mo",
-      "1y",
-      "2y",
-      "5y",
-      "10y",
-      "ytd",
-      "max"
-    ]
-    },
-    "timestamp": [
-      1793232000,
-      1793235600,
-      1793239200,
-      1793242800,
-      1793246400,
-      1793250000,
-      1793253600,
-      1793318400,
-      1793322000,
-      1793325600,
-      1793329200,
-      1793332800,
-      1793336400,
-      1793340000,
-      1793577600,
-      1793581200,
-      1793584800,
-      1793588400,
-      1793592000,
-      1793595600,
-      1793599200,
-      1793750400,
-      1793754000,
-      1793757600,
-      1793761200,
-      1793764800,
-      1793768400,
-      1793772000,
-      1793836800,
-      1793840400,
-      1793844000,
-      1793847600,
-      1793851200,
-      1793854800,
-      1793858400,
-      1793860200
-    ],
-    "indicators": {
-    "quote": [
-    {
-    "open": [
-      4753,
-      4732,
-      4675,
-      4601,
-      4672,
-      4752,
-      4742,
-      4485,
-      4536,
-      4477,
-      4480,
-      4468,
-      4497,
-      4478,
-      4277,
-      4336,
-      4357,
-      4385,
-      4407,
-      4406,
-      4419,
-      4314,
-      4179,
-      4039,
-      3992,
-      4007,
-      4074,
-      4204,
-      3988,
-      4107,
-      4053,
-      4054,
-      4021,
-      3980,
-      3957,
-      3980
-    ],
-    "high": [
-      4803,
-      4780,
-      4696,
-      4691,
-      4758,
-      4773,
-      4760,
-      4597,
-      4537,
-      4478,
-      4485,
-      4502,
-      4517,
-      4488,
-      4383,
-      4473,
-      4394,
-      4434,
-      4449,
-      4429,
-      4434,
-      4331,
-      4185,
-      4104,
-      4020,
-      4096,
-      4248,
-      4254,
-      4166,
-      4116,
-      4071,
-      4083,
-      4034,
-      4002,
-      3977,
-      3980
-    ],
-    "volume": [
-      0,
-      10242900,
-      3217900,
-      4110300,
-      5376500,
-      5784200,
-      2595300,
-      0,
-      8828800,
-      2414500,
-      3708600,
-      3482200,
-      4166700,
-      2123200,
-      0,
-      7566300,
-      3060000,
-      3542300,
-      3340400,
-      3586900,
-      2092400,
-      0,
-      9018500,
-      4652000,
-      7318200,
-      7271900,
-      9098700,
-      3469700,
-      22101000,
-      10884300,
-      2912000,
-      3546000,
-      5600100,
-      7235000,
-      3478800,
-      0
-    ],
-    "low": [
-      4673,
-      4594,
-      4642,
-      4582,
-      4660,
-      4721,
-      4733,
-      4464,
-      4408,
-      4433,
-      4423,
-      4446,
-      4466,
-      4465,
-      4274,
-      4335,
-      4343,
-      4365,
-      4397,
-      4383,
-      4402,
-      4081,
-      4035,
-      4012,
-      3967,
-      3989,
-      4074,
-      4201,
-      3977,
-      3995,
-      4021,
-      4014,
-      3976,
-      3939,
-      3950,
-      3980
-    ],
-    "close": [
-      4732,
-      4675,
-      4655,
-      4673,
-      4753,
-      4741,
-      4751,
-      4535,
-      4476,
-      4470,
-      4469,
-      4497,
-      4479,
-      4479,
-      4336,
-      4358,
-      4353,
-      4407,
-      4406,
-      4420,
-      4407,
-      4179,
-      4039,
-      4012,
-      4007,
-      4074,
-      4203,
-      4247,
-      4107,
-      4054,
-      4053,
-      4022,
-      3980,
-      3956,
-      3967,
-      3980
-    ]
-    }
-    ]
-    }
-    }
-    ],
-    "error": null
-    }
-  }`
-};
+      "exchangeTimezoneName": "Asia/Tokyo",
+      "regularMarketPrice": 3980,
+      "regularMarketChangePercent": -6.77,
+      "fulldayPrice": 3980,
+      "fulldayChange": -289,
+      "fulldayChangePercent": -6.77,
+      "fiftyTwoWeekHigh": 9074,
+      "fiftyTwoWeekLow": 3365,
+      "regularMarketDayHigh": 4215,
+      "regularMarketDayLow": 3930,
+      "regularMarketVolume": 59524600,
+      "longName": "SoftBank Group Corp.",
+      "shortName": "SOFTBANK GROUP CORP",
+      "chartPreviousClose": 4765,
+      "previousClose": 4269,
+      "scale": 3,
+      "priceHint": 2,
+      "currentTradingPeriod": {
+      "pre": {
+        "timezone": "JST",
+        "start": 1793836800,
+        "end": 1793836800,
+        "gmtoffset": 32400
+      },
+      "regular": {
+        "timezone": "JST",
+        "start": 1793836800,
+        "end": 1793860200,
+        "gmtoffset": 32400
+      },
+      "post": {
+        "timezone": "JST",
+        "start": 1793860200,
+        "end": 1793860200,
+        "gmtoffset": 32400
+      }
+      },
+      "tradingPeriods": [
+      [
+      {
+        "timezone": "JST",
+        "start": 1793232000,
+        "end": 1793255400,
+        "gmtoffset": 32400
+      }
+      ],
+      [
+      {
+        "timezone": "JST",
+        "start": 1793318400,
+        "end": 1793341800,
+        "gmtoffset": 32400
+      }
+      ],
+      [
+      {
+        "timezone": "JST",
+        "start": 1793577600,
+        "end": 1793601000,
+        "gmtoffset": 32400
+      }
+      ],
+      [
+      {
+        "timezone": "JST",
+        "start": 1793750400,
+        "end": 1793773800,
+        "gmtoffset": 32400
+      }
+      ],
+      [
+      {
+        "timezone": "JST",
+        "start": 1793836800,
+        "end": 1793860200,
+        "gmtoffset": 32400
+      }
+      ]
+      ],
+      "dataGranularity": "1h",
+      "range": "5d",
+      "validRanges": [
+        "1d",
+        "5d",
+        "1mo",
+        "3mo",
+        "6mo",
+        "1y",
+        "2y",
+        "5y",
+        "10y",
+        "ytd",
+        "max"
+      ]
+      },
+      "timestamp": [
+        1793232000,
+        1793235600,
+        1793239200,
+        1793242800,
+        1793246400,
+        1793250000,
+        1793253600,
+        1793318400,
+        1793322000,
+        1793325600,
+        1793329200,
+        1793332800,
+        1793336400,
+        1793340000,
+        1793577600,
+        1793581200,
+        1793584800,
+        1793588400,
+        1793592000,
+        1793595600,
+        1793599200,
+        1793750400,
+        1793754000,
+        1793757600,
+        1793761200,
+        1793764800,
+        1793768400,
+        1793772000,
+        1793836800,
+        1793840400,
+        1793844000,
+        1793847600,
+        1793851200,
+        1793854800,
+        1793858400,
+        1793860200
+      ],
+      "indicators": {
+      "quote": [
+      {
+      "open": [
+        4753,
+        4732,
+        4675,
+        4601,
+        4672,
+        4752,
+        4742,
+        4485,
+        4536,
+        4477,
+        4480,
+        4468,
+        4497,
+        4478,
+        4277,
+        4336,
+        4357,
+        4385,
+        4407,
+        4406,
+        4419,
+        4314,
+        4179,
+        4039,
+        3992,
+        4007,
+        4074,
+        4204,
+        3988,
+        4107,
+        4053,
+        4054,
+        4021,
+        3980,
+        3957,
+        3980
+      ],
+      "high": [
+        4803,
+        4780,
+        4696,
+        4691,
+        4758,
+        4773,
+        4760,
+        4597,
+        4537,
+        4478,
+        4485,
+        4502,
+        4517,
+        4488,
+        4383,
+        4473,
+        4394,
+        4434,
+        4449,
+        4429,
+        4434,
+        4331,
+        4185,
+        4104,
+        4020,
+        4096,
+        4248,
+        4254,
+        4166,
+        4116,
+        4071,
+        4083,
+        4034,
+        4002,
+        3977,
+        3980
+      ],
+      "volume": [
+        0,
+        10242900,
+        3217900,
+        4110300,
+        5376500,
+        5784200,
+        2595300,
+        0,
+        8828800,
+        2414500,
+        3708600,
+        3482200,
+        4166700,
+        2123200,
+        0,
+        7566300,
+        3060000,
+        3542300,
+        3340400,
+        3586900,
+        2092400,
+        0,
+        9018500,
+        4652000,
+        7318200,
+        7271900,
+        9098700,
+        3469700,
+        22101000,
+        10884300,
+        2912000,
+        3546000,
+        5600100,
+        7235000,
+        3478800,
+        0
+      ],
+      "low": [
+        4673,
+        4594,
+        4642,
+        4582,
+        4660,
+        4721,
+        4733,
+        4464,
+        4408,
+        4433,
+        4423,
+        4446,
+        4466,
+        4465,
+        4274,
+        4335,
+        4343,
+        4365,
+        4397,
+        4383,
+        4402,
+        4081,
+        4035,
+        4012,
+        3967,
+        3989,
+        4074,
+        4201,
+        3977,
+        3995,
+        4021,
+        4014,
+        3976,
+        3939,
+        3950,
+        3980
+      ],
+      "close": [
+        4732,
+        4675,
+        4655,
+        4673,
+        4753,
+        4741,
+        4751,
+        4535,
+        4476,
+        4470,
+        4469,
+        4497,
+        4479,
+        4479,
+        4336,
+        4358,
+        4353,
+        4407,
+        4406,
+        4420,
+        4407,
+        4179,
+        4039,
+        4012,
+        4007,
+        4074,
+        4203,
+        4247,
+        4107,
+        4054,
+        4053,
+        4022,
+        3980,
+        3956,
+        3967,
+        3980
+      ]
+      }
+      ]
+      }
+      }
+      ],
+      "error": null
+      }
+    }`
+  } as const;
 
 });
