@@ -7,6 +7,7 @@ import { MarketPrice } from './MarketPrice.ts';
 import { InvalidParameter, MarketDataError, MarketDataFetchError } from './Errors.ts';
 import { type FetchRequest, type FetchResponse } from './Types.ts';
 import { type MarketDataFetcherInterface } from './MarketDataFetcherInterface.ts';
+import { sleepAsync } from './Util.ts';
 
 /**
  * 市場情報取得基本クラス。
@@ -34,8 +35,8 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
 
   /** 現在の設定 */
   #config: Required<Config>;
-  /** 連続フェッチ抑制のためのディレイ用タイマー */
-  #delayTimer: Promise<void> | undefined;
+  /** 連続フェッチ抑制のためのディレイ用キー */
+  readonly #delayKey = 'MarketDateFetcher_delay';
   /** ファイルキャッシュ */
   readonly #cache: FileCache;
   /** ファイルロック用キー */
@@ -269,52 +270,57 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
     const lockTimeout = options.lockTimeout ?? this.#config.lockTimeout;
     const lockTtl = options.lockTtl ?? this.#config.lockTtl;
     const getData = async () => {
-      // リクエスト生成およびキャッシュ済データ取得
-      const [requests, dataArray] = await this.#buildRequestsAndGetCache(codes, options);
-      this.#config.logger.trace(requests, dataArray);
-      // リクエストが1個以上あればフェッチし、レスポンスを解析してデータを生成する
-      if (requests.length > 0) {
-        try {
-          const responses = await this.#fetchContents(requests);
-          this.#config.logger.trace(responses);
-          for (let i = 0; i < responses.length; i++) {
-            const [data, isCached] = await this._parseResponse(responses[i], options);
-            this.#config.logger.trace(data);
-            dataArray.push(data);
-            if (!isCached)
-              await this._setCache(responses[i].key, data, options);
+      // 指定遅延時間分の待機
+      await this.#waitDelay();
+      let responses;
+      try {
+        // リクエスト生成およびキャッシュ済データ取得
+        const [requests, dataArray] = await this.#buildRequestsAndGetCache(codes, options);
+        this.#config.logger.trace(requests, dataArray);
+        // リクエストが1個以上あればフェッチし、レスポンスを解析してデータを生成する
+        if (requests.length > 0) {
+          try {
+            responses = await this.#fetchContents(requests);
+            this.#config.logger.trace(responses);
+            for (let i = 0; i < responses.length; i++) {
+              const [data, isCached] = await this._parseResponse(responses[i], options);
+              this.#config.logger.trace(data);
+              dataArray.push(data);
+              if (!isCached)
+                await this._setCache(responses[i].key, data, options);
+            }
+          }
+          catch (err) {
+            this.#config.logger.debug(err);
+            throw err;
           }
         }
-        catch (err) {
-          this.#config.logger.debug(err);
-          throw err;
+        // コードとデータの対応付け
+        const ret = [] as (MarketPrice|MarketDataError)[];
+        codes.forEach(code => {
+          const found = dataArray.find(data => String(data.code).toUpperCase() === String(code).toUpperCase());
+          VERIFY_DEBUG(!!found, 
+            "No response found for the requested ticker symbol. This may indicate an issue.", 
+            MarketDataError, [code, Date.now()]);
+          ret.push(found!);
+        });
+
+        this.#config.logger.trace(ret);
+        ENSURE(ret.length > 0, `Failed to fetch data.`, MarketDataError, [codes, Date.now()], { results: ret });
+        return ret;
+      }
+      finally {
+        // フェッチ実行済みならば、delayキャッシュ更新
+        if (responses !== undefined) {
+          await this.#updateDelay();
         }
       }
-      // コードとデータの対応付け
-      const ret = [] as (MarketPrice|MarketDataError)[];
-      codes.forEach(code => {
-        const found = dataArray.find(data => String(data.code).toUpperCase() === String(code).toUpperCase());
-        VERIFY_DEBUG(!!found, 
-          "No response found for the requested ticker symbol. This may indicate an issue.", 
-          MarketDataError, [code, Date.now()]);
-        ret.push(found!);
-      });
-
-      this.#config.logger.trace(ret);
-      ENSURE(ret.length > 0, `Failed to fetch data.`, MarketDataError, [codes, Date.now()], { results: ret });
-      return ret;
     };
-
-    // 遅延タイマー終了まで待つ
-    await this.#waitDeleyTimer();
 
     const ret = this.#config.lock 
       ? await FileLock.withLock(this.#lockKey, getData, { timeoutMs: lockTimeout, ttlMs: lockTtl }) 
       : await getData();
 
-    // 遅延タイマー開始
-    // 星★★★　fetchがあったかどうか（つまり、リクエストが1個以上あったかどうかで、タイマー掛けるか否かを判定せよ！！
-    this.#startDelayTimer();
     return ret;
   }
 
@@ -331,14 +337,8 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
     return prices;
   }
 
-  /** 遅延タイマー開始 */
-  #startDelayTimer(): void {
-    this.#delayTimer = new Promise(resolve => {
-      const jitter = 0.2;
-      setTimeout(() => {
-        resolve(undefined);
-      }, Math.round(this.#config.fetchInterval * (1 - jitter +  Math.random() * (0.2 * 2))));
-    });
+  async #updateDelay(): Promise<void> {
+    await this.#cache.set(this.#delayKey, Date.now(), { ttlMs: 0 });
   }
 
   /**
@@ -358,12 +358,14 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
 
   /**
    * @internal
-   * 遅延タイマーが終わるのを待つ
+   * 指定遅延時間を待つ
    */
-  async #waitDeleyTimer() {
-    if (this.#delayTimer)
-      await this.#delayTimer;
-    this.#delayTimer = undefined;
+  async #waitDelay() {
+    const lastTime = await this.#cache.get(this.#delayKey) as number;
+    if (lastTime != null) {
+      const waitTime = lastTime + this.#config.fetchInterval - Date.now();
+      (waitTime > 0) && await sleepAsync(waitTime);
+    }
   }
   
 }
