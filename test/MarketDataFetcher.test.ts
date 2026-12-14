@@ -168,6 +168,7 @@ describe('MarketDataFetcher test.', () => {
     return path.join(process.cwd(), '.cache');
   }
 
+  // キャッシュを退避先に移動します
   function stashCache() {
     const cacheDir = getCacheDir();
     const stachDir = path.join(cacheDir, '.stash');
@@ -177,6 +178,8 @@ describe('MarketDataFetcher test.', () => {
     .forEach(f => fs.renameSync(path.join(cacheDir, f.name), path.join(stachDir, f.name)));
   }
 
+  // 退避したキャッシュをキャッシュディレクトリに移動します
+  // 移動ではない機能を作成するなら、`apply`が適切らしい
   function restoreCache() {
     const cacheDir = getCacheDir();
     const stachDir = path.join(cacheDir, '.stash');
