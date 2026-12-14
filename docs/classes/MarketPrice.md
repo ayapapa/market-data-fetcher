@@ -6,7 +6,7 @@
 
 # Class: MarketPrice
 
-Defined in: [src/lib/MarketPrice.ts:79](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketPrice.ts#L79)
+Defined in: [src/lib/MarketPrice.ts:92](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/MarketPrice.ts#L92)
 
 銘柄の価格情報
 
@@ -20,7 +20,7 @@ Defined in: [src/lib/MarketPrice.ts:79](https://github.com/ayapapa/market-data-f
 
 > **new MarketPrice**(`options`): `MarketPrice`
 
-Defined in: [src/lib/MarketPrice.ts:91](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketPrice.ts#L91)
+Defined in: [src/lib/MarketPrice.ts:104](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/MarketPrice.ts#L104)
 
 コンストラクタ―
 
@@ -44,7 +44,7 @@ Defined in: [src/lib/MarketPrice.ts:91](https://github.com/ayapapa/market-data-f
 
 > `readonly` **code**: `string`
 
-Defined in: [src/lib/MarketPrice.ts:27](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketPrice.ts#L27)
+Defined in: [src/lib/MarketPrice.ts:28](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/MarketPrice.ts#L28)
 
 #### Inherited from
 
@@ -56,7 +56,7 @@ Defined in: [src/lib/MarketPrice.ts:27](https://github.com/ayapapa/market-data-f
 
 > `readonly` **currency**: [`CurrencyType`](../type-aliases/CurrencyType.md) \| `undefined`
 
-Defined in: [src/lib/MarketPrice.ts:29](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketPrice.ts#L29)
+Defined in: [src/lib/MarketPrice.ts:30](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/MarketPrice.ts#L30)
 
 #### Inherited from
 
@@ -68,7 +68,7 @@ Defined in: [src/lib/MarketPrice.ts:29](https://github.com/ayapapa/market-data-f
 
 > `readonly` **diff**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:84](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketPrice.ts#L84)
+Defined in: [src/lib/MarketPrice.ts:97](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/MarketPrice.ts#L97)
 
 ***
 
@@ -76,7 +76,7 @@ Defined in: [src/lib/MarketPrice.ts:84](https://github.com/ayapapa/market-data-f
 
 > `readonly` **name**: `string`
 
-Defined in: [src/lib/MarketPrice.ts:28](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketPrice.ts#L28)
+Defined in: [src/lib/MarketPrice.ts:29](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/MarketPrice.ts#L29)
 
 #### Inherited from
 
@@ -88,7 +88,7 @@ Defined in: [src/lib/MarketPrice.ts:28](https://github.com/ayapapa/market-data-f
 
 > `readonly` `optional` **origin?**: `MarketPrice`
 
-Defined in: [src/lib/MarketPrice.ts:86](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketPrice.ts#L86)
+Defined in: [src/lib/MarketPrice.ts:99](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/MarketPrice.ts#L99)
 
 ***
 
@@ -96,7 +96,7 @@ Defined in: [src/lib/MarketPrice.ts:86](https://github.com/ayapapa/market-data-f
 
 > `readonly` **preClose**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:82](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketPrice.ts#L82)
+Defined in: [src/lib/MarketPrice.ts:95](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/MarketPrice.ts#L95)
 
 ***
 
@@ -104,7 +104,7 @@ Defined in: [src/lib/MarketPrice.ts:82](https://github.com/ayapapa/market-data-f
 
 > `readonly` **preCloseTime**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:83](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketPrice.ts#L83)
+Defined in: [src/lib/MarketPrice.ts:96](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/MarketPrice.ts#L96)
 
 ***
 
@@ -112,7 +112,7 @@ Defined in: [src/lib/MarketPrice.ts:83](https://github.com/ayapapa/market-data-f
 
 > `readonly` **price**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:80](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketPrice.ts#L80)
+Defined in: [src/lib/MarketPrice.ts:93](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/MarketPrice.ts#L93)
 
 ***
 
@@ -120,7 +120,7 @@ Defined in: [src/lib/MarketPrice.ts:80](https://github.com/ayapapa/market-data-f
 
 > `readonly` **rate**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:85](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketPrice.ts#L85)
+Defined in: [src/lib/MarketPrice.ts:98](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/MarketPrice.ts#L98)
 
 ***
 
@@ -128,7 +128,7 @@ Defined in: [src/lib/MarketPrice.ts:85](https://github.com/ayapapa/market-data-f
 
 > `readonly` **time**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:81](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketPrice.ts#L81)
+Defined in: [src/lib/MarketPrice.ts:94](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/MarketPrice.ts#L94)
 
 ***
 
@@ -136,7 +136,7 @@ Defined in: [src/lib/MarketPrice.ts:81](https://github.com/ayapapa/market-data-f
 
 > `readonly` **version**: `string` = `'0.1'`
 
-Defined in: [src/lib/MarketPrice.ts:26](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketPrice.ts#L26)
+Defined in: [src/lib/MarketPrice.ts:27](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/MarketPrice.ts#L27)
 
 #### Inherited from
 
@@ -146,9 +146,9 @@ Defined in: [src/lib/MarketPrice.ts:26](https://github.com/ayapapa/market-data-f
 
 ### convertTo()
 
-> **convertTo**(`targetCurrency`, `currentRate`, `preCloseRate`): `MarketPrice`
+> **convertTo**(`targetCurrency`, `currentRate`, `preCloseRate?`): `MarketPrice`
 
-Defined in: [src/lib/MarketPrice.ts:109](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketPrice.ts#L109)
+Defined in: [src/lib/MarketPrice.ts:124](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/MarketPrice.ts#L124)
 
 通貨換算結果を生成（targetに格納）する。
 
@@ -166,7 +166,7 @@ Defined in: [src/lib/MarketPrice.ts:109](https://github.com/ayapapa/market-data-
 
 現在の通貨レート。エラーチェックは行わない
 
-##### preCloseRate
+##### preCloseRate?
 
 `number`
 
@@ -182,7 +182,7 @@ Defined in: [src/lib/MarketPrice.ts:109](https://github.com/ayapapa/market-data-
 
 > `static` **fromObject**(`obj`): `MarketPrice`
 
-Defined in: [src/lib/MarketPrice.ts:123](https://github.com/ayapapa/market-data-fetcher/blob/9febebfa6f371b32deabcda431afa4e53ab9e5a5/src/lib/MarketPrice.ts#L123)
+Defined in: [src/lib/MarketPrice.ts:138](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/MarketPrice.ts#L138)
 
 オブジェクトからインスタンスを生成するファクトリー
 
