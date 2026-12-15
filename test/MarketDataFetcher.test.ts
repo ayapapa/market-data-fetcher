@@ -40,7 +40,7 @@ class TestFetcher extends MarketDataFetcherBase {
     return this._getCache(key) !== undefined;
   }
 
-  protected override async _buildPrice(response: FetchResponse, options: Options): Promise<MarketPrice | MarketDataError | [MarketPrice | MarketDataError, boolean]> {
+  protected override async _buildPrice(response: FetchResponse, options: Options): Promise<{ data: MarketPrice | MarketDataError, isCached?: boolean }> {
     this.numberOfBuildPriceCalled++;
     // 例外を投げるなら、MarketDataFetchError以外のエラー（ああ、名前変えないとね。。。。）
     if (this.#ErrorClass) {
@@ -96,10 +96,10 @@ class TestFetcher extends MarketDataFetcherBase {
       const p = new MarketPrice({ticker, name, price, time, currency, preClose, preCloseTime, diff, rate});
       if (this.#cached) {
         await this._setCache(response.key, p, options);
-        return [p, true];
+        return { data: p, isCached: true };
       }
       else {
-          return p;
+          return { data: p, isCached: false };
       }
       //return this._onBuildPrice(price, json, config);
     }

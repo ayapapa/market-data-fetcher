@@ -6,10 +6,13 @@
 
 ## Classes
 
+- [InvalidArgument](classes/InvalidArgument.md)
+- [MarketData](classes/MarketData.md)
 - [MarketDataError](classes/MarketDataError.md)
 - [MarketDataFetcherBase](classes/MarketDataFetcherBase.md)
 - [MarketDataFetchError](classes/MarketDataFetchError.md)
 - [MarketPrice](classes/MarketPrice.md)
+- [UnexpectedFetchedData](classes/UnexpectedFetchedData.md)
 
 ## Interfaces
 
@@ -17,6 +20,7 @@
 - [FetchRequest](interfaces/FetchRequest.md)
 - [FetchResponse](interfaces/FetchResponse.md)
 - [InternalState](interfaces/InternalState.md)
+- [MaketDataParams](interfaces/MaketDataParams.md)
 - [MaketPriceParams](interfaces/MaketPriceParams.md)
 - [MarketDataFetcherInterface](interfaces/MarketDataFetcherInterface.md)
 - [Options](interfaces/Options.md)

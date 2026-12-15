@@ -6,13 +6,13 @@
 
 # Class: MarketPrice
 
-Defined in: [src/lib/MarketPrice.ts:73](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L73)
+Defined in: [src/lib/MarketPrice.ts:71](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L71)
 
-銘柄の価格情報
+Price information for a security.
 
 ## Extends
 
-- `MarketData`
+- [`MarketData`](MarketData.md)
 
 ## Constructors
 
@@ -20,7 +20,7 @@ Defined in: [src/lib/MarketPrice.ts:73](https://github.com/ayapapa/market-data-f
 
 > **new MarketPrice**(`params`): `MarketPrice`
 
-Defined in: [src/lib/MarketPrice.ts:93](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L93)
+Defined in: [src/lib/MarketPrice.ts:91](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L91)
 
 Constructor
 
@@ -38,7 +38,7 @@ Parameters.
 
 #### Overrides
 
-`MarketData.constructor`
+[`MarketData`](MarketData.md).[`constructor`](MarketData.md#constructor)
 
 ## Properties
 
@@ -46,13 +46,13 @@ Parameters.
 
 > `readonly` **currency**: [`CurrencyType`](../type-aliases/CurrencyType.md) \| `undefined`
 
-Defined in: [src/lib/MarketPrice.ts:34](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L34)
+Defined in: [src/lib/MarketPrice.ts:32](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L32)
 
 Currency for the price.
 
 #### Inherited from
 
-`MarketData.currency`
+[`MarketData`](MarketData.md).[`currency`](MarketData.md#currency)
 
 ***
 
@@ -60,7 +60,7 @@ Currency for the price.
 
 > `readonly` **diff**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:83](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L83)
+Defined in: [src/lib/MarketPrice.ts:81](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L81)
 
 Change from previous day.
 
@@ -70,13 +70,13 @@ Change from previous day.
 
 > `readonly` **name**: `string`
 
-Defined in: [src/lib/MarketPrice.ts:32](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L32)
+Defined in: [src/lib/MarketPrice.ts:30](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L30)
 
 Name of the security corresponding to the ticker symbol.
 
 #### Inherited from
 
-`MarketData.name`
+[`MarketData`](MarketData.md).[`name`](MarketData.md#name)
 
 ***
 
@@ -84,7 +84,7 @@ Name of the security corresponding to the ticker symbol.
 
 > `readonly` `optional` **origin?**: `MarketPrice`
 
-Defined in: [src/lib/MarketPrice.ts:87](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L87)
+Defined in: [src/lib/MarketPrice.ts:85](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L85)
 
 Original information that is stored when a currency conversion is performed.
 
@@ -94,7 +94,7 @@ Original information that is stored when a currency conversion is performed.
 
 > `readonly` **preClose**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:79](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L79)
+Defined in: [src/lib/MarketPrice.ts:77](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L77)
 
 Previous day's closing price.
 
@@ -104,7 +104,7 @@ Previous day's closing price.
 
 > `readonly` **preCloseTime**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:81](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L81)
+Defined in: [src/lib/MarketPrice.ts:79](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L79)
 
 Date and time at which the previous day's closing price was established (UTC time in milliseconds).
 
@@ -114,7 +114,7 @@ Date and time at which the previous day's closing price was established (UTC tim
 
 > `readonly` **price**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:75](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L75)
+Defined in: [src/lib/MarketPrice.ts:73](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L73)
 
 Current (or latest) price.
 
@@ -124,7 +124,7 @@ Current (or latest) price.
 
 > `readonly` **rate**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:85](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L85)
+Defined in: [src/lib/MarketPrice.ts:83](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L83)
 
 Percentage change from previous day [%].
 
@@ -134,13 +134,13 @@ Percentage change from previous day [%].
 
 > `readonly` **ticker**: `string`
 
-Defined in: [src/lib/MarketPrice.ts:30](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L30)
+Defined in: [src/lib/MarketPrice.ts:28](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L28)
 
 Ticker symbol.
 
 #### Inherited from
 
-`MarketData.ticker`
+[`MarketData`](MarketData.md).[`ticker`](MarketData.md#ticker)
 
 ***
 
@@ -148,7 +148,7 @@ Ticker symbol.
 
 > `readonly` **time**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:77](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L77)
+Defined in: [src/lib/MarketPrice.ts:75](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L75)
 
 Date and time when the price was established (UTC time in milliseconds).
 
@@ -158,13 +158,13 @@ Date and time when the price was established (UTC time in milliseconds).
 
 > `readonly` **version**: `string` = `'0.1'`
 
-Defined in: [src/lib/MarketPrice.ts:28](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L28)
+Defined in: [src/lib/MarketPrice.ts:26](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L26)
 
 version of this class.
 
 #### Inherited from
 
-`MarketData.version`
+[`MarketData`](MarketData.md).[`version`](MarketData.md#version)
 
 ## Methods
 
@@ -172,7 +172,7 @@ version of this class.
 
 > **convertTo**(`targetCurrency`, `currentRate`, `preCloseRate?`): `MarketPrice`
 
-Defined in: [src/lib/MarketPrice.ts:113](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L113)
+Defined in: [src/lib/MarketPrice.ts:112](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L112)
 
 Generate the currency conversion result (and store it in `target`).
 
@@ -199,3 +199,5 @@ The currency exchange rate at the previous day's close. If omitted, `currentRate
 #### Returns
 
 `MarketPrice`
+
+Instance of `MarketPrice`.

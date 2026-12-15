@@ -6,13 +6,13 @@
 
 # Interface: MaketPriceParams
 
-Defined in: [src/lib/MarketPrice.ts:55](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L55)
+Defined in: [src/lib/MarketPrice.ts:53](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L53)
 
-Parameters passed to the constructor of the stock data class.
+Parameters passed to the constructor of `MarketPrice`.
 
 ## Extends
 
-- `MaketDataParams`
+- [`MaketDataParams`](MaketDataParams.md)
 
 ## Properties
 
@@ -20,11 +20,11 @@ Parameters passed to the constructor of the stock data class.
 
 > `optional` **currency?**: [`CurrencyType`](../type-aliases/CurrencyType.md)
 
-Defined in: [src/lib/MarketPrice.ts:8](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L8)
+Defined in: [src/lib/MarketPrice.ts:9](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L9)
 
 #### Inherited from
 
-`MaketDataParams.currency`
+[`MaketDataParams`](MaketDataParams.md).[`currency`](MaketDataParams.md#currency)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [src/lib/MarketPrice.ts:8](https://github.com/ayapapa/market-data-fe
 
 > `optional` **diff?**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:65](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L65)
+Defined in: [src/lib/MarketPrice.ts:63](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L63)
 
 Change from previous day. Default is calculated based on the previous day's closing price and the current price.
 
@@ -42,11 +42,11 @@ Change from previous day. Default is calculated based on the previous day's clos
 
 > **name**: `string`
 
-Defined in: [src/lib/MarketPrice.ts:7](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L7)
+Defined in: [src/lib/MarketPrice.ts:8](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L8)
 
 #### Inherited from
 
-`MaketDataParams.name`
+[`MaketDataParams`](MaketDataParams.md).[`name`](MaketDataParams.md#name)
 
 ***
 
@@ -54,7 +54,7 @@ Defined in: [src/lib/MarketPrice.ts:7](https://github.com/ayapapa/market-data-fe
 
 > `optional` **preClose?**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:59](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L59)
+Defined in: [src/lib/MarketPrice.ts:57](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L57)
 
 Previous day's closing price. Defaults to the same value as `price`.
 
@@ -64,7 +64,7 @@ Previous day's closing price. Defaults to the same value as `price`.
 
 > `optional` **preCloseTime?**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:63](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L63)
+Defined in: [src/lib/MarketPrice.ts:61](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L61)
 
 Date and time at which the previous day's closing price was established (UTC time in milliseconds). Defaults to the same value as 'time'.
 
@@ -74,7 +74,7 @@ Date and time at which the previous day's closing price was established (UTC tim
 
 > **price**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:57](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L57)
+Defined in: [src/lib/MarketPrice.ts:55](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L55)
 
 Current (or latest) price.
 
@@ -84,7 +84,7 @@ Current (or latest) price.
 
 > `optional` **rate?**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:67](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L67)
+Defined in: [src/lib/MarketPrice.ts:65](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L65)
 
 Percentage change from previous day [%]. Default is calculated based on the previous day's closing price and the current price.
 
@@ -94,11 +94,11 @@ Percentage change from previous day [%]. Default is calculated based on the prev
 
 > **ticker**: `string`
 
-Defined in: [src/lib/MarketPrice.ts:6](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L6)
+Defined in: [src/lib/MarketPrice.ts:7](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L7)
 
 #### Inherited from
 
-`MaketDataParams.ticker`
+[`MaketDataParams`](MaketDataParams.md).[`ticker`](MaketDataParams.md#ticker)
 
 ***
 
@@ -106,6 +106,6 @@ Defined in: [src/lib/MarketPrice.ts:6](https://github.com/ayapapa/market-data-fe
 
 > **time**: `number`
 
-Defined in: [src/lib/MarketPrice.ts:61](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketPrice.ts#L61)
+Defined in: [src/lib/MarketPrice.ts:59](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L59)
 
 Date and time when the price was established (UTC time in milliseconds).

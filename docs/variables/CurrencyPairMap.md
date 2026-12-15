@@ -8,10 +8,10 @@
 
 > `const` **CurrencyPairMap**: `Record`\<`string`, \{ `currency`: `string`; `name`: `string`; \}\>
 
-Defined in: [src/lib/MarketClassification.ts:28](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketClassification.ts#L28)
+Defined in: [src/lib/MarketClassification.ts:28](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketClassification.ts#L28)
 
-対応可能な通貨ペアティッカー-名前・通貨種別マッピングテーブル
+Mapping table for supported currency pairs (ticker, name, and currency type)
 > **Note:**
-> 必要に応じて、拡張すること
-> 本テーブルは、全ての仮想通貨フェッチャーが取り扱い可能なティッカーリストの和集合の位置づけ
-> 初期バージョン(2026年7月時点)では、自分が管理したいティッカーのみに絞っている
+> Expand as needed.
+> This table represents the union of all tickers supported by the various cryptocurrency fetchers.
+> In the initial version (as of July 2026), it is limited to only those tickers that I wish to track.

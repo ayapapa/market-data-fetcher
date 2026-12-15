@@ -8,7 +8,7 @@
 
 > `const` **MarketClassification**: `object`
 
-Defined in: [src/lib/MarketClassification.ts:72](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketClassification.ts#L72)
+Defined in: [src/lib/MarketClassification.ts:72](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketClassification.ts#L72)
 
 A class for identifying ticker symbols and similar identifiers. 
 It identifies Japanese stocks/ETFs, Japanese investment trusts, U.S. stocks/ETFs, etc.
@@ -45,7 +45,7 @@ The `MarketType` corresponding to the `ticker`, or `undefined` if it cannot be d
 
 > **isCrypto**(`ticker`): `boolean`
 
-仮想通貨ティッカーシンボルかどうかを判定する
+Determines whether a given string is a cryptocurrency ticker symbol.
 
 #### Parameters
 
@@ -54,18 +54,20 @@ The `MarketType` corresponding to the `ticker`, or `undefined` if it cannot be d
 `string`
 
 Ticker symbol.
-> **Note:**
-> 対象tickerを追加したい場合は、`CryptoTickerMap`を拡張してください。
 
 #### Returns
 
 `boolean`
+
+'true' if `ticker' is crypto currency ticker symbol.
+> **Note:**
+> To add more ticker symbols, please extend `CryptoTickerMap`.
 
 ### isCurrency()
 
 > **isCurrency**(`ticker`): `boolean`
 
-通貨ペアシンボルかどうかを判定する
+Determine whether the input is a currency pair symbol.
 
 #### Parameters
 
@@ -74,18 +76,20 @@ Ticker symbol.
 `string`
 
 Ticker symbol.
-> **Note:**
-> 対象tickerを追加したい場合は、`CurrencyPairMap`を拡張してください。
 
 #### Returns
 
 `boolean`
+
+'true' if `ticker' is currency-pair ticker symbol.
+> **Note:**
+> To add a new ticker, please extend `CurrencyPairMap`.
 
 ### isJpFund()
 
 > **isJpFund**(`ticker`): `boolean`
 
-日本投信協会コードであるかを判定する
+Determine whether the input is a Japan Investment Trusts Association (JITA) code.
 
 #### Parameters
 
@@ -94,18 +98,20 @@ Ticker symbol.
 `string`
 
 Ticker symbol.
-> **Note:**
-> 2026年7月時点の日本投信協会コード付与ルールに基づいています。
 
 #### Returns
 
 `boolean`
+
+'true' if `ticker' is JITA code.
+> **Note:**
+> Based on the rules for assigning Japan Investment Trusts Association (JITA) codes as of July 2026.
 
 ### isJpStock()
 
 > **isJpStock**(`ticker`): `boolean`
 
-日本の株・ETF・ETN・REITの銘柄コードであるかを判定する
+Determines whether the input is a ticker symbol for a Japanese stock, ETF, ETN, or REIT.
 
 #### Parameters
 
@@ -114,18 +120,20 @@ Ticker symbol.
 `string`
 
 Ticker symbol.
-> **Note:**
-> 2026年7月時点の日本株銘柄コード付与ルールに基づいています。
 
 #### Returns
 
 `boolean`
+
+'true' if `ticker' is JP stock ticker symbol.
+> **Note:**
+> Based on the rules for assigning ticker symbols to Japanese stocks as of July 2026.
 
 ### isMetal()
 
 > **isMetal**(`ticker`): `boolean`
 
-メタルシンボルかどうかを判定する
+Determine whether it is a metal symbol.
 
 #### Parameters
 
@@ -134,18 +142,20 @@ Ticker symbol.
 `string`
 
 Ticker symbol.
-> **Note:**
-> 対象tickerを追加したい場合は、`MetalTickerMap`を拡張してください。
 
 #### Returns
 
 `boolean`
+
+'true' if `ticker' is metal ticker symbol.
+> **Note:**
+> To add a ticker, please extend `MetalTickerMap`.
 
 ### isUsStock()
 
 > **isUsStock**(`ticker`): `boolean`
 
-米の株・ETF・ETN・REITのティッカーシンボルであるかを判定する
+Determines whether the input is a ticker symbol for a U.S. stock, ETF, ETN, or REIT.
 
 #### Parameters
 
@@ -154,9 +164,11 @@ Ticker symbol.
 `string`
 
 Ticker symbol.
-> **Note:**
-> 2026年7月時点の米株ティッカーシンボル付与ルールに基づいています。
 
 #### Returns
 
 `boolean`
+
+'true' if `ticker' is US stock ticker symbol.
+> **Note:**
+> Based on the rules for assigning ticker symbols to U.S. stocks as of July 2026.

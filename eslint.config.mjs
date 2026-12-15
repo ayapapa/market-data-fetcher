@@ -113,6 +113,8 @@ export default defineConfig(
       "jsdoc/check-tag-names": "error",
       "jsdoc/check-param-names": "error",
       "jsdoc/check-types": "error",
+			"jsdoc/require-param": "error",
+			"jsdoc/require-returns": "error",
       "jsdoc/require-param-description": "warn",
       "jsdoc/require-returns-description": "warn",
 		},

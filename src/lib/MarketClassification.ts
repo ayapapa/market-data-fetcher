@@ -1,11 +1,11 @@
 import { type MarketType } from './Types.ts';
 
 /**
- * 対応可能な仮想通貨ティッカー-名前マッピングテーブル。
+ * Mapping table for supported cryptocurrency tickers and their names. 
  * > **Note:**
- * > 必要に応じて、拡張すること。
- * > 本テーブルは、全ての仮想通貨フェッチャーが取り扱い可能なティッカーリストの和集合の位置づけ。
- * > 初期バージョン(2026年7月時点)では、自分が管理したいティッカーのみに絞っている。
+ * > Expand this table as needed. 
+ * > This table represents the union of all tickers supported by the various cryptocurrency fetchers. 
+ * > In the initial version (as of July 2026), it is limited to only those tickers that I wish to track. 
  */
 export const CryptoTickerMap = {
     BTC:  "BITCOIN",
@@ -18,13 +18,13 @@ export const CryptoTickerMap = {
     XEM:  "NEM"
   } as const as Record<string, string>;
 
-  /**
-   * 対応可能な通貨ペアティッカー-名前・通貨種別マッピングテーブル
-   * > **Note:**
-   * > 必要に応じて、拡張すること
-   * > 本テーブルは、全ての仮想通貨フェッチャーが取り扱い可能なティッカーリストの和集合の位置づけ
-   * > 初期バージョン(2026年7月時点)では、自分が管理したいティッカーのみに絞っている
-   */
+/**
+ * Mapping table for supported currency pairs (ticker, name, and currency type)
+ * > **Note:**
+ * > Expand as needed.
+ * > This table represents the union of all tickers supported by the various cryptocurrency fetchers.
+ * > In the initial version (as of July 2026), it is limited to only those tickers that I wish to track.
+ */
 export const CurrencyPairMap = {
     USDJPY: {currency: "JPY", name: "USD/JPY"},
     EURJPY: {currency: "JPY", name: "EUR/JPY"},
@@ -47,11 +47,11 @@ export const CurrencyPairMap = {
   }  as const as Record<string, { currency: string, name: string }>;
 
 /**
- * 対応可能な仮想通貨ティッカー-名前マッピングテーブル。
-   * > **Note:**
- * 必要に応じて、拡張すること。
- * 本テーブルは、全ての仮想通貨フェッチャーが取り扱い可能なティッカーリストの和集合の位置づけ。
- * 初期バージョン(2026年7月時点)では、自分が管理したいティッカーのみに絞っている。
+ * Mapping table for supported cryptocurrency tickers and names. 
+ * > **Note:**
+ * > Expand as needed. 
+ * > This table serves as the union of all tickers supported by the various cryptocurrency fetchers. 
+ * > In the initial version (as of July 2026), it is limited to only those tickers that I wish to track. 
  */
 export const MetalTickerMap = {
   XAU:  "Gold",
@@ -88,10 +88,11 @@ export const MarketClassification = {
   },
 
   /**
-   * メタルシンボルかどうかを判定する
+   * Determine whether it is a metal symbol.
    * @param ticker Ticker symbol.
+   * @returns 'true' if `ticker' is metal ticker symbol.
    * > **Note:**
-   * > 対象tickerを追加したい場合は、`MetalTickerMap`を拡張してください。
+   * > To add a ticker, please extend `MetalTickerMap`. 
    */
   isMetal(ticker: string) {
     ticker = ticker.trim().toUpperCase();
@@ -99,10 +100,11 @@ export const MarketClassification = {
   },
 
   /**
-   * 通貨ペアシンボルかどうかを判定する
+   * Determine whether the input is a currency pair symbol.
    * @param ticker Ticker symbol.
+   * @returns 'true' if `ticker' is currency-pair ticker symbol.
    * > **Note:**
-   * > 対象tickerを追加したい場合は、`CurrencyPairMap`を拡張してください。
+   * > To add a new ticker, please extend `CurrencyPairMap`.
    */
   isCurrency(ticker: string) {
     ticker = ticker.trim().toUpperCase();
@@ -110,10 +112,11 @@ export const MarketClassification = {
   },
 
   /**
-   * 仮想通貨ティッカーシンボルかどうかを判定する
+   * Determines whether a given string is a cryptocurrency ticker symbol.
    * @param ticker Ticker symbol.
+   * @returns 'true' if `ticker' is crypto currency ticker symbol.
    * > **Note:**
-   * > 対象tickerを追加したい場合は、`CryptoTickerMap`を拡張してください。
+   * > To add more ticker symbols, please extend `CryptoTickerMap`.
    */
   isCrypto(ticker: string) {
     ticker = ticker.trim().toUpperCase();
@@ -121,23 +124,25 @@ export const MarketClassification = {
   },
 
   /**
-   * 日本の株・ETF・ETN・REITの銘柄コードであるかを判定する
+   * Determines whether the input is a ticker symbol for a Japanese stock, ETF, ETN, or REIT.
    * @param ticker Ticker symbol.
+   * @returns 'true' if `ticker' is JP stock ticker symbol.
    * > **Note:**
-   * > 2026年7月時点の日本株銘柄コード付与ルールに基づいています。
+   * > Based on the rules for assigning ticker symbols to Japanese stocks as of July 2026.
    */
   isJpStock(ticker: string) {
     ticker = ticker.trim().toUpperCase();
-    // 先頭が数値、続いてアルファベット・数字、数字、アルファベット・数字、
-    // 最後に省略可能な数字またはアルファベットであるかをチェックする
+    // Check whether it starts with a digit, followed by a sequence of letters/digits, a digit, another sequence of letters/digits,
+    // and finally an optional digit or letter.   
     return /^\d[A-HJ-NP-UWX\d]\d[A-HJ-NP-UWX\d]([0-9A-DF-HJ-NP-UWX])?$/.test(String(ticker));
   },
 
   /**
-   * 米の株・ETF・ETN・REITのティッカーシンボルであるかを判定する
+   * Determines whether the input is a ticker symbol for a U.S. stock, ETF, ETN, or REIT.
    * @param ticker Ticker symbol.
+   * @returns 'true' if `ticker' is US stock ticker symbol.
    * > **Note:**
-   * > 2026年7月時点の米株ティッカーシンボル付与ルールに基づいています。
+   * > Based on the rules for assigning ticker symbols to U.S. stocks as of July 2026.
    */
   isUsStock(ticker: string) {
     ticker = ticker.trim().toUpperCase();
@@ -145,10 +150,11 @@ export const MarketClassification = {
   },
 
   /**
-   * 日本投信協会コードであるかを判定する
+   * Determine whether the input is a Japan Investment Trusts Association (JITA) code.
    * @param ticker Ticker symbol.
+   * @returns 'true' if `ticker' is JITA code.
    * > **Note:**
-   * > 2026年7月時点の日本投信協会コード付与ルールに基づいています。
+   * > Based on the rules for assigning Japan Investment Trusts Association (JITA) codes as of July 2026.
    */
   isJpFund(ticker: string) {
     ticker = ticker.trim().toUpperCase();

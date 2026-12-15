@@ -10,125 +10,135 @@ import { type MarketDataFetcherInterface } from './MarketDataFetcherInterface.ts
 import { sleepAsync } from './Util.ts';
 
 /**
- * 市場情報取得基本クラス。
- * 情報のキャッシュと排他制御を行う。
+ * Base class for retrieving market information.
+ * Handles information caching and mutual exclusion.
  */
 export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions> implements MarketDataFetcherInterface {
-  /**
-   * @internal
-   * デフォルト設定
-   */
+  /** @internal Default configuration. */
   static readonly #defaultConfig: Required<Config> = {
-    cache: true,                      // キャッシュ有効
-    cacheExpiration: 10 * 60 * 1000,  // キャッシュ有効期間、10分
-    fetchMode: "parallel",            // フェッチモード、並列
-    fetchInterval: 500,               // フェッチ間隔、500ミリ秒
-    lock: true,                       // 排他制御有効
-    lockTimeout: 10000,               // 排他制御待ち時間、10秒
-    lockTtl: 10000,                   // 排他制御時間制限、10秒
-    logger: DefaultLogger,            // デフォルトロガー
-    _debug: false,                    // デバッグモード無効
+    cache: true,                      // Cache enabled
+    cacheExpiration: 10 * 60 * 1000,  // Cache expiration period: 10 minutes
+    fetchMode: "parallel",            // Fetch mode: parallel
+    fetchInterval: 500,               // Fetch interval: 500 milliseconds
+    lock: true,                       // Exclusive control enabled
+    lockTimeout: 10000,               // Exclusive control wait timeout: 10 seconds
+    lockTtl: 10000,                   // Exclusive control TTL (time-to-live): 10 seconds
+    logger: DefaultLogger,            // Default logger
+    _debug: false,                    // Debug mode disabled
   };
 
-  /** 市場種別 */
+  /** 
+   * Get market type 
+   * @returns market type. 
+   */
   public get marketType(): MarketType { return this.#marketType; };
 
-  /** 現在の設定 */
-  #config: Required<Config>;
-  /** 連続フェッチ抑制のためのディレイ用キー */
-  readonly #delayKey = 'MarketDateFetcher_delay';
-  /** ファイルキャッシュ */
+  /** File cache */
   readonly #cache: FileCache;
-  /** ファイルロック用キー */
+  /** Current configuration */
+  readonly #config: Required<Config>;
+  /** Delay key for throttling consecutive fetches */
+  readonly #delayKey = 'MarketDateFetcher_delay';
+  /** Key for file locking */
   readonly #lockKey: string;
-  /** 市場種別 */
+  /** Market type */
   readonly #marketType: MarketType;
 
-  /**
-   * コンストラクタ
+  /** 
+   * Constructor  
+   * @param config Configuration.
    */
   protected constructor(config: Config & { marketType: MarketType }) {
     this.#marketType = config.marketType;
     this.#config = {...MarketDataFetcherBase.#defaultConfig, ...config};
     this.#cache = new FileCache({ ttlMs: this.#config.cacheExpiration }); 
-    /*this.#config.contentsFetcherFn = this.#config.contentsFetcherFn ?? 
-      (requests => this.#fetchContents(requests));
-    */
     this.#lockKey = "MarketDataFetcherBase_lockKey";
-    FileLock.setConfig( { logger: this.#config.logger, _debug: this.#config._debug/*裏オプション*/ } as FileLockConfig );
+    FileLock.setConfig( { logger: this.#config.logger, _debug: this.#config._debug } as FileLockConfig );
     Contracts.setConfig( { logger: this.#config.logger, debug: this.#config._debug })
   }
 
   /**
    * Get price information.
-   * @param ticker    A ticker symbol, or an array of ticker symbols. 
+   * @param ticker  A ticker symbol, or an array of ticker symbols. 
    * @param options Options
+   * @returns A 'Promise' that resolves to market data corresponding to ticker symbol(s), or to informations about data fetch error.
    */
   public async getPrice(ticker: string | string[], options: O = {} as O): Promise<(MarketPrice | MarketDataError | (MarketPrice | MarketDataError)[])> {
     return this.#getData(ticker, { ...options, dataType: 'price' });
   }
 
   /**
-   * @internal
    * @abstract
-   * レスポンスを解析し価格データを生成する。
-   * ※1レスポンスで1データを生成する
+   * Analyze the response and generate price data. 
+   * *One data entry is generated per response.
    */
-  protected abstract _buildPrice(_response: FetchResponse, _options: O): Promise<MarketPrice | MarketDataError | [MarketPrice | MarketDataError, boolean]>;
+  protected abstract _buildPrice(_response: FetchResponse, _options: O): Promise<{ data: MarketPrice | MarketDataError, isCached?: boolean }>;
 
-  /**
-   * レスポンスを解析しローソク足データを生成する。
-   * ※1レスポンスで1データを生成する
-   */
+  ///**
+  // * Parse the response and generate candlestick data.
+  // * *Note: One data entry is generated per response.
+  // */
   //protected abstract _buildCandle(_response: FetchResponse, _options: InternalOptions<O>): Promise<[Candlestick | MarketDataError, boolean]>;
 
   /**
-   * 一つのコードに対する価格情報取得リクエストを生成する
+   * @abstract
+   * Generate a request to retrieve price information for a single code.
    */
   protected abstract _buildPriceRequest(ticker: string, _options: O): FetchRequest | null;
 
   /**
-   * @internal
    * @abstract
-   * 銘柄コードが正しいか否かをチェックする。不正の場合は、エラーを投げる
+   * Check whether the ticker symbol is correct. If it is invalid, throw an error.
    */
   protected abstract _isValidTicker(_ticker: string): boolean;
 
   /**
-   * @internal
-   * キャッシュ情報を設定（更新）する
+   * Set (or update) cache information
+   * @param key cache key.
+   * @returns Cached data corresponding to `key`. If it does not exist, `undefined`.
    */
   protected async _getCache(key: string): Promise<Record<string, unknown> | undefined> {
     return (await this.#cache.get(key)) as Record<string, unknown> | undefined
   }
 
   /**
-   * レスポンス解析。
-   * 1レスポンス1銘柄に対応した関数。1レスポンスで複数銘柄に対応するには、本クラスをオーバーライドして実装する。
+   * Response parsing. 
+   * A function designed to handle one stock per response. To support multiple stocks within a single response, override this class and implement the necessary logic.
+   * @param response Fetch response.
+   * @param options Options.
+   * @returns A promise that resolves to the fetched data and cache status.
    */
-  protected async _parseResponse(response: FetchResponse, options: InternalOptions<O>): Promise<[MarketPrice | MarketDataError, boolean]> {
+  protected async _parseResponse(response: FetchResponse, options: InternalOptions<O>): Promise<{ data: MarketPrice | MarketDataError, isCached?: boolean }> {
     try {
       return response.error ?
           //[new MarketDataError(response.errorMsg + response.bodyText, { ticker: 'ERR_DATA_FETCH', ticker: response.ticker }), false] :
-          [new MarketDataFetchError(response.errorMsg + response.bodyText, { 
-            status: response.status, 
-            statusText: response.statusText,
-            ticker: response.ticker 
-          }), false] :
-          await this.#buildData(response, options); 
+          {
+            data: new MarketDataFetchError(response.errorMsg + response.bodyText, { 
+              status: response.status, 
+              statusText: response.statusText,
+              ticker: response.ticker 
+            }), 
+            isCached: false
+           } : await this.#buildData(response, options); 
     }
     catch (err) {
       this.#config.logger.trace(err);
       if (err instanceof MarketDataFetchError) {
-        return [err/*new MarketDataError(err.message, { ticker: response.ticker })*/, false];
+        return {
+          data: err/*new MarketDataError(err.message, { ticker: response.ticker })*/, 
+          isCached: false
+        };
       }
       throw err;
     }
   }
 
   /**
-   * @internal
    * Set (or update) cache information.
+   * @param key Cache key.
+   * @param data Data to be cached.
+   * @param options Options.
+   * @returns A `Promise` that resolves to `void`.
    */
   protected async _setCache(key: string, data: unknown, options: O): Promise<void> {
     if (!this.#config.cache) return;
@@ -142,7 +152,7 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
    * Analyze the response and generate data. 
    * Generates one data item per response.
    */
-  async #buildData(response: FetchResponse, options: InternalOptions<O>): Promise<[MarketPrice | MarketDataError, boolean]> {
+  async #buildData(response: FetchResponse, options: InternalOptions<O>): Promise<{ data: MarketPrice | MarketDataError, isCached?: boolean }> {
     /* It will make a comeback once it starts handling candle data as well.
     const build = {
       candle: () => this._buildCandle(response, options),
@@ -150,8 +160,7 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
     };
     return build[options.target]();
     */
-   const data = await this._buildPrice(response, options);
-   return Array.isArray(data) ? data : [data, false];
+   return await this._buildPrice(response, options);
   } 
 
   /**
@@ -160,8 +169,8 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
    * @param tickers - Ticker symbol array.
    * @param options - Options.
    */
-  async #buildRequestsAndGetCache(tickers: string[], options: InternalOptions<O>): Promise<[FetchRequest[], (MarketPrice|MarketDataError)[]]> {
-    const cachedDataArray = [];
+  async #buildRequestsAndGetCache(tickers: string[], options: InternalOptions<O>): Promise<{ requests: FetchRequest[], cachedData: (MarketPrice|MarketDataError)[] }> {
+    const cachedData = [];
     const requests = [];
     const dataClass = MarketPrice;
     const errorClass = MarketDataError;
@@ -169,7 +178,7 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
     // Fetch data
     for (let ticker of tickers) {
       ticker = ticker.trim().toUpperCase();
-      const request = this.#validateTickerAndBuildRequest(ticker, options, cachedDataArray);
+      const request = this.#validateTickerAndBuildRequest(ticker, options, cachedData);
       if (request) {
         const cached = (await this.#cache.get(request.key)) as Record<string, unknown> | undefined;
         // Add to the request if the cache is invalid
@@ -177,14 +186,14 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
           this.#config.logger.trace(request);
           requests.push(request);
         }
-        // Add valid cache to cachedDataArray.
+        // Add valid cache to cachedData.
         else {
           this.#config.logger.trace(cached);
-          cachedDataArray.push(cached.error ? errorClass.fromObject(cached) : dataClass.fromObject(cached));
+          cachedData.push(cached.error ? errorClass.fromObject(cached) : dataClass.fromObject(cached));
         }
       }
     }
-    return [requests, cachedDataArray];
+    return { requests, cachedData };
   }
 
   /**
@@ -276,16 +285,16 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
 
       let responses;
       try {
-        const [requests, dataArray] = await this.#buildRequestsAndGetCache(tickers, options);
-        this.#config.logger.trace(requests, dataArray);
+        const { requests, cachedData } = await this.#buildRequestsAndGetCache(tickers, options);
+        this.#config.logger.trace(requests, cachedData);
         if (requests.length > 0) {
           try {
             responses = await this.#fetchContents(requests);
             this.#config.logger.trace(responses);
             for (let i = 0; i < responses.length; i++) {
-              const [data, isCached] = await this._parseResponse(responses[i], options);
+              const { data, isCached } = await this._parseResponse(responses[i], options);
               this.#config.logger.trace(data);
-              dataArray.push(data);
+              cachedData.push(data);
               if (!isCached)
                 await this._setCache(responses[i].key, data, options);
             }
@@ -299,7 +308,7 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
         // Mapping of ticker symbols to data
         const ret = [] as (MarketPrice|MarketDataError)[];
         tickers.forEach(ticker => {
-          const found = dataArray.find(data => String(data.ticker).toUpperCase() === String(ticker).toUpperCase());
+          const found = cachedData.find(data => String(data.ticker).toUpperCase() === String(ticker).toUpperCase());
           VERIFY_DEBUG(!!found, 
             "No response found for the requested ticker symbol. This may indicate an issue.", 
             MarketDataError, [ticker, Date.now()]);

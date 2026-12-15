@@ -6,7 +6,7 @@
 
 # Interface: FetchRequest
 
-Defined in: [src/lib/Types.ts:76](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L76)
+Defined in: [src/lib/Types.ts:76](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L76)
 
 Fetch request.
  FetchRequest
@@ -17,7 +17,7 @@ Fetch request.
 
 > `optional` **headers?**: `Record`\<`string`, `string`\>
 
-Defined in: [src/lib/Types.ts:84](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L84)
+Defined in: [src/lib/Types.ts:84](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L84)
 
 Headers.
 
@@ -27,7 +27,7 @@ Headers.
 
 > **key**: `string`
 
-Defined in: [src/lib/Types.ts:80](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L80)
+Defined in: [src/lib/Types.ts:80](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L80)
 
 Cache key.
 
@@ -37,7 +37,7 @@ Cache key.
 
 > **ticker**: `string`
 
-Defined in: [src/lib/Types.ts:82](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L82)
+Defined in: [src/lib/Types.ts:82](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L82)
 
 Ticker symbol.
 
@@ -47,6 +47,6 @@ Ticker symbol.
 
 > **url**: `string`
 
-Defined in: [src/lib/Types.ts:78](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L78)
+Defined in: [src/lib/Types.ts:78](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L78)
 
 URL

@@ -2,16 +2,14 @@ import { REQUIRE } from './Contract.ts';
 import { InvalidArgument } from './Errors.ts';
 import { type CurrencyType } from './Types.ts';
 
+/** Parameters passed to the constructor of `MarketData`. */
 export interface MaketDataParams {
   ticker: string;
   name: string;
   currency?: CurrencyType;
 };
 
-/**
- * @internal
- * 銘柄相場情報の基本クラス
- */
+/** Base class for market data. */
 export class MarketData {
   /**
    * @internal
@@ -50,7 +48,7 @@ export class MarketData {
 
 /**
  * @interface
- * Parameters passed to the constructor of the stock data class.
+ * Parameters passed to the constructor of `MarketPrice`.
  */
 export interface MaketPriceParams extends MaketDataParams {
   /** Current (or latest) price. */
@@ -68,7 +66,7 @@ export interface MaketPriceParams extends MaketDataParams {
 }
 
 /**
- * 銘柄の価格情報
+ * Price information for a security.
  */
 export class MarketPrice extends MarketData {
   /** Current (or latest) price. */
@@ -109,8 +107,9 @@ export class MarketPrice extends MarketData {
    * @param targetCurrency  - The target currency (e.g., "JPY", "USD"). No error checking is performed. 
    * @param currentRate     - The current currency exchange rate. No error checking is performed. 
    * @param preCloseRate    - The currency exchange rate at the previous day's close. If omitted, `currentRate` is used.
+   * @returns Instance of `MarketPrice`.
    */
-  convertTo(targetCurrency: CurrencyType, currentRate: number, preCloseRate?: number) {
+  public convertTo(targetCurrency: CurrencyType, currentRate: number, preCloseRate?: number): MarketPrice {
     preCloseRate = preCloseRate ?? currentRate;
     const target = structuredClone(this) as MaketPriceParams;
     target.price     = this.price * currentRate;
