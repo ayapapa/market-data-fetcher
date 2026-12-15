@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, /*expectTypeOf,*/ it, vi } from 'vitest';
-import { MarketDataError, MarketDataFetchError  } from '../src/index.ts';
+import { InvalidArgument, MarketDataError, MarketDataFetchError, UnexpectedFetchedData  } from '../src/index.ts';
 
 beforeEach(() => {
   vi.restoreAllMocks();
@@ -21,18 +21,8 @@ describe('Error test.', () => {
     };
     const err = MarketDataError.fromObject(obj);
     expect(err).toMatchObject(obj);
-    /*
-    {
-      message: "hoge",
-      errorMsg: "hoge",
-      code: "code",
-      ticker: "ehehe",
-      time
-    });
-    */
   });
 
-   
   it('MarketDataFetchError', () => {
     const err = new MarketDataFetchError("hoge", { status: 404, statusText: "not found", ticker: "ehehe" });
     expect(err).toMatchObject({
@@ -42,4 +32,24 @@ describe('Error test.', () => {
     expect(err.time).toBeLessThanOrEqual(Date.now());
   });
 
+  it('UnexpectedFetchedData', () => {
+    const time = Date.now();
+    const err = new UnexpectedFetchedData("hoge", { reason: 'unknown', ticker: "ehehe", time });
+    expect(err).toMatchObject({
+      message: "hoge",
+      reason: 'unknown', 
+      ticker: "ehehe",
+      time
+    });
+  });
+
+  it('InvalidArgument', () => {
+    const err = new InvalidArgument(null, { argName: "hoge" });
+    expect(err).toMatchObject({
+      message: "Invalid argument.",
+      argName: "hoge"
+    });
+  });
+
 });
+

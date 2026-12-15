@@ -104,7 +104,7 @@ export class MarketDataFetchError extends MarketDataError {
 }
 
 /**
- * An error thrown when an issue occurs during market data fetching, or when the response data does not match expectations. 
+ * An error thrown when the response data does not match expectations. 
  * If an instance of this class is thrown, the error details are cached;
  * consequently, no further fetch requests will be issued for the duration of the cache's validity period.
  */
@@ -121,6 +121,7 @@ export class UnexpectedFetchedData extends MarketDataError {
    */
   constructor(msg: string, params: { reason?: string, ticker: string, time?: number }) {
     super(msg, { code: 'ERR_UNEXPECTED_FETCHED_DATA', ...params });
+    this.reason = params.reason;
   }
 }
 
