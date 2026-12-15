@@ -14,7 +14,7 @@ export const DefaultLogger = {
   /**
    * trace. 
    * Use `console.debug` to output information only when in debug mode.
-   * @param args 
+   * @param args Arguments.
    */
   trace: (...args: unknown[]) => {
     if (DefaultLogger._debug) console.debug(...args);
@@ -22,7 +22,7 @@ export const DefaultLogger = {
   /**
    * debug. 
    * Use `console.debug` to output information only when in debug mode.
-   * @param args 
+   * @param args Arguments.
    */
   debug: (...args: unknown[]) => {
     if (DefaultLogger._debug) console.debug(...args);
@@ -30,43 +30,44 @@ export const DefaultLogger = {
   /**
    * log. 
    * Use `console.log` to output information.
-   * @param args 
+   * @param args Arguments.
    */
   log: (...args: unknown[]) => { console.log(...args) },
   /**
    * info. 
    * Use `console.info` to output information.
-   * @param args 
+   * @param args Arguments.
    */
   info: (...args: unknown[]) => { console.info(...args) },
   /**
    * warn. 
    * Use `console.warn` to output information.
-   * @param args 
+   * @param args Arguments.
    */
   warn: (...args: unknown[]) => { console.warn(...args) },
   /**
    * error. 
    * Use `console.error` to output information.
-   * @param args 
+   * @param args Arguments.
    */
   error: (...args: unknown[]) => { console.error(...args) },
   /**
-   * error. 
+   * fatal. 
    * Use `console.error` to output information.
-   * @param args 
+   * @param args Arguments.
    */
   fatal: (...args: unknown[]) => { console.error(...args) },
   /**
    * Get configuration.
+   * @returns Current configuration.
    */
-  getConfig(): DefaultLoggerConfig {
+  getConfig(): Readonly<DefaultLoggerConfig> {
     return { debug: DefaultLogger._debug };
   },
   /**
    * Set configuration.
-   * @param config 
-   * - debug: boolean If 'true', debug mode is enabled; if 'false', the opposite applies.
+   * @param config - Configuration.
+   * @param config.debug - If 'true', debug mode is enabled; if 'false', the opposite applies.
    */
   setConfig(config: DefaultLoggerConfig) {
     DefaultLogger._debug = config.debug ?? DefaultLogger._debug;
@@ -76,7 +77,7 @@ export const DefaultLogger = {
    */
   _debug: false,
 } as Required<LogProvider> & {
-  getConfig: () => DefaultLoggerConfig,
+  getConfig: () => Readonly<DefaultLoggerConfig>,
   setConfig: (config: DefaultLoggerConfig) => void, 
   _debug: boolean 
 };

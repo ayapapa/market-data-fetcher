@@ -1,68 +1,126 @@
 import { REQUIRE } from './Contract.ts';
-  
-export class InvalidParameter extends Error {
-  constructor(msg: string, param: { name: string }) {
-    super(msg);
-    Object.assign(this, param, { ecode: 'ERR_INVALID_ARG_TYPE' });
-  }
-}
 
 /**
- * 金融資産取得時のエラー（例外）クラス。
+ * Error code.
+ * - ERR_FETCH_RESPONSE: An error occurred while fetching data.
+ * - ERR_INVALID_ARGUMENT: Invalid argument is specified.
+ * - ERR_UNEXPECTED_FETCHED_DATA: The response data is not as expected.
+ * - ERR_MARKET_DATA: Other error.
+ */
+export type MarketDataErrorCode = 'ERR_MARKET_DATA' | 'ERR_INVALID_ARGUMENT' | 'ERR_FETCH_RESPONSE' | 'ERR_UNEXPECTED_FETCHED_DATA';
+
+/**
+ * Basic error class for market data fetcher.
  */
 export class MarketDataError extends Error {
+  /** Error code. */
+  readonly code: MarketDataErrorCode;
+  /** Error occurrence time. */
   readonly time: number;
-  readonly code: string | string[];
-  readonly error: boolean;
-  readonly errorMsg: string; // データキャッシュ用
+  /** Ticker code for a security. */
+  readonly ticker: string | string[] | undefined;
+  /** @internal Error flag for data caching. */
+  readonly error: boolean = true;
+  /** @internal Error message flag for data caching. */
+  readonly errorMsg: string;
 
   /**
-   * コンストラクタ
-   * @param msg   エラー文字列
-   * @param code  銘柄コードまたは銘柄コード。
-   * @param time  UTC時刻。デフォルトは、現在時刻。
+   * Constructor
+   * @param msg     - Error message.
+   * @param params  - Parameter.
+   * @param params.code   - Error code.
+   * @param params.ticker - Ticker code for a security.
+   * @param params.time   - UTC time in milliseconds. Default is current time.
    */
-  constructor(msg: string, code: string | string[] , time = Date.now()) {
+  constructor(msg: string, params?: { code?: MarketDataErrorCode, ticker?: string | string[], time?: number }) {
     super(msg);
-    this.time     = time;
-    this.code     = code;
-    this.error    = true; 
+    this.code     = params?.code ?? 'ERR_MARKET_DATA';
+    this.time     = params?.time ?? Date.now();
+    this.ticker   = params?.ticker;
     this.errorMsg = msg;
   }
 
   /**
-   * オブジェクトからインスタンスを生成するファクトリー
-   * @param {object} obj {errorMsg, code, time}をプロパティに持つオブジェクト
-   * @return {MarketDataError}
+   * Factory that creates instances from objects.
+   * @param obj - An object with the properties {errorMsg, code, ticker, time}.
+   * @returns An instance of MarketDataError.
    */
   public static fromObject(obj: Record<string, unknown>) {
-    REQUIRE(obj && typeof obj === "object", "引数不正");
-    REQUIRE('errorMsg' in obj && typeof obj.errorMsg === "string", "引数不正");
-    REQUIRE('code' in obj && (typeof obj.code === "string"/* || Array.isArray(obj.code)*/), "引数不正");
-    REQUIRE('time' in obj && typeof obj.time === "number", "引数不正");
-    return new MarketDataError(
-      obj.errorMsg as string,
-      obj.code as string | string[],
-      obj.time as number
-    );
-  }
+    REQUIRE(obj && typeof obj === "object"
+      && 'errorMsg' in obj && typeof obj.errorMsg === "string"
+      && 'code' in obj && typeof obj.code === "string"
+      && 'ticker' in obj && typeof obj.ticker === "string"
+      && 'time' in obj && typeof obj.time === "number" , "Invalid argument.", InvalidArgument, { name: 'obj'});
 
+    return new MarketDataError(obj.errorMsg as string, {
+      code: obj.code as MarketDataErrorCode,
+      ticker: obj.ticker as string,
+      time: obj.time as number
+    });
+  }
+}
+
+/** Invalid argument error. */
+export class InvalidArgument extends MarketDataError {
+  /** Arugument name. */
+  readonly argName: string | undefined;
+  /**
+   * Constructor
+   * @param msg     - Error message. 
+   * @param params  - Parameters.
+   * @param params.argName  - Argument name.
+   */
+  constructor(msg?: string | null, params?: { argName: string }) {
+    super(msg ?? "Invalid argument.", { code: 'ERR_INVALID_ARGUMENT' });
+    this.argName = params?.argName;
+  }
 }
 
 /**
- * Maket data 取得時のフェッチエラー、あるいは、レスポンスデータが想定通りでない場合に投げるエラー。
- * 本クラスインスタンスがthrowされた場合は、エラー内容がキャッシュ対象となり、
- * キャッシュ有効期間の間は、フェッチリクエストは発行されない。
+ * An error thrown when an issue occurs during market data fetching, or when the response data does not match expectations. 
+ * If an instance of this class is thrown, the error details are cached;
+ * consequently, no further fetch requests will be issued for the duration of the cache's validity period.
  */
 export class MarketDataFetchError extends MarketDataError {
+  /** Fetch response status */
+  readonly status: number;
+  /** Fetch response status text */
+  readonly statusText: string;
+
   /**
-   * コンストラクタ
-   * @param msg   エラー文字列
-   * @param code  銘柄コード
-   * @param time  UTC時刻。デフォルトは、現在時刻。
+   * Constructor
+   * @param msg     - Error message. 
+   * @param params  - Parameter.
+   * @param params.status     - Fetch response status.
+   * @param params.statusText - Fetch response status text.
+   * @param params.ticker - Ticker code for a security.
+   * @param params.time   - UTC time in milliseconds. Default is current time.
    */
-  constructor(msg: string, code: string|string[], time = Date.now()) {
-    super(msg, code, time);
+  constructor(msg: string, params: { status: number, statusText: string, ticker: string, time?: number }) {
+    super(msg, { code: 'ERR_FETCH_RESPONSE', ...params });
+    this.status = params.status;
+    this.statusText = params.statusText;
+  }
+}
+
+/**
+ * An error thrown when an issue occurs during market data fetching, or when the response data does not match expectations. 
+ * If an instance of this class is thrown, the error details are cached;
+ * consequently, no further fetch requests will be issued for the duration of the cache's validity period.
+ */
+export class UnexpectedFetchedData extends MarketDataError {
+  /** Reason for data irregularities. */
+  readonly reason: string | undefined;
+  /**
+   * Constructor
+   * @param msg     - Error message. 
+   * @param params  - Parameter.
+   * @param params.reason - Reason for data irregularities
+   * @param params.ticker - Ticker code for a security.
+   * @param params.time   - UTC time in milliseconds. Default is current time.
+   */
+  constructor(msg: string, params: { reason?: string, ticker: string, time?: number }) {
+    super(msg, { code: 'ERR_UNEXPECTED_FETCHED_DATA', ...params });
   }
 }
 

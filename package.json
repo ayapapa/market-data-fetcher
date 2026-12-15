@@ -1,6 +1,6 @@
 {
   "name": "@ayapapa-npm/market-data-fetcher",
-  "version": "0.1.0-alpha.02",
+  "version": "0.1.0-alpha.01",
   "keywords": [
     "node",
     "javascript",
@@ -57,6 +57,7 @@
     "@vitest/ui": "^5.0.5",
     "esbuild": "^0.28.2",
     "eslint": "^10.13.0",
+    "eslint-plugin-jsdoc": "^65.8.2",
     "pino": "^10.3.1",
     "rotating-file-stream": "^3.2.10",
     "tsup": "^9.0.0",

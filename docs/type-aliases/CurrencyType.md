@@ -8,6 +8,6 @@
 
 > **CurrencyType** = `"JPY"` \| `"USD"`
 
-Defined in: [src/lib/Types.ts:67](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Types.ts#L67)
+Defined in: [src/lib/Types.ts:67](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L67)
 
 Currency type.

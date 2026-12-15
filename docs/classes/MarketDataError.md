@@ -6,9 +6,9 @@
 
 # Class: MarketDataError
 
-Defined in: [src/lib/Errors.ts:13](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Errors.ts#L13)
+Defined in: [src/lib/Errors.ts:15](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Errors.ts#L15)
 
-金融資産取得時のエラー（例外）クラス。
+Basic error class for market data fetcher.
 
 ## Extends
 
@@ -22,11 +22,11 @@ Defined in: [src/lib/Errors.ts:13](https://github.com/ayapapa/market-data-fetche
 
 ### Constructor
 
-> **new MarketDataError**(`msg`, `code`, `time?`): `MarketDataError`
+> **new MarketDataError**(`msg`, `params?`): `MarketDataError`
 
-Defined in: [src/lib/Errors.ts:25](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Errors.ts#L25)
+Defined in: [src/lib/Errors.ts:35](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Errors.ts#L35)
 
-コンストラクタ
+Constructor
 
 #### Parameters
 
@@ -34,19 +34,29 @@ Defined in: [src/lib/Errors.ts:25](https://github.com/ayapapa/market-data-fetche
 
 `string`
 
-エラー文字列
+Error message.
 
-##### code
+##### params?
+
+Parameter.
+
+###### code?
+
+[`MarketDataErrorCode`](../type-aliases/MarketDataErrorCode.md)
+
+Error code.
+
+###### ticker?
 
 `string` \| `string`[]
 
-銘柄コードまたは銘柄コード。
+Ticker code for a security.
 
-##### time?
+###### time?
 
-`number` = `...`
+`number`
 
-UTC時刻。デフォルトは、現在時刻。
+UTC time in milliseconds. Default is current time.
 
 #### Returns
 
@@ -72,25 +82,11 @@ Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
 
 ### code
 
-> `readonly` **code**: `string` \| `string`[]
+> `readonly` **code**: [`MarketDataErrorCode`](../type-aliases/MarketDataErrorCode.md)
 
-Defined in: [src/lib/Errors.ts:15](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Errors.ts#L15)
+Defined in: [src/lib/Errors.ts:17](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Errors.ts#L17)
 
-***
-
-### error
-
-> `readonly` **error**: `boolean`
-
-Defined in: [src/lib/Errors.ts:16](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Errors.ts#L16)
-
-***
-
-### errorMsg
-
-> `readonly` **errorMsg**: `string`
-
-Defined in: [src/lib/Errors.ts:17](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Errors.ts#L17)
+Error code.
 
 ***
 
@@ -130,11 +126,23 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
 
 ***
 
+### ticker
+
+> `readonly` **ticker**: `string` \| `string`[] \| `undefined`
+
+Defined in: [src/lib/Errors.ts:21](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Errors.ts#L21)
+
+Ticker code for a security.
+
+***
+
 ### time
 
 > `readonly` **time**: `number`
 
-Defined in: [src/lib/Errors.ts:14](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Errors.ts#L14)
+Defined in: [src/lib/Errors.ts:19](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Errors.ts#L19)
+
+Error occurrence time.
 
 ***
 
@@ -234,9 +242,9 @@ a();
 
 > `static` **fromObject**(`obj`): `MarketDataError`
 
-Defined in: [src/lib/Errors.ts:38](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Errors.ts#L38)
+Defined in: [src/lib/Errors.ts:48](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Errors.ts#L48)
 
-オブジェクトからインスタンスを生成するファクトリー
+Factory that creates instances from objects.
 
 #### Parameters
 
@@ -244,11 +252,13 @@ Defined in: [src/lib/Errors.ts:38](https://github.com/ayapapa/market-data-fetche
 
 `Record`\<`string`, `unknown`\>
 
-{errorMsg, code, time}をプロパティに持つオブジェクト
+An object with the properties {errorMsg, code, ticker, time}.
 
 #### Returns
 
 `MarketDataError`
+
+An instance of MarketDataError.
 
 ***
 

@@ -6,7 +6,7 @@
 
 # Interface: InternalState
 
-Defined in: [src/lib/Types.ts:115](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Types.ts#L115)
+Defined in: [src/lib/Types.ts:115](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L115)
 
 Internal state. (For future use)
 
@@ -16,4 +16,4 @@ Internal state. (For future use)
 
 > **dataType**: `"price"` \| `"candle"`
 
-Defined in: [src/lib/Types.ts:116](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Types.ts#L116)
+Defined in: [src/lib/Types.ts:116](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L116)

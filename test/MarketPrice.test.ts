@@ -14,7 +14,7 @@ describe('MarketPrice test.', () => {
   it('fromObject', () => {
     const time = Date.now();
     const err = MarketPrice.fromObject({
-      code: "hoge",
+      ticker: "hoge",
       name: "name",
       price: 1234,
       time,
@@ -25,7 +25,7 @@ describe('MarketPrice test.', () => {
       rate: undefined,
     });
     expect(err).toMatchObject({
-      code: "hoge",
+      ticker: "hoge",
       name: "name",
       price: 1234,
       time,
@@ -39,9 +39,9 @@ describe('MarketPrice test.', () => {
 
   it('fromObject 2', () => {
     const time = Date.now();
-    const origin = new MarketPrice({ code: "mumu", name: "uuu", price: 8888, time});
+    const origin = new MarketPrice({ ticker: "mumu", name: "uuu", price: 8888, time});
     const err = MarketPrice.fromObject({
-      code: "hoge",
+      ticker: "hoge",
       name: "name",
       price: 0,
       time,
@@ -53,7 +53,7 @@ describe('MarketPrice test.', () => {
       origin
     });
     expect(err).toMatchObject({
-      code: "hoge",
+      ticker: "hoge",
       name: "name",
       price: 0,
       time,
@@ -68,11 +68,11 @@ describe('MarketPrice test.', () => {
 
   it('convertTo', () => {
     const time = Date.now();
-    const origin = new MarketPrice({ code: "mumu", name: "uuu", price: 8888, time, currency: 'USD'});
+    const origin = new MarketPrice({ ticker: "mumu", name: "uuu", price: 8888, time, currency: 'USD'});
     const converted = origin.convertTo('JPY', 158, 158);
     expect(converted).toMatchObject({
       version: "0.1",
-      code: "mumu",
+      ticker: "mumu",
       name: "uuu",
       currency: "JPY",
       price: 1404304,
@@ -87,11 +87,11 @@ describe('MarketPrice test.', () => {
 
   it('convertTo 2', () => {
     const time = Date.now();
-    const origin = new MarketPrice({ code: "mumu", name: "uuu", price: 0, time, currency: 'USD'});
+    const origin = new MarketPrice({ ticker: "mumu", name: "uuu", price: 0, time, currency: 'USD'});
     const converted = origin.convertTo('JPY', 158);
     expect(converted).toMatchObject({
       version: "0.1",
-      code: "mumu",
+      ticker: "mumu",
       name: "uuu",
       currency: "JPY",
       price: 0,

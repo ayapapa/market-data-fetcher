@@ -6,7 +6,7 @@
 
 # Interface: Config
 
-Defined in: [src/lib/Types.ts:4](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Types.ts#L4)
+Defined in: [src/lib/Types.ts:4](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L4)
 
 Configuration passed to the fetcher's constructor.
 
@@ -16,7 +16,7 @@ Configuration passed to the fetcher's constructor.
 
 > `optional` **cache?**: `boolean`
 
-Defined in: [src/lib/Types.ts:9](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Types.ts#L9)
+Defined in: [src/lib/Types.ts:9](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L9)
 
 取得した市場データをキャッシュするか否か
 デフォルトは、`true`.
@@ -27,7 +27,7 @@ Defined in: [src/lib/Types.ts:9](https://github.com/ayapapa/market-data-fetcher/
 
 > `optional` **cacheExpiration?**: `number`
 
-Defined in: [src/lib/Types.ts:14](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Types.ts#L14)
+Defined in: [src/lib/Types.ts:14](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L14)
 
 キャッシュ有効期間 in milliseconds。デフォルトは、10 * 60 * 1000(10分).
 
@@ -37,7 +37,7 @@ Defined in: [src/lib/Types.ts:14](https://github.com/ayapapa/market-data-fetcher
 
 > `optional` **fetchInterval?**: `number`
 
-Defined in: [src/lib/Types.ts:33](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Types.ts#L33)
+Defined in: [src/lib/Types.ts:33](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L33)
 
 フェッチ間隔（ミリ秒）。
 連続フェッチ(連続するgetPriceの呼び出し)において、フェッチ完了後の次のフェッチ開始までの待機時間。
@@ -50,7 +50,7 @@ Defined in: [src/lib/Types.ts:33](https://github.com/ayapapa/market-data-fetcher
 
 > `optional` **fetchMode?**: [`FetchMode`](../type-aliases/FetchMode.md)
 
-Defined in: [src/lib/Types.ts:25](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Types.ts#L25)
+Defined in: [src/lib/Types.ts:25](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L25)
 
 フェッチモード。
 "parallel" の場合、複数銘柄のフェッチを並列で行う。
@@ -66,7 +66,7 @@ Defined in: [src/lib/Types.ts:25](https://github.com/ayapapa/market-data-fetcher
 
 > `optional` **lock?**: `boolean`
 
-Defined in: [src/lib/Types.ts:39](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Types.ts#L39)
+Defined in: [src/lib/Types.ts:39](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L39)
 
 フェッチ処理を排他制御するか否か
 デフォルトは、`true`.
@@ -77,7 +77,7 @@ Defined in: [src/lib/Types.ts:39](https://github.com/ayapapa/market-data-fetcher
 
 > `optional` **lockTimeout?**: `number`
 
-Defined in: [src/lib/Types.ts:44](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Types.ts#L44)
+Defined in: [src/lib/Types.ts:44](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L44)
 
 ロック取得までの最大待ち時間 in milliseconds. デフォルトは、10000(10秒).
 
@@ -87,7 +87,7 @@ Defined in: [src/lib/Types.ts:44](https://github.com/ayapapa/market-data-fetcher
 
 > `optional` **lockTtl?**: `number`
 
-Defined in: [src/lib/Types.ts:51](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Types.ts#L51)
+Defined in: [src/lib/Types.ts:51](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L51)
 
 ロック処理の時間制限 in milliseconds。
 ロック取得後からリリースまでにこの時間を超えた場合はエラー
@@ -99,6 +99,6 @@ Defined in: [src/lib/Types.ts:51](https://github.com/ayapapa/market-data-fetcher
 
 > `optional` **logger?**: [`LogProvider`](../type-aliases/LogProvider.md)
 
-Defined in: [src/lib/Types.ts:56](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Types.ts#L56)
+Defined in: [src/lib/Types.ts:56](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Types.ts#L56)
 
 Logger

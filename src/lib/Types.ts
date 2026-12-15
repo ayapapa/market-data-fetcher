@@ -79,7 +79,7 @@ export interface FetchRequest {
   /** Cache key. */
   key: string;
   /** Ticker symbol. */
-  code: string;
+  ticker: string;
   /** Headers. */
   headers?: Record<string, string>;
 }
@@ -96,7 +96,7 @@ export interface FetchResponse {
   /** Body test. */
   bodyText: string;
   /** Ticker symbol. */
-  code: string;
+  ticker: string;
   /** Cache key. */
   key: string;
   /** Response time. */

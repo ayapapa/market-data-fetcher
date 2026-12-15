@@ -33,7 +33,7 @@ describe('FileLockOptions test.', () => {
     expectTypeOf<FetchRequest>().toEqualTypeOf<{
       url: string;
       key: string;
-      code: string;
+      ticker: string;
       headers?: Record<string, string>;
     }>();
   });
@@ -43,7 +43,7 @@ describe('FileLockOptions test.', () => {
       status: number;
       statusText: string;
       bodyText: string;
-      code: string;
+      ticker: string;
       key: string;
       time: number;
       error?: boolean;

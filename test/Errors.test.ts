@@ -13,25 +13,31 @@ describe('Error test.', () => {
 
   it('MarketDataError.fromObject', () => {
     const time = Date.now();
-    const err = MarketDataError.fromObject({
+    const obj = {
       errorMsg: "hoge",
-      code: "ehehe",
+      code: "code",
+      ticker: "ehehe",
       time
-    });
-    expect(err).toMatchObject({
+    };
+    const err = MarketDataError.fromObject(obj);
+    expect(err).toMatchObject(obj);
+    /*
+    {
       message: "hoge",
       errorMsg: "hoge",
-      code: "ehehe",
+      code: "code",
+      ticker: "ehehe",
       time
     });
+    */
   });
 
    
   it('MarketDataFetchError', () => {
-    const err = new MarketDataFetchError("hoge", "ehehe");
+    const err = new MarketDataFetchError("hoge", { status: 404, statusText: "not found", ticker: "ehehe" });
     expect(err).toMatchObject({
       message: "hoge",
-      code: "ehehe",
+      ticker: "ehehe",
     });
     expect(err.time).toBeLessThanOrEqual(Date.now());
   });

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { type ErrorClassType } from '@ayapapa-npm/contracts-js';
 import { type Config, type FetchRequest, type FetchResponse, type Options,  } from "../src/lib/Types.ts";
 import { MarketDataFetcherBase } from "../src/lib/MarketDataFetcherBase.ts";
-import { InvalidParameter, MarketDataError } from '../src/lib/Errors.ts';
+import { InvalidArgument, MarketDataError } from '../src/lib/Errors.ts';
 import { MarketPrice, /*type MaketPriceOptions*/ } from '../src/lib/MarketPrice.ts';
 //import { type MarketDataFetcherInterface } from '../src/lib/MarketDataFetcherInterface.ts';
 import { MarketClassification } from '../src/lib/MarketClassification.ts';
@@ -22,21 +22,21 @@ afterEach(() => {
 
 class TestFetcher extends MarketDataFetcherBase {
   public numberOfBuildPriceCalled: number = 0;
-  #isValidCode: boolean = true;
+  #isValidTicker: boolean = true;
   #cached: boolean = false;
   #ErrorClass: ErrorClassType | string | undefined = undefined;
   #eMsg: string = "something error";
 
-  public constructor(config: Config & { isValidCode?: boolean, cached?: boolean, ErrorClass?: ErrorClassType | string, eMsg?: string } = {}) {
+  public constructor(config: Config & { isValidTicker?: boolean, cached?: boolean, ErrorClass?: ErrorClassType | string, eMsg?: string } = {}) {
     super({ ...config, marketType: 'JPSTOCK' });
-    this.#isValidCode = config?.isValidCode ?? this.#isValidCode;
+    this.#isValidTicker = config?.isValidTicker ?? this.#isValidTicker;
     this.#cached = config?.cached ?? this.#cached;
     this.#ErrorClass = config?.ErrorClass ?? this.#ErrorClass;
     this.#eMsg = config?.eMsg ?? this.#eMsg;
   }
 
-  public hasCache(code: string) {
-    const key = this.#getKey(code)
+  public hasCache(ticker: string) {
+    const key = this.#getKey(ticker)
     return this._getCache(key) !== undefined;
   }
 
@@ -46,7 +46,7 @@ class TestFetcher extends MarketDataFetcherBase {
     if (this.#ErrorClass) {
       if (typeof this.#ErrorClass === 'string')
         throw this.#ErrorClass;
-      throw new this.#ErrorClass(this.#eMsg, response.code);
+      throw new this.#ErrorClass(this.#eMsg, { ticker: response.ticker });
     }
     try {
       const json = JSON.parse(response.bodyText);
@@ -60,7 +60,7 @@ class TestFetcher extends MarketDataFetcherBase {
 
       // 各値を取り出す
       const meta = json.chart.result[0].meta;
-      const code = String(response.code);
+      const ticker = String(response.ticker);
       const currency = meta.currency;
       const name = meta.longName ? meta.longName : meta.shortName;
       //let price, preClose, time, preCloseTime;
@@ -93,7 +93,7 @@ class TestFetcher extends MarketDataFetcherBase {
         "価格情報取得失敗。YahooFinanceAPIの仕様変更の可能性", MarketDataFetchError);
       const diff = price - preClose;
       const rate = preClose === 0 ? 0 : diff / preClose * 100;
-      const p = new MarketPrice({code, name, price, time, currency, preClose, preCloseTime, diff, rate});
+      const p = new MarketPrice({ticker, name, price, time, currency, preClose, preCloseTime, diff, rate});
       if (this.#cached) {
         await this._setCache(response.key, p, options);
         return [p, true];
@@ -105,12 +105,12 @@ class TestFetcher extends MarketDataFetcherBase {
     }
     catch (err) {
       if (err instanceof MarketDataError) throw err;
-      else throw new MarketDataFetchError(err instanceof Error ? err.message : String(err), response.code);
+      else throw new MarketDataFetchError(err instanceof Error ? err.message : String(err), { status: response.status, statusText: response.statusText, ticker: response.ticker });
     }
 
      /*
     const mpOpt: MaketPriceOptions = {
-      code: response.code,
+      ticker: response.ticker,
       currency: 'JPY',
       name: "Softbank Group",
       price: 9999,
@@ -122,24 +122,24 @@ class TestFetcher extends MarketDataFetcherBase {
     */
   }
 
-  protected override _buildPriceRequest(code: string, _options: Options): FetchRequest | null {
+  protected override _buildPriceRequest(ticker: string, _options: Options): FetchRequest | null {
     const params = { interval: '1h', range: '5d' };
-    const url = buildUrl(`https://hogehoge.com/api/v10/${code}.T`, params);
-    const key = this.#getKey(code, params);//`toreaezuKey_${code}_${JSON.stringify(params)}`
+    const url = buildUrl(`https://hogehoge.com/api/v10/${ticker}.T`, params);
+    const key = this.#getKey(ticker, params);//`toreaezuKey_${ticker}_${JSON.stringify(params)}`
     const request: FetchRequest = {
-      code: String(code).toUpperCase(),
+      ticker: String(ticker).toUpperCase(),
       key,
       url,
     };
     return request;
   }
 
-  protected _isValidCode(code: string): boolean {
-    return this.#isValidCode ?? MarketClassification.isJpStock(code);
+  protected _isValidTicker(ticker: string): boolean {
+    return this.#isValidTicker ?? MarketClassification.isJpStock(ticker);
   }
 
-  #getKey(code: string, params: Record<string, unknown> = { interval: '1h', range: '5d' }) {
-    return `toreaezuKey_${code}_${JSON.stringify(params)}`;
+  #getKey(ticker: string, params: Record<string, unknown> = { interval: '1h', range: '5d' }) {
+    return `toreaezuKey_${ticker}_${JSON.stringify(params)}`;
   }
 }
 
@@ -228,89 +228,89 @@ describe('MarketDataFetcher test.', () => {
   }
 
   it('getPrice', async () => {
-    const code = '9984';
-    const body = mockBody[code];
-    const mp = mockPrices[code];
+    const ticker = '9984';
+    const body = mockBody[ticker];
+    const mp = mockPrices[ticker];
     await testWithMockFetch(async () => {
       const fetcher = new TestFetcher();
-      const price = await fetcher.getPrice(code);
+      const price = await fetcher.getPrice(ticker);
       expect(price).toMatchObject(mp);
     }, () => {}, body);
   });
 
   it('getPrice no lock', async () => {
-    const code = '9984';
-    const body = mockBody[code];
-    const mp = mockPrices[code];
+    const ticker = '9984';
+    const body = mockBody[ticker];
+    const mp = mockPrices[ticker];
     await testWithMockFetch(async () => {
       const fetcher = new TestFetcher({ lock: false });
-      const price = await fetcher.getPrice(code);
+      const price = await fetcher.getPrice(ticker);
       expect(price).toMatchObject(mp);
     }, () => {}, body);
   });
 
   it('getPrice no cache', async () => {
-    const code = '9984';
-    const body = mockBody[code];
-    const mp = mockPrices[code];
+    const ticker = '9984';
+    const body = mockBody[ticker];
+    const mp = mockPrices[ticker];
     await testWithMockFetch(async () => {
       const fetcher = new TestFetcher({ cache: false });
-      const price = await fetcher.getPrice(code);
+      const price = await fetcher.getPrice(ticker);
       expect(price).toMatchObject(mp);
     }, () => {}, body);
   });
 
   it('getPrice no cache', async () => {
-    const code = '9984';
-    const body = mockBody[code];
-    const mp = mockPrices[code];
+    const ticker = '9984';
+    const body = mockBody[ticker];
+    const mp = mockPrices[ticker];
     await testWithMockFetch(async () => {
       const fetcher = new TestFetcher({ cache: true, cacheExpiration: 0 });
-      const price = await fetcher.getPrice(code);
+      const price = await fetcher.getPrice(ticker);
       expect(price).toMatchObject(mp);
     }, () => {}, body);
   });
 
   it('getPrice sequential', async () => {
-    const code = '9984';
-    const body = mockBody[code];
-    const mp = mockPrices[code];
+    const ticker = '9984';
+    const body = mockBody[ticker];
+    const mp = mockPrices[ticker];
     await testWithMockFetch(async () => {
       const fetcher = new TestFetcher({ fetchMode: 'sequential' });
-      const price = await fetcher.getPrice(code);
+      const price = await fetcher.getPrice(ticker);
       expect(price).toMatchObject(mp);
     }, () => {}, body);
   });
 
   it('getPrice-array', async () => {
-    const code = '9984';
-    const body = mockBody[code];
-    const mp = mockPrices[code];
+    const ticker = '9984';
+    const body = mockBody[ticker];
+    const mp = mockPrices[ticker];
     await testWithMockFetch(async () => {
       const fetcher = new TestFetcher();
-      const price = await fetcher.getPrice([code]);
+      const price = await fetcher.getPrice([ticker]);
       expect(price).toMatchObject([mp]);
     }, () => {}, body);
   });
 
   it('getPrice-array2 sequential', async () => {
-    const code = '9984';
-    const body = mockBody[code];
-    const mp = mockPrices[code];
+    const ticker = '9984';
+    const body = mockBody[ticker];
+    const mp = mockPrices[ticker];
     await testWithMockFetch(async () => {
       const fetcher = new TestFetcher({ fetchMode: 'sequential' });
-      const price = await fetcher.getPrice([code, code]);
+      const price = await fetcher.getPrice([ticker, ticker]);
       expect(price).toMatchObject([mp, mp]);
     }, () => {}, body);
   });
 
   it('getPrice cached in TestFetcher', async () => {
-    const code = '9984';
-    const body = mockBody[code];
-    const mp = mockPrices[code];
+    const ticker = '9984';
+    const body = mockBody[ticker];
+    const mp = mockPrices[ticker];
     await testWithMockFetch(async () => {
       const fetcher = new TestFetcher({ cached: true });
-      const price = await fetcher.getPrice([code]);
+      const price = await fetcher.getPrice([ticker]);
       expect(price).toMatchObject([mp]);
     }, () => {}, body);
   });
@@ -320,27 +320,27 @@ describe('MarketDataFetcher test.', () => {
     await testWithMockFetch(async () => {
       await fetcher.getPrice(null as unknown as string)
     }, err => {
-      expect(err).instanceOf(InvalidParameter);
+      expect(err).instanceOf(InvalidArgument);
       expect(err).toMatchObject({
-        ecode: 'ERR_INVALID_ARG_TYPE',
-        message: "[REQUIRE] Invalid parameter.",
-        name: "`code` or `codes`",
+        code: 'ERR_INVALID_ARGUMENT',
+        message: "[REQUIRE] Invalid argument.",
+        argName: "`ticker` or `tickers`",
       });
     }, { ok: false });
   });
 
   it('Error: getPrice throw MarketDataError.', async () => {
-    const code = '9984';
-    const body = mockBody[code];
+    const ticker = '9984';
+    const body = mockBody[ticker];
     const message = "test error!";
     await testWithMockFetch(async () => {
       const fetcher = new TestFetcher({ ErrorClass: MarketDataError, eMsg: message });
-      const price = await fetcher.getPrice(code);
+      const price = await fetcher.getPrice(ticker);
       // priceが取得できることは無い
       expect(price).toBeUndefined();
     }, (err) => {
       expect(err).toMatchObject({
-        code,
+        ticker,
         error: true,
         errorMsg: message,
         message,
@@ -349,16 +349,16 @@ describe('MarketDataFetcher test.', () => {
   });
 
   it('Error: getPrice throw MarketDataFetchError.', async () => {
-    const code = '9984';
-    const body = mockBody[code];
+    const ticker = '9984';
+    const body = mockBody[ticker];
     const message = "test error!";
     await testWithMockFetch(async () => {
       const fetcher = new TestFetcher({ ErrorClass: MarketDataFetchError, eMsg: message });
-      const price = await fetcher.getPrice(code);
+      const price = await fetcher.getPrice(ticker);
       // priceが取得できることは無い
       //expect(price).toBeUndefined();
       expect(price).toMatchObject({
-        code,
+        ticker,
         error: true,
         errorMsg: message,
         message,
@@ -367,17 +367,17 @@ describe('MarketDataFetcher test.', () => {
   });
 
   it('Error: getPrice throw string.', async () => {
-    const code = '9984';
-    const body = mockBody[code];
+    const ticker = '9984';
+    const body = mockBody[ticker];
     const message = "test error!";
     const ErrorClass = message;
     await testWithMockFetch(async () => {
       const fetcher = new TestFetcher({ ErrorClass, eMsg: message });
-      const price = await fetcher.getPrice(code);
+      const price = await fetcher.getPrice(ticker);
       // priceが取得できることは無い
       //expect(price).toBeUndefined();
       expect(price).toMatchObject({
-        code,
+        ticker,
         error: true,
         errorMsg: message,
         message,
@@ -389,11 +389,11 @@ describe('MarketDataFetcher test.', () => {
 
   it('getPrice fetch error', async () => {
     await testWithMockFetch(async () => {
-      const code = '9984';
+      const ticker = '9984';
       const fetcher = new TestFetcher();
-      const price = await fetcher.getPrice(code);
+      const price = await fetcher.getPrice(ticker);
       expect(price).toMatchObject({
-        code: "9984",
+        ticker: "9984",
         error: true,
         errorMsg: "throw error!",
       });
@@ -408,11 +408,11 @@ describe('MarketDataFetcher test.', () => {
 
   it('getPrice fetch error(throw string)', async () => {
     await testWithMockFetch(async () => {
-      const code = '9984';
+      const ticker = '9984';
       const fetcher = new TestFetcher();
-      const price = await fetcher.getPrice(code);
+      const price = await fetcher.getPrice(ticker);
       expect(price).toMatchObject({
-        code: "9984",
+        ticker: "9984",
         error: true,
         errorMsg: "throw error!",
       });
@@ -428,23 +428,23 @@ describe('MarketDataFetcher test.', () => {
   it('Error: getPrice 404.', async () => {
     //const body = mockBody['error'];
     await testWithMockFetch(async () => {
-      const code = '9999';
+      const ticker = '9999';
       const fetcher = new TestFetcher();
-      const price = await fetcher.getPrice(code);
+      const price = await fetcher.getPrice(ticker);
       //console.log(err);
       expect(price).toMatchObject({
-        code,
+        ticker,
         error: true,
         errorMsg: "HTTP 404 NOT FOUND.Error!",
      });
 
-     const price2 = await fetcher.getPrice(code);
+     const price2 = await fetcher.getPrice(ticker);
       expect(price2).toMatchObject({
-        code,
+        ticker,
         error: true,
         errorMsg: "HTTP 404 NOT FOUND.Error!",
      });
-     expect(fetcher.hasCache(code)).toBeTruthy();
+     expect(fetcher.hasCache(ticker)).toBeTruthy();
      expect(fetcher.numberOfBuildPriceCalled).toBeLessThanOrEqual(1);
     }, (err) => {
       console.log(err);
@@ -454,15 +454,15 @@ describe('MarketDataFetcher test.', () => {
     });
   });
 
-  it('Error: getPrice invalidCode.', async () => {
+  it('Error: getPrice invalidTicker.', async () => {
     //const body = mockBody['error'];
     await testWithMockFetch(async () => {
-      const code = '9999';
-      const fetcher = new TestFetcher({ isValidCode: false });
-      const price = await fetcher.getPrice(code);
+      const ticker = '9999';
+      const fetcher = new TestFetcher({ isValidTicker: false });
+      const price = await fetcher.getPrice(ticker);
       //console.log(err);
       expect(price).toMatchObject({
-        code,
+        ticker,
         error: true,
         errorMsg: "Invalid ticker symbol.",
      });
@@ -476,7 +476,7 @@ describe('MarketDataFetcher test.', () => {
 
   const mockPrices = {
     '9984': {
-        code: '9984',
+        ticker: '9984',
         currency: 'JPY',
         diff: -289,
         name: "SoftBank Group Corp.",

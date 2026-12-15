@@ -17,7 +17,7 @@
 - [FetchRequest](interfaces/FetchRequest.md)
 - [FetchResponse](interfaces/FetchResponse.md)
 - [InternalState](interfaces/InternalState.md)
-- [MaketPriceOptions](interfaces/MaketPriceOptions.md)
+- [MaketPriceParams](interfaces/MaketPriceParams.md)
 - [MarketDataFetcherInterface](interfaces/MarketDataFetcherInterface.md)
 - [Options](interfaces/Options.md)
 
@@ -27,11 +27,15 @@
 - [FetchMode](type-aliases/FetchMode.md)
 - [InternalOptions](type-aliases/InternalOptions.md)
 - [LogProvider](type-aliases/LogProvider.md)
+- [MarketDataErrorCode](type-aliases/MarketDataErrorCode.md)
 - [MarketType](type-aliases/MarketType.md)
 
 ## Variables
 
+- [CryptoTickerMap](variables/CryptoTickerMap.md)
+- [CurrencyPairMap](variables/CurrencyPairMap.md)
 - [MarketClassification](variables/MarketClassification.md)
+- [MetalTickerMap](variables/MetalTickerMap.md)
 
 ## Functions
 

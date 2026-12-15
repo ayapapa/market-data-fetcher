@@ -8,46 +8,54 @@
 
 > `const` **MarketClassification**: `object`
 
-Defined in: [src/lib/MarketClassification.ts:67](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/MarketClassification.ts#L67)
+Defined in: [src/lib/MarketClassification.ts:72](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/MarketClassification.ts#L72)
 
-銘柄コード等を判定するクラス
-日本株・ETF、日本投信、米株・ETFなどを判定する。
-現状(2026/03時点)の規定に基づくものであり、
-規定に従っていても未割当の場合があることに注意。
+A class for identifying ticker symbols and similar identifiers. 
+It identifies Japanese stocks/ETFs, Japanese investment trusts, U.S. stocks/ETFs, etc.
+Note that this is based on the rules in effect as of March 2026,
+and that some identifiers may remain unassigned even if they conform to these rules.
+> **Note:**
+> Please also refer to the notes for each check function (isXXXX).
 
 ## Type Declaration
 
 ### classify()
 
-> **classify**(`code`): [`MarketType`](../type-aliases/MarketType.md) \| `undefined`
+> **classify**(`ticker`): [`MarketType`](../type-aliases/MarketType.md) \| `undefined`
 
-株式・通貨・投信などのコードを分類する
+Classify codes for assets such as stocks, currencies, and investment trusts.
 
 #### Parameters
 
-##### code
+##### ticker
 
 `string`
 
-銘柄コード・シンボル
+Ticker symbol.
 
 #### Returns
 
 [`MarketType`](../type-aliases/MarketType.md) \| `undefined`
 
-"CRYPTO", "JPFUND", "JPSTOCK", "USSTOCK", "CURRENCY" のいずれか、判別できない場合は null
+The `MarketType` corresponding to the `ticker`, or `undefined` if it cannot be determined. 
+> **Note:**
+> The order of evaluation is: 'CRYPTO', 'METAL', 'JPFUND', 'JPSTOCK', 'USSTOCK', 'CURRENCY'.
 
 ### isCrypto()
 
-> **isCrypto**(`code`): `boolean`
+> **isCrypto**(`ticker`): `boolean`
 
 仮想通貨ティッカーシンボルかどうかを判定する
 
 #### Parameters
 
-##### code
+##### ticker
 
 `string`
+
+Ticker symbol.
+> **Note:**
+> 対象tickerを追加したい場合は、`CryptoTickerMap`を拡張してください。
 
 #### Returns
 
@@ -55,15 +63,19 @@ Defined in: [src/lib/MarketClassification.ts:67](https://github.com/ayapapa/mark
 
 ### isCurrency()
 
-> **isCurrency**(`code`): `boolean`
+> **isCurrency**(`ticker`): `boolean`
 
 通貨ペアシンボルかどうかを判定する
 
 #### Parameters
 
-##### code
+##### ticker
 
 `string`
+
+Ticker symbol.
+> **Note:**
+> 対象tickerを追加したい場合は、`CurrencyPairMap`を拡張してください。
 
 #### Returns
 
@@ -71,15 +83,19 @@ Defined in: [src/lib/MarketClassification.ts:67](https://github.com/ayapapa/mark
 
 ### isJpFund()
 
-> **isJpFund**(`code`): `boolean`
+> **isJpFund**(`ticker`): `boolean`
 
 日本投信協会コードであるかを判定する
 
 #### Parameters
 
-##### code
+##### ticker
 
 `string`
+
+Ticker symbol.
+> **Note:**
+> 2026年7月時点の日本投信協会コード付与ルールに基づいています。
 
 #### Returns
 
@@ -87,15 +103,19 @@ Defined in: [src/lib/MarketClassification.ts:67](https://github.com/ayapapa/mark
 
 ### isJpStock()
 
-> **isJpStock**(`code`): `boolean`
+> **isJpStock**(`ticker`): `boolean`
 
 日本の株・ETF・ETN・REITの銘柄コードであるかを判定する
 
 #### Parameters
 
-##### code
+##### ticker
 
 `string`
+
+Ticker symbol.
+> **Note:**
+> 2026年7月時点の日本株銘柄コード付与ルールに基づいています。
 
 #### Returns
 
@@ -103,15 +123,19 @@ Defined in: [src/lib/MarketClassification.ts:67](https://github.com/ayapapa/mark
 
 ### isMetal()
 
-> **isMetal**(`code`): `boolean`
+> **isMetal**(`ticker`): `boolean`
 
 メタルシンボルかどうかを判定する
 
 #### Parameters
 
-##### code
+##### ticker
 
 `string`
+
+Ticker symbol.
+> **Note:**
+> 対象tickerを追加したい場合は、`MetalTickerMap`を拡張してください。
 
 #### Returns
 
@@ -119,15 +143,19 @@ Defined in: [src/lib/MarketClassification.ts:67](https://github.com/ayapapa/mark
 
 ### isUsStock()
 
-> **isUsStock**(`code`): `boolean`
+> **isUsStock**(`ticker`): `boolean`
 
 米の株・ETF・ETN・REITのティッカーシンボルであるかを判定する
 
 #### Parameters
 
-##### code
+##### ticker
 
 `string`
+
+Ticker symbol.
+> **Note:**
+> 2026年7月時点の米株ティッカーシンボル付与ルールに基づいています。
 
 #### Returns
 

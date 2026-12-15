@@ -6,11 +6,11 @@
 
 # Class: MarketDataFetchError
 
-Defined in: [src/lib/Errors.ts:57](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Errors.ts#L57)
+Defined in: [src/lib/Errors.ts:84](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Errors.ts#L84)
 
-Maket data 取得時のフェッチエラー、あるいは、レスポンスデータが想定通りでない場合に投げるエラー。
-本クラスインスタンスがthrowされた場合は、エラー内容がキャッシュ対象となり、
-キャッシュ有効期間の間は、フェッチリクエストは発行されない。
+An error thrown when an issue occurs during market data fetching, or when the response data does not match expectations. 
+If an instance of this class is thrown, the error details are cached;
+consequently, no further fetch requests will be issued for the duration of the cache's validity period.
 
 ## Extends
 
@@ -20,11 +20,11 @@ Maket data 取得時のフェッチエラー、あるいは、レスポンスデ
 
 ### Constructor
 
-> **new MarketDataFetchError**(`msg`, `code`, `time?`): `MarketDataFetchError`
+> **new MarketDataFetchError**(`msg`, `params`): `MarketDataFetchError`
 
-Defined in: [src/lib/Errors.ts:64](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Errors.ts#L64)
+Defined in: [src/lib/Errors.ts:99](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Errors.ts#L99)
 
-コンストラクタ
+Constructor
 
 #### Parameters
 
@@ -32,19 +32,35 @@ Defined in: [src/lib/Errors.ts:64](https://github.com/ayapapa/market-data-fetche
 
 `string`
 
-エラー文字列
+Error message.
 
-##### code
+##### params
 
-`string` \| `string`[]
+Parameter.
 
-銘柄コード
+###### status
 
-##### time?
+`number`
 
-`number` = `...`
+Fetch response status.
 
-UTC時刻。デフォルトは、現在時刻。
+###### statusText
+
+`string`
+
+Fetch response status text.
+
+###### ticker
+
+`string`
+
+Ticker code for a security.
+
+###### time?
+
+`number`
+
+UTC time in milliseconds. Default is current time.
 
 #### Returns
 
@@ -70,37 +86,15 @@ Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
 
 ### code
 
-> `readonly` **code**: `string` \| `string`[]
+> `readonly` **code**: [`MarketDataErrorCode`](../type-aliases/MarketDataErrorCode.md)
 
-Defined in: [src/lib/Errors.ts:15](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Errors.ts#L15)
+Defined in: [src/lib/Errors.ts:17](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Errors.ts#L17)
+
+Error code.
 
 #### Inherited from
 
 [`MarketDataError`](MarketDataError.md).[`code`](MarketDataError.md#code)
-
-***
-
-### error
-
-> `readonly` **error**: `boolean`
-
-Defined in: [src/lib/Errors.ts:16](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Errors.ts#L16)
-
-#### Inherited from
-
-[`MarketDataError`](MarketDataError.md).[`error`](MarketDataError.md#error)
-
-***
-
-### errorMsg
-
-> `readonly` **errorMsg**: `string`
-
-Defined in: [src/lib/Errors.ts:17](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Errors.ts#L17)
-
-#### Inherited from
-
-[`MarketDataError`](MarketDataError.md).[`errorMsg`](MarketDataError.md#errormsg)
 
 ***
 
@@ -140,11 +134,47 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
 
 ***
 
+### status
+
+> `readonly` **status**: `number`
+
+Defined in: [src/lib/Errors.ts:86](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Errors.ts#L86)
+
+Fetch response status
+
+***
+
+### statusText
+
+> `readonly` **statusText**: `string`
+
+Defined in: [src/lib/Errors.ts:88](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Errors.ts#L88)
+
+Fetch response status text
+
+***
+
+### ticker
+
+> `readonly` **ticker**: `string` \| `string`[] \| `undefined`
+
+Defined in: [src/lib/Errors.ts:21](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Errors.ts#L21)
+
+Ticker code for a security.
+
+#### Inherited from
+
+[`MarketDataError`](MarketDataError.md).[`ticker`](MarketDataError.md#ticker)
+
+***
+
 ### time
 
 > `readonly` **time**: `number`
 
-Defined in: [src/lib/Errors.ts:14](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Errors.ts#L14)
+Defined in: [src/lib/Errors.ts:19](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Errors.ts#L19)
+
+Error occurrence time.
 
 #### Inherited from
 
@@ -248,9 +278,9 @@ a();
 
 > `static` **fromObject**(`obj`): [`MarketDataError`](MarketDataError.md)
 
-Defined in: [src/lib/Errors.ts:38](https://github.com/ayapapa/market-data-fetcher/blob/ec7130d288f9a58612c6cc4a85390cf06700133e/src/lib/Errors.ts#L38)
+Defined in: [src/lib/Errors.ts:48](https://github.com/ayapapa/market-data-fetcher/blob/174a149e117b737aa5ebf89d6554ec76c9525595/src/lib/Errors.ts#L48)
 
-オブジェクトからインスタンスを生成するファクトリー
+Factory that creates instances from objects.
 
 #### Parameters
 
@@ -258,11 +288,13 @@ Defined in: [src/lib/Errors.ts:38](https://github.com/ayapapa/market-data-fetche
 
 `Record`\<`string`, `unknown`\>
 
-{errorMsg, code, time}をプロパティに持つオブジェクト
+An object with the properties {errorMsg, code, ticker, time}.
 
 #### Returns
 
 [`MarketDataError`](MarketDataError.md)
+
+An instance of MarketDataError.
 
 #### Inherited from
 

@@ -1,9 +1,9 @@
 import { REQUIRE } from './Contract.ts';
-import { InvalidParameter } from './Errors.ts';
+import { InvalidArgument } from './Errors.ts';
 import { type CurrencyType } from './Types.ts';
 
-export interface MaketDataOptions {
-  code: string;
+export interface MaketDataParams {
+  ticker: string;
   name: string;
   currency?: CurrencyType;
 };
@@ -16,30 +16,32 @@ export class MarketData {
   /**
    * @internal
    * @abstract
-   * オブジェクトからインスタンスを生成するファクトリー
-   * @param obj 
+   * A factory that creates instances from objects.
+   * @param obj Object.
    */
   public static fromObject(_obj: Record<string, unknown>) {
     // v8 ignore next
-    return null as unknown as MarketData; // 実装はサブクラスで行う
+    return null as unknown as MarketData; // Implementation is performed in the subclass.
   }
 
+  /** version of this class. */
   public readonly version: string = '0.1';
-  public readonly code: string;
+  /** Ticker symbol. */
+  public readonly ticker: string;
+  /** Name of the security corresponding to the ticker symbol. */
   public readonly name: string;
+  /** Currency for the price. */
   public readonly currency: CurrencyType | undefined;
 
   /**
-   * コンストラクタ―
-   * @param code      銘柄コード
-   * @param name      銘柄名
-   * @param currency  通貨。"JPY", "USD"など。不明時はnull。
+   * Constructor.
+   * @param params  Parameter. 
    */
-  protected constructor(options: MaketDataOptions) {
-    const { code, name, currency } = options;
-    REQUIRE(typeof code === "string" && typeof name === "string", null, InvalidParameter, { name: '`code` or `name`'});
-    REQUIRE(!currency || typeof currency === "string", null, InvalidParameter, { name: 'currency'});
-    this.code     = code;
+  protected constructor(params: MaketDataParams) {
+    const { ticker, name, currency } = params;
+    REQUIRE(typeof ticker === "string" && typeof name === "string", "Invalid argument.", InvalidArgument, { name: '`ticker` or `name`'});
+    REQUIRE(!currency || typeof currency === "string", "Invalid argument.", InvalidArgument, { name: 'currency'});
+    this.ticker     = ticker;
     this.name     = name;
     this.currency = currency;
   }
@@ -48,41 +50,20 @@ export class MarketData {
 
 /**
  * @interface
- * 銘柄相場情報のオプション
- * @param code          銘柄コード
- * @param name          銘柄名
- * @param price         現在（または最新）価格
- * @param time          価格(price)成立時間(UTC Time[milliSec])
- * @param currency      通貨。"JPY", "USD"など。不明時はnull。
- * @param preClose      前日終値
- * @param preCloseTime  前日終値(preClose)成立時間(UTC Time[milliSec])
- * @param diff          前日比
- * @param rate          前日比率[%]
+ * Parameters passed to the constructor of the stock data class.
  */
-export interface MaketPriceOptions extends MaketDataOptions {
-  /** 現在（または最新）値 */
-  price:    number;
-  /** 
-   * 前日終値
-   * デフォルトは、priceと同値。 
-   */
+export interface MaketPriceParams extends MaketDataParams {
+  /** Current (or latest) price. */
+  price: number;
+  /** Previous day's closing price. Defaults to the same value as `price`. */
   preClose?: number;
-  /** 価格成立時間(UTC Time[milliSec]) */
-  time:     number;
-  /**
-   * 前日終値成立時間(UTC Time[milliSec])
-   * デフォルトは、timeと同値 
-   */
+  /** Date and time when the price was established (UTC time in milliseconds). */
+  time: number;
+  /** Date and time at which the previous day's closing price was established (UTC time in milliseconds). Defaults to the same value as 'time'. */
   preCloseTime?: number;
-  /** 
-   * 前日比
-   * デフォルトは、前日終値と現在地から計算した値。
-   */
+  /** Change from previous day. Default is calculated based on the previous day's closing price and the current price. */
   diff?: number;
-  /**
-   * 前日比率[%] 
-   * デフォルトは、前日終値と現在地から計算した値。
-   */
+  /** Percentage change from previous day [%]. Default is calculated based on the previous day's closing price and the current price. */
   rate?: number;
 }
 
@@ -90,40 +71,48 @@ export interface MaketPriceOptions extends MaketDataOptions {
  * 銘柄の価格情報
  */
 export class MarketPrice extends MarketData {
+  /** Current (or latest) price. */
   public readonly price: number;
+  /** Date and time when the price was established (UTC time in milliseconds). */
   public readonly time: number;
+  /** Previous day's closing price. */
   public readonly preClose: number;
+  /** Date and time at which the previous day's closing price was established (UTC time in milliseconds). */
   public readonly preCloseTime: number;
+  /** Change from previous day. */
   public readonly diff: number;
+  /** Percentage change from previous day [%]. */
   public readonly rate: number;
+  /** Original information that is stored when a currency conversion is performed. */
   public readonly origin?: MarketPrice | undefined;
 
   /**
-   * コンストラクタ―
+   * Constructor
+   * @param params  - Parameters.
    */
-  public constructor(options: MaketPriceOptions) {
-    super(options);
-    const { price, preClose, time, preCloseTime, diff, rate } = options;
+  public constructor(params: MaketPriceParams) {
+    super(params);
+    const { price, preClose, time, preCloseTime, diff, rate } = params;
     this.price        = price;
     this.preClose     = preClose ?? (diff != null ? price - diff : price);
     this.time         = time;
     this.preCloseTime = preCloseTime ?? time;
     this.diff         = diff ?? price - this.preClose;
     this.rate         = rate ?? (this.preClose !== 0 ? this.diff / this.preClose * 100 : 0);
-    if ('origin' in options) {
-      this.origin = options.origin as MarketPrice; 
+    if ('origin' in params) {
+      this.origin = params.origin as MarketPrice; 
     }
   }
 
   /**
-   * 通貨換算結果を生成（targetに格納）する。
-   * @param targetCurrency  換算先通貨種別。"JPY", "USD"など。エラーチェックは行わない
-   * @param currentRate     現在の通貨レート。エラーチェックは行わない
-   * @param preCloseRate    前日終値時点の通貨レート。省略時は、currentRateを利用
+   * Generate the currency conversion result (and store it in `target`).
+   * @param targetCurrency  - The target currency (e.g., "JPY", "USD"). No error checking is performed. 
+   * @param currentRate     - The current currency exchange rate. No error checking is performed. 
+   * @param preCloseRate    - The currency exchange rate at the previous day's close. If omitted, `currentRate` is used.
    */
   convertTo(targetCurrency: CurrencyType, currentRate: number, preCloseRate?: number) {
     preCloseRate = preCloseRate ?? currentRate;
-    const target = structuredClone(this) as MaketPriceOptions;
+    const target = structuredClone(this) as MaketPriceParams;
     target.price     = this.price * currentRate;
     target.preClose  = this.preClose * preCloseRate;
     target.diff      = target.price - target.preClose;
@@ -132,20 +121,20 @@ export class MarketPrice extends MarketData {
     return MarketPrice.fromObject({ ...target, origin: this });
   }
 
-  /**
-   * オブジェクトからインスタンスを生成するファクトリー
-   */
+  /** @internal A factory that creates instances from objects. */
   static fromObject(obj: Record<string, unknown>) {
-    REQUIRE(obj && typeof obj === "object", "引数不正");
-    REQUIRE('code' in obj && typeof obj.code === "string", "引数不正");
-    REQUIRE('name' in obj && typeof obj.name === "string", "引数不正");
-    REQUIRE('price' in obj && typeof obj.price === "number", "引数不正");
-    REQUIRE('time' in obj && typeof obj.time === "number", "引数不正");
-    REQUIRE('currency' in obj === false || typeof obj.currency === "string" || obj.currency === undefined, "引数不正");
-    REQUIRE('preClose' in obj === false || typeof obj.preClose === "number" || obj.preClose === undefined, "引数不正");
-    REQUIRE('preCloseTime' in obj === false || typeof obj.preCloseTime === "number" || obj.preCloseTime === undefined, "引数不正");
-    REQUIRE('diff' in obj === false || typeof obj.diff === "number" || obj.diff === undefined, "引数不正");
-    REQUIRE('rate' in obj === false || typeof obj.rate === "number" || obj.rate === undefined, "引数不正");
-    return new MarketPrice(obj as unknown as MaketPriceOptions);
+    REQUIRE(obj && typeof obj === "object"
+      && 'ticker' in obj && typeof obj.ticker === "string"
+      && 'name' in obj && typeof obj.name === "string"
+      && 'price' in obj && typeof obj.price === "number"
+      && 'time' in obj && typeof obj.time === "number"
+      && ('currency' in obj === false || typeof obj.currency === "string" || obj.currency === undefined)
+      && ('preClose' in obj === false || typeof obj.preClose === "number" || obj.preClose === undefined)
+      && ('preCloseTime' in obj === false || typeof obj.preCloseTime === "number" || obj.preCloseTime === undefined)
+      && ('diff' in obj === false || typeof obj.diff === "number" || obj.diff === undefined)
+      && ('rate' in obj === false || typeof obj.rate === "number" || obj.rate === undefined), "Invalid argument.", InvalidArgument, {
+        name: obj
+      });
+    return new MarketPrice(obj as unknown as MaketPriceParams);
   }
 }
