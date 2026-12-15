@@ -1,3 +1,10 @@
+[![CI](https://github.com/ayapapa/market-data-fetcher/actions/workflows/ci.yml/badge.svg)](https://github.com/ayapapa/market-data-fetcher/actions/workflows/ci.yml)
+![Coverage](https://raw.githubusercontent.com/ayapapa/market-data-fetcher/main/badges/coverage-total.svg)
+![Branches](https://raw.githubusercontent.com/ayapapa/market-data-fetcher/main/badges/coverage-branches.svg)
+![Functions](https://raw.githubusercontent.com/ayapapa/market-data-fetcher/main/badges/coverage-functions.svg)
+![Lines](https://raw.githubusercontent.com/ayapapa/market-data-fetcher/main/badges/coverage-lines.svg)
+![Statements](https://raw.githubusercontent.com/ayapapa/market-data-fetcher/main/badges/coverage-statements.svg)
+
 # market-data-fetcher
 This is a library that defines an abstract class for fetching market data, along with related classes, interfaces, and more.
 
