@@ -12,9 +12,9 @@ Defined in: [src/lib/Types.ts:128](https://github.com/ayapapa/market-data-fetche
 
 ## Properties
 
-### cacheExpiration?
+### cacheTtl?
 
-> `optional` **cacheExpiration?**: `number`
+> `optional` **cacheTtl?**: `number`
 
 Defined in: [src/lib/Types.ts:139](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L139)
 

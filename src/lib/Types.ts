@@ -2,64 +2,48 @@
  * Configuration passed to the fetcher's constructor.
  */
 export interface Config {
-  /** 
-   * 取得した市場データをキャッシュするか否か
-   * デフォルトは、`true`.
-   */
+  /** Whether or not to cache the acquired market data. Default is `true`.  */
   cache?: boolean;
 
-  /**
-   * キャッシュ有効期間 in milliseconds。デフォルトは、10 * 60 * 1000(10分).
-   */
-  cacheExpiration?: number;
+  /** Cache TTL in milliseconds. Default is 10 * 60 * 1000 (10 minutes). */
+  cacheTtl?: number;
 
   /**
-   * フェッチモード。
-   * "parallel" の場合、複数銘柄のフェッチを並列で行う。
-   * "sequential" の場合、複数銘柄のフェッチを順次行う。
-   * デフォルトは、"parallel"。
-   * ただし、フェッチ対象のAPI等が同時アクセスを禁止している場合は、"sequential" を指定する。
-   * その場合、コンストラクタで指定された値が優先される。
-   * デフォルトは、"parallel"。
+   * Fetch mode. 
+   * If set to "parallel," data for multiple assets is fetched in parallel. 
+   * If set to "sequential," data for multiple assets is fetched sequentially. 
+   * The default is "parallel". 
+   * Please specify "sequential" if the target API or similar service prohibits simultaneous access. 
+   * In such cases, the value specified in the constructor takes precedence. 
+   * The default is "parallel".
    */
   fetchMode?: FetchMode;
 
   /**
-   * フェッチ間隔（ミリ秒）。
-   * 連続フェッチ(連続するgetPriceの呼び出し)において、フェッチ完了後の次のフェッチ開始までの待機時間。
-   * 指定間隔に対して、20%程度のジッターを加えて待機する。したがって、500を指定した場合は、実際には400-600ミリ秒程度となる。
-   * デフォルトは、500。
+   * Fetch interval (in milliseconds). 
+   * The waiting period between the completion of one fetch (a call to `getPrice`) and the start of the next in a sequence of consecutive fetches. 
+   * A jitter of approximately 20% is added to the specified interval. For example, if 500 is specified, the actual interval will be in the range of 400–600 milliseconds. 
+   * The default value is 500.
    */
   fetchInterval?: number;
 
-  /** 
-   * フェッチ処理を排他制御するか否か
-   * デフォルトは、`true`.
-   */
+  /** Whether to apply exclusive control to fetch operations. Defaults to `true`. */
   lock?: boolean;
 
-  /**
-   * ロック取得までの最大待ち時間 in milliseconds. デフォルトは、10000(10秒).
-   */
+  /** Maximum wait time to acquire a lock, in milliseconds. Default is 10,000 (10 seconds). */
   lockTimeout?: number;
 
   /**
-   * ロック処理の時間制限 in milliseconds。
-   * ロック取得後からリリースまでにこの時間を超えた場合はエラー
-   * デフォルトは、10000(10秒).
+   * Time limit for lock operations (in milliseconds). 
+   * An error occurs if the duration from acquiring the lock to releasing it exceeds this limit.
+   * The default value is 10,000 (10 seconds).
    */
   lockTtl?: number;
 
-  /**
-   * Logger
-   */
+  /** Logger. Defauls is {@link DefaultLogger} */
   logger?: LogProvider;
 
-  /**
-   * @internal
-   * デバッグモードか否か。Internal use.
-   * デフォルトは、`false`.
-   */
+  /** @internal Debug mode. Default is `false`. */
   _debug?: boolean;
 }
 
@@ -107,11 +91,10 @@ export interface FetchResponse {
   errorMsg?: string;
 }
 
-/** Options */
+/** Internal options */
 export type InternalOptions<O extends Options = Options> = O & InternalState;
 
-
-/** Internal state. (For future use)*/
+/** Internal state. */
 export interface InternalState {
   dataType: 'price' | 'candle';
 };
@@ -122,34 +105,12 @@ export type LogProvider = Pick<Console, 'trace' | 'debug' | 'log' | 'info' | 'wa
 /** Market type. */
 export type MarketType = 'CRYPTO' | 'JPFUND' | 'JPSTOCK' | 'USSTOCK' | 'CURRENCY' | 'METAL' | 'UNKNOWN';
 
-/**
- * 指定銘柄の価格情報を取得する。
- */
-export interface Options {
+/** Options for fetching market price information. */
+export interface Options extends Pick<Config, 'cacheTtl' | 'lockTimeout' | 'lockTtl'> {
   /**
-   * キャッシュ更新フラグ。
-   * true の場合、有効なキャッシュであっても、強制的に更新する。
-   * デフォルトは、false。
+   * Cache refresh flag. 
+   * If set to `true`, the cache is forced to update, even if it is currently valid. 
+   * Defaults to `false`.
    */
   refreshCache?: boolean;
-  
-  /**
-   * キャッシュ有効期間 in milliseconds。デフォルトは、10 * 60 * 1000(10分).
-   */
-  cacheExpiration?: number;
-
-  /**
-   * ロック取得までの最大待ち時間 in milliseconds. デフォルトは、10000(10秒).
-   */
-  lockTimeout?: number;
-
-  /**
-   * ロック処理の時間制限 in milliseconds。
-   * ロック取得後からリリースまでにこの時間を超えた場合はエラー
-   * デフォルトは、10000(10秒).
-   */
-  lockTtl?: number;
 }
-
-
-

@@ -14,7 +14,7 @@ describe('FileLockOptions test.', () => {
   it('Config', () => {
     expectTypeOf<Config>().toEqualTypeOf<{
         cache?: boolean;
-        cacheExpiration?: number;
+        cacheTtl?: number;
         fetchMode?: FetchMode;
         fetchInterval?: number;
         lock?: boolean;
@@ -62,7 +62,7 @@ describe('FileLockOptions test.', () => {
   it('Options', () => {
     expectTypeOf<Options>().toEqualTypeOf<{
       refreshCache?: boolean;
-      cacheExpiration?: number;
+      cacheTtl?: number;
       lockTimeout?: number;
       lockTtl?: number;
     }>();

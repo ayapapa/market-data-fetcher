@@ -1,15 +1,11 @@
 import { type LogProvider } from './Types.ts';
 
-/**
- * Default logger configration/
- */
+/** Default logger configration. */
 export interface DefaultLoggerConfig {
   debug?: boolean
 }
 
-/**
- * Default logger.
- */
+/** Default logger. */
 export const DefaultLogger = {
   /**
    * trace. 

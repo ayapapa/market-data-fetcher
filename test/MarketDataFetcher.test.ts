@@ -265,7 +265,7 @@ describe('MarketDataFetcher test.', () => {
     const body = mockBody[ticker];
     const mp = mockPrices[ticker];
     await testWithMockFetch(async () => {
-      const fetcher = new TestFetcher({ cache: true, cacheExpiration: 0 });
+      const fetcher = new TestFetcher({ cache: true, cacheTtl: 0 });
       const price = await fetcher.getPrice(ticker);
       expect(price).toMatchObject(mp);
     }, () => {}, body);

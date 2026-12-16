@@ -17,7 +17,7 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
   /** @internal Default configuration. */
   static readonly #defaultConfig: Required<Config> = {
     cache: true,                      // Cache enabled
-    cacheExpiration: 10 * 60 * 1000,  // Cache expiration period: 10 minutes
+    cacheTtl: 10 * 60 * 1000,  // Cache expiration period: 10 minutes
     fetchMode: "parallel",            // Fetch mode: parallel
     fetchInterval: 500,               // Fetch interval: 500 milliseconds
     lock: true,                       // Exclusive control enabled
@@ -51,7 +51,7 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
   protected constructor(config: Config & { marketType: MarketType }) {
     this.#marketType = config.marketType;
     this.#config = {...MarketDataFetcherBase.#defaultConfig, ...config};
-    this.#cache = new FileCache({ ttlMs: this.#config.cacheExpiration }); 
+    this.#cache = new FileCache({ ttlMs: this.#config.cacheTtl }); 
     this.#lockKey = "MarketDataFetcherBase_lockKey";
     FileLock.setConfig( { logger: this.#config.logger, _debug: this.#config._debug } as FileLockConfig );
     Contracts.setConfig( { logger: this.#config.logger, debug: this.#config._debug })
@@ -142,7 +142,7 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
    */
   protected async _setCache(key: string, data: unknown, options: O): Promise<void> {
     if (!this.#config.cache) return;
-    const ttlMs = options.cacheExpiration ?? this.#config.cacheExpiration;
+    const ttlMs = options.cacheTtl ?? this.#config.cacheTtl;
     if (ttlMs <= 0) return;
     await this.#cache.set(key, data, { ttlMs });
   }
