@@ -6,7 +6,7 @@
 
 # Abstract Class: MarketDataFetcherBase\<O\>
 
-Defined in: [src/lib/MarketDataFetcherBase.ts:16](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketDataFetcherBase.ts#L16)
+Defined in: [src/lib/MarketDataFetcherBase.ts:16](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketDataFetcherBase.ts#L16)
 
 Base class for retrieving market information.
 Handles information caching and mutual exclusion.
@@ -27,7 +27,7 @@ Handles information caching and mutual exclusion.
 
 > `protected` **new MarketDataFetcherBase**\<`O`\>(`config`): `MarketDataFetcherBase`\<`O`\>
 
-Defined in: [src/lib/MarketDataFetcherBase.ts:51](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketDataFetcherBase.ts#L51)
+Defined in: [src/lib/MarketDataFetcherBase.ts:51](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketDataFetcherBase.ts#L51)
 
 Constructor
 
@@ -51,7 +51,7 @@ Configuration.
 
 > **get** **marketType**(): [`MarketType`](../type-aliases/MarketType.md)
 
-Defined in: [src/lib/MarketDataFetcherBase.ts:34](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketDataFetcherBase.ts#L34)
+Defined in: [src/lib/MarketDataFetcherBase.ts:34](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketDataFetcherBase.ts#L34)
 
 Get market type
 
@@ -67,7 +67,7 @@ market type.
 
 > `abstract` `protected` **\_buildPrice**(`_response`, `_options`): `Promise`\<\{ `data`: [`MarketDataError`](MarketDataError.md) \| [`MarketPrice`](MarketPrice.md); `isCached?`: `boolean`; \}\>
 
-Defined in: [src/lib/MarketDataFetcherBase.ts:75](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketDataFetcherBase.ts#L75)
+Defined in: [src/lib/MarketDataFetcherBase.ts:75](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketDataFetcherBase.ts#L75)
 
 Analyze the response and generate price data. 
 *One data entry is generated per response.
@@ -92,7 +92,7 @@ Analyze the response and generate price data.
 
 > `abstract` `protected` **\_buildPriceRequest**(`ticker`, `_options`): [`FetchRequest`](../interfaces/FetchRequest.md) \| `null`
 
-Defined in: [src/lib/MarketDataFetcherBase.ts:87](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketDataFetcherBase.ts#L87)
+Defined in: [src/lib/MarketDataFetcherBase.ts:87](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketDataFetcherBase.ts#L87)
 
 Generate a request to retrieve price information for a single code.
 
@@ -116,7 +116,7 @@ Generate a request to retrieve price information for a single code.
 
 > `protected` **\_getCache**(`key`): `Promise`\<`Record`\<`string`, `unknown`\> \| `undefined`\>
 
-Defined in: [src/lib/MarketDataFetcherBase.ts:100](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketDataFetcherBase.ts#L100)
+Defined in: [src/lib/MarketDataFetcherBase.ts:100](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketDataFetcherBase.ts#L100)
 
 Set (or update) cache information
 
@@ -140,7 +140,7 @@ Cached data corresponding to `key`. If it does not exist, `undefined`.
 
 > `abstract` `protected` **\_isValidTicker**(`_ticker`): `boolean`
 
-Defined in: [src/lib/MarketDataFetcherBase.ts:93](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketDataFetcherBase.ts#L93)
+Defined in: [src/lib/MarketDataFetcherBase.ts:93](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketDataFetcherBase.ts#L93)
 
 Check whether the ticker symbol is correct. If it is invalid, throw an error.
 
@@ -160,7 +160,7 @@ Check whether the ticker symbol is correct. If it is invalid, throw an error.
 
 > `protected` **\_parseResponse**(`response`, `options`): `Promise`\<\{ `data`: [`MarketDataError`](MarketDataError.md) \| [`MarketPrice`](MarketPrice.md); `isCached?`: `boolean`; \}\>
 
-Defined in: [src/lib/MarketDataFetcherBase.ts:111](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketDataFetcherBase.ts#L111)
+Defined in: [src/lib/MarketDataFetcherBase.ts:111](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketDataFetcherBase.ts#L111)
 
 Response parsing. 
 A function designed to handle one stock per response. To support multiple stocks within a single response, override this class and implement the necessary logic.
@@ -191,7 +191,7 @@ A promise that resolves to the fetched data and cache status.
 
 > `protected` **\_setCache**(`key`, `data`, `options`): `Promise`\<`void`\>
 
-Defined in: [src/lib/MarketDataFetcherBase.ts:143](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketDataFetcherBase.ts#L143)
+Defined in: [src/lib/MarketDataFetcherBase.ts:143](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketDataFetcherBase.ts#L143)
 
 Set (or update) cache information.
 
@@ -227,7 +227,7 @@ A `Promise` that resolves to `void`.
 
 > **getPrice**(`ticker`, `options?`): `Promise`\<[`MarketDataError`](MarketDataError.md) \| [`MarketPrice`](MarketPrice.md) \| ([`MarketDataError`](MarketDataError.md) \| [`MarketPrice`](MarketPrice.md))[]\>
 
-Defined in: [src/lib/MarketDataFetcherBase.ts:66](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketDataFetcherBase.ts#L66)
+Defined in: [src/lib/MarketDataFetcherBase.ts:66](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketDataFetcherBase.ts#L66)
 
 Get price information.
 

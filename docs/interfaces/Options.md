@@ -6,9 +6,13 @@
 
 # Interface: Options
 
-Defined in: [src/lib/Types.ts:128](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L128)
+Defined in: [src/lib/Types.ts:109](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Types.ts#L109)
 
-指定銘柄の価格情報を取得する。
+Options for fetching market price information.
+
+## Extends
+
+- `Pick`\<[`Config`](Config.md), `"cacheTtl"` \| `"lockTimeout"` \| `"lockTtl"`\>
 
 ## Properties
 
@@ -16,9 +20,13 @@ Defined in: [src/lib/Types.ts:128](https://github.com/ayapapa/market-data-fetche
 
 > `optional` **cacheTtl?**: `number`
 
-Defined in: [src/lib/Types.ts:139](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L139)
+Defined in: [src/lib/Types.ts:9](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Types.ts#L9)
 
-キャッシュ有効期間 in milliseconds。デフォルトは、10 * 60 * 1000(10分).
+Cache TTL in milliseconds. Default is 10 * 60 * 1000 (10 minutes).
+
+#### Inherited from
+
+[`Config`](Config.md).[`cacheTtl`](Config.md#cachettl)
 
 ***
 
@@ -26,9 +34,13 @@ Defined in: [src/lib/Types.ts:139](https://github.com/ayapapa/market-data-fetche
 
 > `optional` **lockTimeout?**: `number`
 
-Defined in: [src/lib/Types.ts:144](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L144)
+Defined in: [src/lib/Types.ts:34](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Types.ts#L34)
 
-ロック取得までの最大待ち時間 in milliseconds. デフォルトは、10000(10秒).
+Maximum wait time to acquire a lock, in milliseconds. Default is 10,000 (10 seconds).
+
+#### Inherited from
+
+[`Config`](Config.md).[`lockTimeout`](Config.md#locktimeout)
 
 ***
 
@@ -36,11 +48,15 @@ Defined in: [src/lib/Types.ts:144](https://github.com/ayapapa/market-data-fetche
 
 > `optional` **lockTtl?**: `number`
 
-Defined in: [src/lib/Types.ts:151](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L151)
+Defined in: [src/lib/Types.ts:41](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Types.ts#L41)
 
-ロック処理の時間制限 in milliseconds。
-ロック取得後からリリースまでにこの時間を超えた場合はエラー
-デフォルトは、10000(10秒).
+Time limit for lock operations (in milliseconds). 
+An error occurs if the duration from acquiring the lock to releasing it exceeds this limit.
+The default value is 10,000 (10 seconds).
+
+#### Inherited from
+
+[`Config`](Config.md).[`lockTtl`](Config.md#lockttl)
 
 ***
 
@@ -48,8 +64,8 @@ Defined in: [src/lib/Types.ts:151](https://github.com/ayapapa/market-data-fetche
 
 > `optional` **refreshCache?**: `boolean`
 
-Defined in: [src/lib/Types.ts:134](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L134)
+Defined in: [src/lib/Types.ts:115](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Types.ts#L115)
 
-キャッシュ更新フラグ。
-true の場合、有効なキャッシュであっても、強制的に更新する。
-デフォルトは、false。
+Cache refresh flag. 
+If set to `true`, the cache is forced to update, even if it is currently valid. 
+Defaults to `false`.

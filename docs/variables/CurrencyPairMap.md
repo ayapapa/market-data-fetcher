@@ -8,7 +8,7 @@
 
 > `const` **CurrencyPairMap**: `Record`\<`string`, \{ `currency`: `string`; `name`: `string`; \}\>
 
-Defined in: [src/lib/MarketClassification.ts:28](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketClassification.ts#L28)
+Defined in: [src/lib/MarketClassification.ts:28](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketClassification.ts#L28)
 
 Mapping table for supported currency pairs (ticker, name, and currency type)
 > **Note:**

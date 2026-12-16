@@ -8,7 +8,7 @@
 
 > **buildUrl**(`url`, `params?`): `string`
 
-Defined in: [src/lib/Util.ts:16](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Util.ts#L16)
+Defined in: [src/lib/Util.ts:16](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Util.ts#L16)
 
 Build url.
 

@@ -6,7 +6,7 @@
 
 # Class: MarketDataError
 
-Defined in: [src/lib/Errors.ts:15](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Errors.ts#L15)
+Defined in: [src/lib/Errors.ts:15](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Errors.ts#L15)
 
 Basic error class for market data fetcher.
 
@@ -26,7 +26,7 @@ Basic error class for market data fetcher.
 
 > **new MarketDataError**(`msg`, `params?`): `MarketDataError`
 
-Defined in: [src/lib/Errors.ts:35](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Errors.ts#L35)
+Defined in: [src/lib/Errors.ts:35](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Errors.ts#L35)
 
 Constructor
 
@@ -86,7 +86,7 @@ Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
 
 > `readonly` **code**: [`MarketDataErrorCode`](../type-aliases/MarketDataErrorCode.md)
 
-Defined in: [src/lib/Errors.ts:17](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Errors.ts#L17)
+Defined in: [src/lib/Errors.ts:17](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Errors.ts#L17)
 
 Error code.
 
@@ -132,7 +132,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
 
 > `readonly` **ticker**: `string` \| `string`[] \| `undefined`
 
-Defined in: [src/lib/Errors.ts:21](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Errors.ts#L21)
+Defined in: [src/lib/Errors.ts:21](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Errors.ts#L21)
 
 Ticker code for a security.
 
@@ -142,7 +142,7 @@ Ticker code for a security.
 
 > `readonly` **time**: `number`
 
-Defined in: [src/lib/Errors.ts:19](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Errors.ts#L19)
+Defined in: [src/lib/Errors.ts:19](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Errors.ts#L19)
 
 Error occurrence time.
 
@@ -244,7 +244,7 @@ a();
 
 > `static` **fromObject**(`obj`): `MarketDataError`
 
-Defined in: [src/lib/Errors.ts:48](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Errors.ts#L48)
+Defined in: [src/lib/Errors.ts:48](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Errors.ts#L48)
 
 Factory that creates instances from objects.
 

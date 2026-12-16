@@ -31,3 +31,11 @@ However, for websites that are sensitive to parallel requests, an option is prov
 Currently, the system only handles price-related market data, which includes items such as ticker symbols, security names, current prices, previous day's closing prices, and daily price changes.
 
 We also considered implementing support for retrieving candlestick data, but that has been put on hold for the time being.
+
+## Installation
+```bash
+npm install @ayapapa-npm/market-data-fetcher
+```
+
+## API Reference
+[API document](https://github.com/ayapapa/market-data-fetcher/blob/main/docs/api.md)

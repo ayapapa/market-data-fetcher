@@ -6,7 +6,7 @@
 
 # Interface: MaketDataParams
 
-Defined in: [src/lib/MarketPrice.ts:6](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L6)
+Defined in: [src/lib/MarketPrice.ts:6](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketPrice.ts#L6)
 
 Parameters passed to the constructor of `MarketData`.
 
@@ -20,7 +20,7 @@ Parameters passed to the constructor of `MarketData`.
 
 > `optional` **currency?**: [`CurrencyType`](../type-aliases/CurrencyType.md)
 
-Defined in: [src/lib/MarketPrice.ts:9](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L9)
+Defined in: [src/lib/MarketPrice.ts:9](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketPrice.ts#L9)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [src/lib/MarketPrice.ts:9](https://github.com/ayapapa/market-data-fe
 
 > **name**: `string`
 
-Defined in: [src/lib/MarketPrice.ts:8](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L8)
+Defined in: [src/lib/MarketPrice.ts:8](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketPrice.ts#L8)
 
 ***
 
@@ -36,4 +36,4 @@ Defined in: [src/lib/MarketPrice.ts:8](https://github.com/ayapapa/market-data-fe
 
 > **ticker**: `string`
 
-Defined in: [src/lib/MarketPrice.ts:7](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketPrice.ts#L7)
+Defined in: [src/lib/MarketPrice.ts:7](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketPrice.ts#L7)

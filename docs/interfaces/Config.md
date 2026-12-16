@@ -6,7 +6,7 @@
 
 # Interface: Config
 
-Defined in: [src/lib/Types.ts:4](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L4)
+Defined in: [src/lib/Types.ts:4](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Types.ts#L4)
 
 Configuration passed to the fetcher's constructor.
 
@@ -16,10 +16,9 @@ Configuration passed to the fetcher's constructor.
 
 > `optional` **cache?**: `boolean`
 
-Defined in: [src/lib/Types.ts:9](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L9)
+Defined in: [src/lib/Types.ts:6](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Types.ts#L6)
 
-取得した市場データをキャッシュするか否か
-デフォルトは、`true`.
+Whether or not to cache the acquired market data. Default is `true`.
 
 ***
 
@@ -27,9 +26,9 @@ Defined in: [src/lib/Types.ts:9](https://github.com/ayapapa/market-data-fetcher/
 
 > `optional` **cacheTtl?**: `number`
 
-Defined in: [src/lib/Types.ts:14](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L14)
+Defined in: [src/lib/Types.ts:9](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Types.ts#L9)
 
-キャッシュ有効期間 in milliseconds。デフォルトは、10 * 60 * 1000(10分).
+Cache TTL in milliseconds. Default is 10 * 60 * 1000 (10 minutes).
 
 ***
 
@@ -37,12 +36,12 @@ Defined in: [src/lib/Types.ts:14](https://github.com/ayapapa/market-data-fetcher
 
 > `optional` **fetchInterval?**: `number`
 
-Defined in: [src/lib/Types.ts:33](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L33)
+Defined in: [src/lib/Types.ts:28](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Types.ts#L28)
 
-フェッチ間隔（ミリ秒）。
-連続フェッチ(連続するgetPriceの呼び出し)において、フェッチ完了後の次のフェッチ開始までの待機時間。
-指定間隔に対して、20%程度のジッターを加えて待機する。したがって、500を指定した場合は、実際には400-600ミリ秒程度となる。
-デフォルトは、500。
+Fetch interval (in milliseconds). 
+The waiting period between the completion of one fetch (a call to `getPrice`) and the start of the next in a sequence of consecutive fetches. 
+A jitter of approximately 20% is added to the specified interval. For example, if 500 is specified, the actual interval will be in the range of 400–600 milliseconds. 
+The default value is 500.
 
 ***
 
@@ -50,15 +49,15 @@ Defined in: [src/lib/Types.ts:33](https://github.com/ayapapa/market-data-fetcher
 
 > `optional` **fetchMode?**: [`FetchMode`](../type-aliases/FetchMode.md)
 
-Defined in: [src/lib/Types.ts:25](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L25)
+Defined in: [src/lib/Types.ts:20](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Types.ts#L20)
 
-フェッチモード。
-"parallel" の場合、複数銘柄のフェッチを並列で行う。
-"sequential" の場合、複数銘柄のフェッチを順次行う。
-デフォルトは、"parallel"。
-ただし、フェッチ対象のAPI等が同時アクセスを禁止している場合は、"sequential" を指定する。
-その場合、コンストラクタで指定された値が優先される。
-デフォルトは、"parallel"。
+Fetch mode. 
+If set to "parallel," data for multiple assets is fetched in parallel. 
+If set to "sequential," data for multiple assets is fetched sequentially. 
+The default is "parallel". 
+Please specify "sequential" if the target API or similar service prohibits simultaneous access. 
+In such cases, the value specified in the constructor takes precedence. 
+The default is "parallel".
 
 ***
 
@@ -66,10 +65,9 @@ Defined in: [src/lib/Types.ts:25](https://github.com/ayapapa/market-data-fetcher
 
 > `optional` **lock?**: `boolean`
 
-Defined in: [src/lib/Types.ts:39](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L39)
+Defined in: [src/lib/Types.ts:31](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Types.ts#L31)
 
-フェッチ処理を排他制御するか否か
-デフォルトは、`true`.
+Whether to apply exclusive control to fetch operations. Defaults to `true`.
 
 ***
 
@@ -77,9 +75,9 @@ Defined in: [src/lib/Types.ts:39](https://github.com/ayapapa/market-data-fetcher
 
 > `optional` **lockTimeout?**: `number`
 
-Defined in: [src/lib/Types.ts:44](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L44)
+Defined in: [src/lib/Types.ts:34](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Types.ts#L34)
 
-ロック取得までの最大待ち時間 in milliseconds. デフォルトは、10000(10秒).
+Maximum wait time to acquire a lock, in milliseconds. Default is 10,000 (10 seconds).
 
 ***
 
@@ -87,11 +85,11 @@ Defined in: [src/lib/Types.ts:44](https://github.com/ayapapa/market-data-fetcher
 
 > `optional` **lockTtl?**: `number`
 
-Defined in: [src/lib/Types.ts:51](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L51)
+Defined in: [src/lib/Types.ts:41](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Types.ts#L41)
 
-ロック処理の時間制限 in milliseconds。
-ロック取得後からリリースまでにこの時間を超えた場合はエラー
-デフォルトは、10000(10秒).
+Time limit for lock operations (in milliseconds). 
+An error occurs if the duration from acquiring the lock to releasing it exceeds this limit.
+The default value is 10,000 (10 seconds).
 
 ***
 
@@ -99,6 +97,6 @@ Defined in: [src/lib/Types.ts:51](https://github.com/ayapapa/market-data-fetcher
 
 > `optional` **logger?**: [`LogProvider`](../type-aliases/LogProvider.md)
 
-Defined in: [src/lib/Types.ts:56](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Types.ts#L56)
+Defined in: [src/lib/Types.ts:44](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Types.ts#L44)
 
-Logger
+Logger. Defauls is DefaultLogger

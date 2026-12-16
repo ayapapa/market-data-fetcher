@@ -8,7 +8,7 @@
 
 > **MarketDataErrorCode** = `"ERR_MARKET_DATA"` \| `"ERR_INVALID_ARGUMENT"` \| `"ERR_FETCH_RESPONSE"` \| `"ERR_UNEXPECTED_FETCHED_DATA"`
 
-Defined in: [src/lib/Errors.ts:10](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/Errors.ts#L10)
+Defined in: [src/lib/Errors.ts:10](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/Errors.ts#L10)
 
 Error code.
 - ERR_FETCH_RESPONSE: An error occurred while fetching data.

@@ -6,7 +6,7 @@
 
 # Interface: MarketDataFetcherInterface
 
-Defined in: [src/lib/MarketDataFetcherInterface.ts:8](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketDataFetcherInterface.ts#L8)
+Defined in: [src/lib/MarketDataFetcherInterface.ts:8](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketDataFetcherInterface.ts#L8)
 
 マーケット情報取得インターフェイス
 
@@ -16,7 +16,7 @@ Defined in: [src/lib/MarketDataFetcherInterface.ts:8](https://github.com/ayapapa
 
 > **getPrice**(`code`, `options?`): `Promise`\<[`MarketDataError`](../classes/MarketDataError.md) \| [`MarketPrice`](../classes/MarketPrice.md) \| ([`MarketDataError`](../classes/MarketDataError.md) \| [`MarketPrice`](../classes/MarketPrice.md))[]\>
 
-Defined in: [src/lib/MarketDataFetcherInterface.ts:15](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketDataFetcherInterface.ts#L15)
+Defined in: [src/lib/MarketDataFetcherInterface.ts:15](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketDataFetcherInterface.ts#L15)
 
 指定銘柄の価格情報を取得する。
 

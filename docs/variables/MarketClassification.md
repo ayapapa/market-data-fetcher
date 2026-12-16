@@ -8,7 +8,7 @@
 
 > `const` **MarketClassification**: `object`
 
-Defined in: [src/lib/MarketClassification.ts:72](https://github.com/ayapapa/market-data-fetcher/blob/235c8046b358a3326645e70113645e6307b0c01c/src/lib/MarketClassification.ts#L72)
+Defined in: [src/lib/MarketClassification.ts:72](https://github.com/ayapapa/market-data-fetcher/blob/08bfeafcb839249d5ddefba91dd22310fba4f11b/src/lib/MarketClassification.ts#L72)
 
 A class for identifying ticker symbols and similar identifiers. 
 It identifies Japanese stocks/ETFs, Japanese investment trusts, U.S. stocks/ETFs, etc.
