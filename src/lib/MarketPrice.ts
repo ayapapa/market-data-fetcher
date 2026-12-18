@@ -25,11 +25,11 @@ export class MarketData {
   /** version of this class. */
   public readonly version: string = '0.1';
   /** Ticker symbol. */
-  public readonly ticker: string;
+  public ticker: string;
   /** Name of the security corresponding to the ticker symbol. */
-  public readonly name: string;
+  public name: string;
   /** Currency for the price. */
-  public readonly currency: CurrencyType | undefined;
+  public currency: CurrencyType | undefined;
 
   /**
    * Constructor.
@@ -70,17 +70,17 @@ export interface MaketPriceParams extends MaketDataParams {
  */
 export class MarketPrice extends MarketData {
   /** Current (or latest) price. */
-  public readonly price: number;
+  public price: number;
   /** Date and time when the price was established (UTC time in milliseconds). */
-  public readonly time: number;
+  public time: number;
   /** Previous day's closing price. */
-  public readonly preClose: number;
+  public preClose: number;
   /** Date and time at which the previous day's closing price was established (UTC time in milliseconds). */
-  public readonly preCloseTime: number;
+  public preCloseTime: number;
   /** Change from previous day. */
-  public readonly diff: number;
+  public diff: number;
   /** Percentage change from previous day [%]. */
-  public readonly rate: number;
+  public rate: number;
   /** Original information that is stored when a currency conversion is performed. */
   public readonly origin?: MarketPrice | undefined;
 

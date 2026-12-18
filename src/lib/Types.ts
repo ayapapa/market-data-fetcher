@@ -91,12 +91,16 @@ export interface FetchResponse {
   errorMsg?: string;
 }
 
+/** Internal configuration */
+export type InternalConfig = Config  & { marketType: MarketType };
+
 /** Internal options */
 export type InternalOptions<O extends Options = Options> = O & InternalState;
 
 /** Internal state. */
 export interface InternalState {
   dataType: 'price' | 'candle';
+  ticker: string | string[];
 };
 
 /** Logger */

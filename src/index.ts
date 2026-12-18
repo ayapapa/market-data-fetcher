@@ -5,8 +5,10 @@ import { buildUrl } from './lib/Util.ts';
 import { type Config, type CurrencyType, type FetchMode, type FetchRequest, type FetchResponse, type InternalOptions, type InternalState, type LogProvider, type MarketType, type Options } from './lib/Types.ts';
 import { InvalidArgument, MarketDataError, MarketDataFetchError, UnexpectedFetchedData, type MarketDataErrorCode } from './lib/Errors.ts';
 import { MarketData, MarketPrice, type MaketDataParams, type MaketPriceParams } from './lib/MarketPrice.ts';
+import { Contracts } from "./lib/Contract.ts";
 export {
   buildUrl,
+  Contracts,
   CryptoTickerMap,
   CurrencyPairMap,
   InvalidArgument,

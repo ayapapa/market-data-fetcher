@@ -1,6 +1,6 @@
 {
   "name": "@ayapapa-npm/market-data-fetcher",
-  "version": "0.1.0-alpha.01",
+  "version": "0.1.0-alpha.02",
   "keywords": [
     "node",
     "javascript",
@@ -70,7 +70,7 @@
   },
   "dependencies": {
     "@ayapapa-npm/contracts-js": "^0.7.3",
-    "@ayapapa-npm/file-cache-js": "^0.1.0-alpha.5",
+    "@ayapapa-npm/file-cache-js": "file:../file-cache-js/ayapapa-npm-file-cache-js-0.1.0-alpha.06.tgz",
     "@ayapapa-npm/file-lock-js": "^0.1.0-beta.3"
   },
   "allowScripts": {

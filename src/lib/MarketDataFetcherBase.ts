@@ -1,5 +1,5 @@
 import { Contracts, ENSURE, REQUIRE, VERIFY_DEBUG } from './Contract.ts';
-import { type Config, type InternalOptions, type MarketType, type Options as UserOptions } from './Types.ts';
+import type { Config, InternalConfig, InternalOptions, MarketType, Options as UserOptions } from './Types.ts';
 import { DefaultLogger } from './DefaultLogger.ts';
 import { FileCache } from '@ayapapa-npm/file-cache-js';
 import { FileLock, type FileLockConfig } from '@ayapapa-npm/file-lock-js';
@@ -17,7 +17,7 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
   /** @internal Default configuration. */
   static readonly #defaultConfig: Required<Config> = {
     cache: true,                      // Cache enabled
-    cacheTtl: 10 * 60 * 1000,  // Cache expiration period: 10 minutes
+    cacheTtl: 10 * 60 * 1000,         // Cache expiration period: 10 minutes
     fetchMode: "parallel",            // Fetch mode: parallel
     fetchInterval: 500,               // Fetch interval: 500 milliseconds
     lock: true,                       // Exclusive control enabled
@@ -31,25 +31,32 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
    * Get market type 
    * @returns market type. 
    */
-  public get marketType(): MarketType { return this.#marketType; };
+  public get marketType(): MarketType { return this.#config.marketType; };
 
   /** File cache */
   readonly #cache: FileCache;
   /** Current configuration */
-  readonly #config: Required<Config>;
+  readonly #config: Required<InternalConfig>;
   /** Delay key for throttling consecutive fetches */
   readonly #delayKey = 'MarketDateFetcher_delay';
   /** Key for file locking */
   readonly #lockKey: string;
   /** Market type */
-  readonly #marketType: MarketType;
+  //readonly #marketType: MarketType;
 
+  /** 
+   * Get configuration. 
+   * @returns  Current configuration.
+   */
+  protected get _config(): Readonly<Required<InternalConfig>> {
+    return { ...this.#config };
+  }
   /** 
    * Constructor  
    * @param config Configuration.
    */
-  protected constructor(config: Config & { marketType: MarketType }) {
-    this.#marketType = config.marketType;
+  protected constructor(config: InternalConfig) {
+    //this.#marketType = config.marketType;
     this.#config = {...MarketDataFetcherBase.#defaultConfig, ...config};
     this.#cache = new FileCache({ ttlMs: this.#config.cacheTtl }); 
     this.#lockKey = "MarketDataFetcherBase_lockKey";
@@ -64,7 +71,7 @@ export abstract class MarketDataFetcherBase <O extends UserOptions = UserOptions
    * @returns A 'Promise' that resolves to market data corresponding to ticker symbol(s), or to informations about data fetch error.
    */
   public async getPrice(ticker: string | string[], options: O = {} as O): Promise<(MarketPrice | MarketDataError | (MarketPrice | MarketDataError)[])> {
-    return this.#getData(ticker, { ...options, dataType: 'price' });
+    return this.#getData(ticker, { ...options, ticker, dataType: 'price' });
   }
 
   /**
